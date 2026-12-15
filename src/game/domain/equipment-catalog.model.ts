@@ -1,7 +1,7 @@
 import type { ComponentType } from './component.model';
 import type { EquipmentCatalogEntry } from './expansion-contracts.model';
 
-export const EQUIPMENT_CATALOG: readonly EquipmentCatalogEntry[] = Object.freeze([
+const BASE_EQUIPMENT_CATALOG: readonly EquipmentCatalogEntry[] = Object.freeze([
   Object.freeze({
     id: 'SOURCE',
     editable: false,
@@ -52,6 +52,32 @@ export const EQUIPMENT_CATALOG: readonly EquipmentCatalogEntry[] = Object.freeze
     unlockLevelId: null,
     previewScenario: 'OUTPUT_DOCK',
   }),
+]);
+
+function advancedEntry(
+  id: 'BUFFER' | 'SENSOR' | 'SPLITTER' | 'MERGER' | 'ASSEMBLER',
+  unlockLevelId: string,
+  previewScenario: EquipmentCatalogEntry['previewScenario'],
+): EquipmentCatalogEntry {
+  return Object.freeze({
+    id,
+    editable: true,
+    nameKey: `components.${id}`,
+    summaryKey: `catalog.${id}.summary`,
+    usageKey: `catalog.${id}.usage`,
+    portsSummaryKey: `catalog.${id}.ports`,
+    unlockLevelId,
+    previewScenario,
+  });
+}
+
+export const EQUIPMENT_CATALOG: readonly EquipmentCatalogEntry[] = Object.freeze([
+  ...BASE_EQUIPMENT_CATALOG,
+  advancedEntry('BUFFER', 'L05', 'BUFFER_QUEUE'),
+  advancedEntry('SENSOR', 'L09', 'SENSOR_WATCH'),
+  advancedEntry('SPLITTER', 'L10', 'SPLITTER_ALTERNATE'),
+  advancedEntry('MERGER', 'L11', 'MERGER_JOIN'),
+  advancedEntry('ASSEMBLER', 'L14', 'ASSEMBLER_CRAFT'),
 ]);
 
 export function getEquipmentCatalogEntry(

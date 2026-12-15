@@ -1,10 +1,69 @@
-import { BoxGeometry, CylinderGeometry, Group, Mesh, MeshStandardMaterial, type Scene } from 'three';
+import {
+  BoxGeometry,
+  CylinderGeometry,
+  Group,
+  IcosahedronGeometry,
+  Mesh,
+  MeshStandardMaterial,
+  type BufferGeometry,
+  type Scene,
+} from 'three';
+import type { ItemType } from '../domain/component.model';
 import type { ItemInstance } from '../domain/simulation.model';
 import type { GridCell, GridDimensions } from '../domain/grid.model';
 import { gridToWorld } from '../domain/grid.model';
 import { interpolatePosition } from './interpolation';
 
 const ITEM_TRAVEL_MS = 250;
+
+export const ITEM_COLORS: Readonly<Record<ItemType, number>> = Object.freeze({
+  BLUE_BLANK: 0x38bdf8,
+  AMBER_BLANK: 0xf59e0b,
+  CUT_PLATE: 0x38bdf8,
+  PRESSED_BLOCK: 0xf59e0b,
+  COPPER_BLANK: 0xfb923c,
+  COPPER_STRIP: 0xea580c,
+  INSULATOR: 0x94a3b8,
+  CIRCUIT: 0x10b981,
+  FRAME: 0x6366f1,
+  CONTROL_MODULE: 0x8b5cf6,
+  AUTOMATION_UNIT: 0xf43f5e,
+});
+
+const ITEM_HEIGHTS: Partial<Record<ItemType, number>> = {
+  CUT_PLATE: 0.43,
+  COPPER_STRIP: 0.42,
+  CIRCUIT: 0.42,
+  FRAME: 0.46,
+};
+
+/** Distinct silhouettes so item identity never relies on color alone. */
+export function createItemGeometry(type: ItemType): BufferGeometry {
+  switch (type) {
+    case 'AMBER_BLANK':
+      return new CylinderGeometry(0.19, 0.19, 0.24, 6);
+    case 'CUT_PLATE':
+      return new BoxGeometry(0.42, 0.09, 0.3);
+    case 'PRESSED_BLOCK':
+      return new BoxGeometry(0.29, 0.24, 0.29);
+    case 'COPPER_BLANK':
+      return new CylinderGeometry(0.17, 0.2, 0.26, 5);
+    case 'COPPER_STRIP':
+      return new BoxGeometry(0.5, 0.06, 0.16);
+    case 'INSULATOR':
+      return new CylinderGeometry(0.12, 0.12, 0.3, 12);
+    case 'CIRCUIT':
+      return new BoxGeometry(0.36, 0.05, 0.36);
+    case 'FRAME':
+      return new BoxGeometry(0.4, 0.12, 0.4);
+    case 'CONTROL_MODULE':
+      return new BoxGeometry(0.32, 0.26, 0.24);
+    case 'AUTOMATION_UNIT':
+      return new IcosahedronGeometry(0.2, 0);
+    default:
+      return new BoxGeometry(0.3, 0.3, 0.3);
+  }
+}
 
 type ItemMotion = { from: Readonly<{ x: number; y: number; z: number }>; to: Readonly<{ x: number; y: number; z: number }>; startedAt: number; progress: number };
 
@@ -34,7 +93,7 @@ export class ItemView {
     for (const projection of items) {
       const { item, position } = projection;
       const world = gridToWorld(position, this.dimensions);
-      const y = item.type === 'CUT_PLATE' ? 0.43 : 0.52;
+      const y = ITEM_HEIGHTS[item.type] ?? 0.52;
       const target = Object.freeze({ x: world.x, y, z: world.z });
       let mesh = this.meshes.get(item.id);
       if (mesh && mesh.userData['itemType'] !== item.type) {
@@ -86,14 +145,8 @@ export class ItemView {
   }
 
   private createMesh(item: ItemInstance): Mesh {
-    const color = item.type === 'BLUE_BLANK' || item.type === 'CUT_PLATE' ? 0x38bdf8 : 0xf59e0b;
-    const geometry = item.type === 'AMBER_BLANK'
-      ? new CylinderGeometry(0.19, 0.19, 0.24, 6)
-      : item.type === 'CUT_PLATE'
-        ? new BoxGeometry(0.42, 0.09, 0.3)
-        : item.type === 'PRESSED_BLOCK'
-          ? new BoxGeometry(0.29, 0.24, 0.29)
-          : new BoxGeometry(0.3, 0.3, 0.3);
+    const color = ITEM_COLORS[item.type];
+    const geometry = createItemGeometry(item.type);
     const material = new MeshStandardMaterial({ color, roughness: 0.36, metalness: 0.08, emissive: color, emissiveIntensity: 0.08 });
     const mesh = new Mesh(geometry, material);
     mesh.name = `item-${item.id}`;

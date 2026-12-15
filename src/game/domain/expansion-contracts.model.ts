@@ -36,7 +36,17 @@ export type EquipmentCatalogEntry = Readonly<{
   usageKey: string;
   portsSummaryKey: string;
   unlockLevelId: string | null;
-  previewScenario: 'SOURCE_EMIT' | 'CONVEYOR_FLOW' | 'PROCESSOR_SHIFT' | 'DIVERTER_SPLIT' | 'OUTPUT_DOCK';
+  previewScenario:
+    | 'SOURCE_EMIT'
+    | 'CONVEYOR_FLOW'
+    | 'PROCESSOR_SHIFT'
+    | 'DIVERTER_SPLIT'
+    | 'OUTPUT_DOCK'
+    | 'BUFFER_QUEUE'
+    | 'SENSOR_WATCH'
+    | 'SPLITTER_ALTERNATE'
+    | 'MERGER_JOIN'
+    | 'ASSEMBLER_CRAFT';
 }>;
 
 export type PreviewLifecycleState = 'IDLE' | 'MOUNTED' | 'PLAYING' | 'PAUSED' | 'DISPOSED';

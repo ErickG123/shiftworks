@@ -79,11 +79,7 @@ const RESOURCE_COLORS: Record<ItemType, string> = {
   AUTOMATION_UNIT: '#f43f5e',
 };
 
-const PREVIEW_3D_SUPPORTED: ReadonlySet<EditableComponentType> = new Set([
-  'CONVEYOR',
-  'PROCESSOR',
-  'DIVERTER',
-]);
+const PREVIEW_3D_SUPPORTED: ReadonlySet<EditableComponentType> = new Set(ALL_EDITABLE_TYPES);
 
 function findMachineIntroLevel(type: EditableComponentType): { levelId: string; index: number } {
   for (let i = 0; i < LEVEL_CATALOG.length; i += 1) {

@@ -1,5 +1,9 @@
 import {
+  ALL_ITEM_TYPES,
+  ALL_ASSEMBLER_RECIPE_IDS,
   getCellKey,
+  MAX_DEVICE_RULES,
+  PROCESSOR_INPUT_TYPES,
   getInventoryCount,
   isEditableType,
   type Component,
@@ -139,7 +143,7 @@ export function reduceEditor(state: EditorState, command: EditorCommand): Editor
     if (target.type !== 'PROCESSOR') {
       return { ok: false, state, error: { code: 'UNSUPPORTED_RULE', componentId: target.id } };
     }
-    if (command.rules.length > 2) {
+    if (command.rules.length > MAX_DEVICE_RULES) {
       return { ok: false, state, error: { code: 'TOO_MANY_RULES', componentId: target.id } };
     }
     const conditions = command.rules.map((rule) => rule.when);
@@ -149,7 +153,7 @@ export function reduceEditor(state: EditorState, command: EditorCommand): Editor
     if (
       command.rules.some(
         (rule) =>
-          !['BLUE_BLANK', 'AMBER_BLANK', 'COPPER_BLANK'].includes(rule.when) ||
+          !(PROCESSOR_INPUT_TYPES as readonly string[]).includes(rule.when) ||
           !['CUT', 'PRESS'].includes(rule.then),
       )
     ) {
@@ -173,7 +177,7 @@ export function reduceEditor(state: EditorState, command: EditorCommand): Editor
     if (target.type !== 'DIVERTER') {
       return { ok: false, state, error: { code: 'UNSUPPORTED_RULE', componentId: target.id } };
     }
-    if (command.rules.length > 2) {
+    if (command.rules.length > MAX_DEVICE_RULES) {
       return { ok: false, state, error: { code: 'TOO_MANY_RULES', componentId: target.id } };
     }
     const conditions = command.rules.map((rule) => rule.when);
@@ -183,9 +187,7 @@ export function reduceEditor(state: EditorState, command: EditorCommand): Editor
     if (
       command.rules.some(
         (rule) =>
-          !['CUT_PLATE', 'PRESSED_BLOCK', 'COPPER_STRIP', 'CIRCUIT', 'FRAME'].includes(
-            rule.when,
-          ) || !['A', 'B'].includes(rule.then),
+          !ALL_ITEM_TYPES.includes(rule.when) || !['A', 'B'].includes(rule.then),
       )
     ) {
       return { ok: false, state, error: { code: 'UNSUPPORTED_RULE', componentId: target.id } };
@@ -200,6 +202,44 @@ export function reduceEditor(state: EditorState, command: EditorCommand): Editor
         components: Object.freeze(
           state.components.map((item) =>
             item.id === target.id ? Object.freeze({ ...target, rules }) : item,
+          ),
+        ),
+      }),
+    };
+  }
+
+  if (command.kind === 'SET_SENSOR_ITEM') {
+    if (target.type !== 'SENSOR' || !ALL_ITEM_TYPES.includes(command.itemType)) {
+      return { ok: false, state, error: { code: 'UNSUPPORTED_RULE', componentId: target.id } };
+    }
+    return {
+      ok: true,
+      state: Object.freeze({
+        ...state,
+        components: Object.freeze(
+          state.components.map((item) =>
+            item.id === target.id
+              ? Object.freeze({ ...target, watchItemType: command.itemType })
+              : item,
+          ),
+        ),
+      }),
+    };
+  }
+
+  if (command.kind === 'SET_ASSEMBLER_RECIPE') {
+    if (target.type !== 'ASSEMBLER' || !ALL_ASSEMBLER_RECIPE_IDS.includes(command.recipeId)) {
+      return { ok: false, state, error: { code: 'UNSUPPORTED_RULE', componentId: target.id } };
+    }
+    return {
+      ok: true,
+      state: Object.freeze({
+        ...state,
+        components: Object.freeze(
+          state.components.map((item) =>
+            item.id === target.id
+              ? Object.freeze({ ...target, recipeId: command.recipeId })
+              : item,
           ),
         ),
       }),

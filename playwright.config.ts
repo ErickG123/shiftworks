@@ -10,6 +10,8 @@ const executablePath = process.env['PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH'] ?? sys
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: false,
+  // WebGL by software rendering starves under parallel workers (timeouts); keep serial.
+  workers: 1,
   timeout: 60_000,
   reporter: 'list',
   use: {

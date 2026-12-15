@@ -145,6 +145,59 @@
               </div>
               <small class="tool-meta" data-tool-reason="DIVERTER"></small>
             </button>
+            <button type="button" data-tool="BUFFER" aria-pressed="false" title="Buffer FIFO">
+              <div class="tool-btn-main">
+                <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="6" width="18" height="12" rx="2" />
+                  <path d="M8 6v12M12 6v12M16 6v12" />
+                </svg>
+                <span class="tool-label">Buffer FIFO</span>
+                <strong class="tool-count-badge" data-tool-count="BUFFER">0</strong>
+              </div>
+              <small class="tool-meta" data-tool-reason="BUFFER"></small>
+            </button>
+            <button type="button" data-tool="SENSOR" aria-pressed="false" title="Sensor">
+              <div class="tool-btn-main">
+                <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <span class="tool-label">Sensor</span>
+                <strong class="tool-count-badge" data-tool-count="SENSOR">0</strong>
+              </div>
+              <small class="tool-meta" data-tool-reason="SENSOR"></small>
+            </button>
+            <button type="button" data-tool="SPLITTER" aria-pressed="false" title="Divisor">
+              <div class="tool-btn-main">
+                <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M3 12h6m0 0l6-6h6M9 12l6 6h6" />
+                </svg>
+                <span class="tool-label">Divisor</span>
+                <strong class="tool-count-badge" data-tool-count="SPLITTER">0</strong>
+              </div>
+              <small class="tool-meta" data-tool-reason="SPLITTER"></small>
+            </button>
+            <button type="button" data-tool="MERGER" aria-pressed="false" title="Mesclador">
+              <div class="tool-btn-main">
+                <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M3 6h6l6 6M3 18h6l6-6M15 12h6" />
+                </svg>
+                <span class="tool-label">Mesclador</span>
+                <strong class="tool-count-badge" data-tool-count="MERGER">0</strong>
+              </div>
+              <small class="tool-meta" data-tool-reason="MERGER"></small>
+            </button>
+            <button type="button" data-tool="ASSEMBLER" aria-pressed="false" title="Montadora">
+              <div class="tool-btn-main">
+                <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="4" y="12" width="16" height="8" rx="2" />
+                  <path d="M12 12V5m0 0l-3 3m3-3l3 3" />
+                </svg>
+                <span class="tool-label">Montadora</span>
+                <strong class="tool-count-badge" data-tool-count="ASSEMBLER">0</strong>
+              </div>
+              <small class="tool-meta" data-tool-reason="ASSEMBLER"></small>
+            </button>
             <span class="tool-group-label" data-i18n="hud.groupEdit">Edição</span>
             <button type="button" data-tool="REMOVE" aria-pressed="false" title="Remover">
               <div class="tool-btn-main">
@@ -365,20 +418,7 @@
             hidden
           >
             <h2 id="processor-rules-heading">Receitas do Processador SHIFT</h2>
-            <div class="rule-grid">
-              <label for="blue-rule-mode">Bloco azul</label>
-              <select id="blue-rule-mode" data-rule="BLUE_BLANK">
-                <option value="NONE">Sem regra</option>
-                <option value="CUT">CORTE (Placa cortada)</option>
-                <option value="PRESS">PRENSA (Bloco prensado)</option>
-              </select>
-              <label for="amber-rule-mode">Bloco âmbar</label>
-              <select id="amber-rule-mode" data-rule="AMBER_BLANK">
-                <option value="NONE">Sem regra</option>
-                <option value="CUT">CORTE (Placa cortada)</option>
-                <option value="PRESS">PRENSA (Bloco prensado)</option>
-              </select>
-            </div>
+            <div id="processor-rule-grid" class="rule-grid rule-slot-grid"></div>
             <button id="save-processor-rules" type="button" class="btn-primary">
               Salvar receitas
             </button>
@@ -391,21 +431,37 @@
             hidden
           >
             <h2 id="diverter-rules-heading">Rotas do Desviador</h2>
-            <div class="rule-grid">
-              <label for="cut-route">Placa cortada</label>
-              <select id="cut-route">
-                <option value="NONE">Sem regra</option>
-                <option value="A">A · frente</option>
-                <option value="B">B · direita</option>
-              </select>
-              <label for="pressed-route">Bloco prensado</label>
-              <select id="pressed-route">
-                <option value="NONE">Sem regra</option>
-                <option value="A">A · frente</option>
-                <option value="B">B · direita</option>
-              </select>
-            </div>
+            <div id="diverter-rule-grid" class="rule-grid rule-slot-grid"></div>
             <button id="save-diverter-rules" type="button" class="btn-primary">Salvar rotas</button>
+          </section>
+
+          <section
+            id="sensor-config-panel"
+            class="inspector-card rule-card"
+            aria-labelledby="sensor-config-heading"
+            hidden
+          >
+            <h2 id="sensor-config-heading">Configuração do Sensor</h2>
+            <div class="rule-grid">
+              <label for="sensor-watch-item">Item monitorado</label>
+              <select id="sensor-watch-item"></select>
+            </div>
+            <button id="save-sensor-config" type="button" class="btn-primary">Salvar sensor</button>
+          </section>
+
+          <section
+            id="assembler-config-panel"
+            class="inspector-card rule-card"
+            aria-labelledby="assembler-config-heading"
+            hidden
+          >
+            <h2 id="assembler-config-heading">Receita da Montadora</h2>
+            <div class="rule-grid">
+              <label for="assembler-recipe">Produto</label>
+              <select id="assembler-recipe"></select>
+            </div>
+            <p id="assembler-recipe-inputs" class="muted-note"></p>
+            <button id="save-assembler-config" type="button" class="btn-primary">Salvar receita</button>
           </section>
           </div>
 

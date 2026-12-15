@@ -11,7 +11,14 @@ import {
   RingGeometry,
   SphereGeometry,
   type Scene,
+  type Object3D,
 } from 'three';
+import {
+  animateAdvancedParts,
+  buildAdvancedEquipment,
+  isAdvancedEquipment,
+  type AdvancedEquipmentType,
+} from './equipment-models';
 import type { Component, Direction } from '../domain/component.model';
 import type { GridCell, GridDimensions } from '../domain/grid.model';
 import { gridToWorld } from '../domain/grid.model';
@@ -43,6 +50,7 @@ type AnimatedMachine = {
   processorLight?: Mesh<SphereGeometry, MeshBasicMaterial>;
   diverterArm?: Group;
   diverterBaseRotation?: number;
+  advanced?: { type: AdvancedEquipmentType; parts: readonly Object3D[] };
 };
 
 export class ComponentView {
@@ -104,6 +112,15 @@ export class ComponentView {
 
   animate(time: number): void {
     for (const [componentId, parts] of this.animationParts) {
+      if (parts.advanced) {
+        animateAdvancedParts(
+          parts.advanced.parts,
+          parts.advanced.type,
+          time,
+          this.simulationRunning,
+        );
+        continue;
+      }
       const state = this.runtimeStates.get(componentId);
       if (!state) continue;
       if (parts.processorHead) {
@@ -263,7 +280,7 @@ export class ComponentView {
       );
       stripe.position.y = 0.16;
       item.add(stripe);
-    } else {
+    } else if (component.type === 'DIVERTER') {
       const body = new Mesh(new BoxGeometry(0.56, 0.42, 0.56), mat);
       body.position.y = 0.34;
       item.add(body);
@@ -285,6 +302,12 @@ export class ComponentView {
       );
       arm.position.set(0, 0.04, 0);
       pivot.add(arm);
+    } else if (isAdvancedEquipment(component.type)) {
+      const model = new Group();
+      model.rotation.y = -directionAngle[component.direction];
+      item.add(model);
+      const built = buildAdvancedEquipment(component.type, model, mat);
+      animated.advanced = { type: component.type, parts: built.animated };
     }
 
     const vector = directionVector[component.direction];
@@ -320,7 +343,10 @@ export class ComponentView {
     item.traverse((object) => {
       if (object instanceof Mesh) object.castShadow = !ghost;
     });
-    if (!ghost && (animated.processorHead || animated.diverterArm)) {
+    if (
+      !ghost &&
+      (animated.processorHead || animated.diverterArm || animated.advanced)
+    ) {
       this.animationParts.set(component.id, animated);
     }
   }

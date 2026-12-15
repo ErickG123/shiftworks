@@ -1,4 +1,6 @@
 import type {
+  AssemblerRecipeId,
+  ItemType,
   Component,
   ComponentInventory,
   DiverterRule,
@@ -32,6 +34,8 @@ export type EditorCommand =
   | Readonly<{ kind: 'REMOVE'; componentId: string }>
   | Readonly<{ kind: 'SET_PROCESSOR_RULES'; componentId: string; rules: readonly ProcessorRule[] }>
   | Readonly<{ kind: 'SET_DIVERTER_RULES'; componentId: string; rules: readonly DiverterRule[] }>
+  | Readonly<{ kind: 'SET_SENSOR_ITEM'; componentId: string; itemType: ItemType }>
+  | Readonly<{ kind: 'SET_ASSEMBLER_RECIPE'; componentId: string; recipeId: AssemblerRecipeId }>
   | Readonly<{ kind: 'SET_MODE'; mode: EditorMode }>;
 
 export type EditorErrorCode =

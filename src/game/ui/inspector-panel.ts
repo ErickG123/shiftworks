@@ -44,21 +44,21 @@ export class InspectorPanelController {
 
     const procPanel = app.querySelector('#processor-rule-panel');
     const divPanel = app.querySelector('#diverter-rule-panel');
-    if (procPanel || divPanel) {
+    const configPanels = [
+      procPanel,
+      divPanel,
+      app.querySelector('#sensor-config-panel'),
+      app.querySelector('#assembler-config-panel'),
+    ].filter((panel): panel is Element => panel !== null);
+    if (configPanels.length > 0) {
       this.observer = new MutationObserver(() => {
-        if (
-          (procPanel && !procPanel.hasAttribute('hidden')) ||
-          (divPanel && !divPanel.hasAttribute('hidden'))
-        ) {
+        if (configPanels.some((panel) => !panel.hasAttribute('hidden'))) {
           setTab('selection');
         }
       });
-      if (procPanel) {
-        this.observer.observe(procPanel, { attributes: true, attributeFilter: ['hidden'] });
-      }
-      if (divPanel) {
-        this.observer.observe(divPanel, { attributes: true, attributeFilter: ['hidden'] });
-      }
+      configPanels.forEach((panel) =>
+        this.observer?.observe(panel, { attributes: true, attributeFilter: ['hidden'] }),
+      );
     } else {
       this.observer = null;
     }

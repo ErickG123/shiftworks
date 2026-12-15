@@ -3,14 +3,28 @@ import {
   getLevel,
   type PlayableLevel,
 } from '../domain/level-catalog.model';
-import type {
-  Component,
-  Direction,
-  DiverterRule,
-  EditableComponent,
-  EditableComponentType,
-  ProcessorRule,
+import {
+  ALL_ASSEMBLER_RECIPE_IDS,
+  ALL_ITEM_TYPES,
+  getInventoryCount,
+  MAX_DEVICE_RULES,
+  PROCESSOR_INPUT_TYPES,
+  type AssemblerRecipeId,
+  type Component,
+  type Direction,
+  type DiverterRule,
+  type EditableComponent,
+  type EditableComponentType,
+  type ItemType,
+  type ProcessorRule,
 } from '../domain/component.model';
+import { getAssemblerRecipe } from '../domain/recipes.model';
+import {
+  readRuleSlots,
+  renderRuleSlots,
+  renderSingleSelect,
+  setRuleGridDisabled,
+} from '../ui/rule-editor-panel';
 import {
   createSandboxEditorState,
   createSandboxLevel,
@@ -59,6 +73,7 @@ import type { SceneManager } from '../rendering/scene-manager';
 import {
   formatComponentType,
   formatDirection,
+  formatItemType,
   i18n,
 } from '../../i18n';
 
@@ -79,7 +94,7 @@ function nextClockwiseDirection(direction: Direction): Direction {
 }
 
 function isBuildTool(tool: Tool): tool is EditableComponentType {
-  return tool === 'CONVEYOR' || tool === 'PROCESSOR' || tool === 'DIVERTER';
+  return tool !== 'SELECT' && tool !== 'REMOVE';
 }
 
 function errorMessage(code: EditorErrorCode): string {
@@ -134,12 +149,18 @@ export class EditorController {
   private readonly directionSelect: HTMLSelectElement;
   private readonly toolbar: HTMLElement;
   private readonly rulePanel: HTMLElement;
-  private readonly blueRule: HTMLSelectElement;
-  private readonly amberRule: HTMLSelectElement;
+  private readonly processorGrid: HTMLElement;
+  private readonly sensorPanel: HTMLElement;
+  private readonly sensorSelect: HTMLSelectElement;
+  private readonly saveSensorButton: HTMLButtonElement;
+  private readonly assemblerPanel: HTMLElement;
+  private readonly assemblerSelect: HTMLSelectElement;
+  private readonly assemblerInputs: HTMLElement;
+  private readonly saveAssemblerButton: HTMLButtonElement;
+  private ruleRenderKey = '';
   private readonly saveRulesButton: HTMLButtonElement;
   private readonly diverterRulePanel: HTMLElement;
-  private readonly cutRoute: HTMLSelectElement;
-  private readonly pressedRoute: HTMLSelectElement;
+  private readonly diverterGrid: HTMLElement;
   private readonly saveDiverterRulesButton: HTMLButtonElement;
   private readonly levelSelect: HTMLSelectElement;
   private readonly levelInstructions: HTMLElement;
@@ -225,12 +246,17 @@ export class EditorController {
     this.directionSelect = document.querySelector<HTMLSelectElement>('#placement-direction')!;
     this.toolbar = document.querySelector<HTMLElement>('#editor-toolbar')!;
     this.rulePanel = document.querySelector<HTMLElement>('#processor-rule-panel')!;
-    this.blueRule = document.querySelector<HTMLSelectElement>('#blue-rule-mode')!;
-    this.amberRule = document.querySelector<HTMLSelectElement>('#amber-rule-mode')!;
+    this.processorGrid = document.querySelector<HTMLElement>('#processor-rule-grid')!;
+    this.sensorPanel = document.querySelector<HTMLElement>('#sensor-config-panel')!;
+    this.sensorSelect = document.querySelector<HTMLSelectElement>('#sensor-watch-item')!;
+    this.saveSensorButton = document.querySelector<HTMLButtonElement>('#save-sensor-config')!;
+    this.assemblerPanel = document.querySelector<HTMLElement>('#assembler-config-panel')!;
+    this.assemblerSelect = document.querySelector<HTMLSelectElement>('#assembler-recipe')!;
+    this.assemblerInputs = document.querySelector<HTMLElement>('#assembler-recipe-inputs')!;
+    this.saveAssemblerButton = document.querySelector<HTMLButtonElement>('#save-assembler-config')!;
     this.saveRulesButton = document.querySelector<HTMLButtonElement>('#save-processor-rules')!;
     this.diverterRulePanel = document.querySelector<HTMLElement>('#diverter-rule-panel')!;
-    this.cutRoute = document.querySelector<HTMLSelectElement>('#cut-route')!;
-    this.pressedRoute = document.querySelector<HTMLSelectElement>('#pressed-route')!;
+    this.diverterGrid = document.querySelector<HTMLElement>('#diverter-rule-grid')!;
     this.saveDiverterRulesButton =
       document.querySelector<HTMLButtonElement>('#save-diverter-rules')!;
     this.levelSelect = document.querySelector<HTMLSelectElement>('#level-select')!;
@@ -247,6 +273,9 @@ export class EditorController {
     this.toolbar.addEventListener('click', this.handleToolbarClick);
     this.saveRulesButton.addEventListener('click', this.saveProcessorRules);
     this.saveDiverterRulesButton.addEventListener('click', this.saveDiverterRules);
+    this.saveSensorButton.addEventListener('click', this.saveSensorConfig);
+    this.saveAssemblerButton.addEventListener('click', this.saveAssemblerConfig);
+    this.assemblerSelect.addEventListener('change', this.renderAssemblerInputs);
     this.levelSelect.addEventListener('change', this.handleLevelChange);
     this.gameModeSelect.addEventListener('change', this.handleGameModeChange);
     this.sandboxSourceSelect.addEventListener('change', this.handleSourceModeChange);
@@ -459,11 +488,13 @@ export class EditorController {
     this.sandboxSourceSelect.disabled = !isEditing;
     this.clearSandboxButton.disabled = !isEditing;
     this.loadExampleButton.disabled = !isEditing;
-    this.blueRule.disabled = !isEditing;
-    this.amberRule.disabled = !isEditing;
+    setRuleGridDisabled(this.processorGrid, !isEditing);
+    setRuleGridDisabled(this.diverterGrid, !isEditing);
+    this.sensorSelect.disabled = !isEditing;
+    this.saveSensorButton.disabled = !isEditing;
+    this.assemblerSelect.disabled = !isEditing;
+    this.saveAssemblerButton.disabled = !isEditing;
     this.saveRulesButton.disabled = !isEditing;
-    this.cutRoute.disabled = !isEditing;
-    this.pressedRoute.disabled = !isEditing;
     this.saveDiverterRulesButton.disabled = !isEditing;
 
     const cancelBtn = this.toolbar.querySelector<HTMLButtonElement>('[data-action="cancel"]');
@@ -614,6 +645,9 @@ export class EditorController {
     this.toolbar.removeEventListener('click', this.handleToolbarClick);
     this.saveRulesButton.removeEventListener('click', this.saveProcessorRules);
     this.saveDiverterRulesButton.removeEventListener('click', this.saveDiverterRules);
+    this.saveSensorButton.removeEventListener('click', this.saveSensorConfig);
+    this.saveAssemblerButton.removeEventListener('click', this.saveAssemblerConfig);
+    this.assemblerSelect.removeEventListener('change', this.renderAssemblerInputs);
     this.levelSelect.removeEventListener('change', this.handleLevelChange);
     this.gameModeSelect.removeEventListener('change', this.handleGameModeChange);
     this.sandboxSourceSelect.removeEventListener('change', this.handleSourceModeChange);
@@ -892,39 +926,115 @@ export class EditorController {
 
   private readonly saveProcessorRules = (): void => {
     if (!this.selectedId) return;
-    const rules: ProcessorRule[] = [];
-    if (this.blueRule.value !== 'NONE') {
-      rules.push({
-        when: 'BLUE_BLANK',
-        then: this.blueRule.value as ProcessorRule['then'],
-      });
-    }
-    if (this.amberRule.value !== 'NONE') {
-      rules.push({
-        when: 'AMBER_BLANK',
-        then: this.amberRule.value as ProcessorRule['then'],
-      });
-    }
+    const rules = readRuleSlots(this.processorGrid) as ProcessorRule[];
     this.apply({ kind: 'SET_PROCESSOR_RULES', componentId: this.selectedId, rules });
   };
 
   private readonly saveDiverterRules = (): void => {
     if (!this.selectedId) return;
-    const rules: DiverterRule[] = [];
-    if (this.cutRoute.value !== 'NONE') {
-      rules.push({
-        when: 'CUT_PLATE',
-        then: this.cutRoute.value as DiverterRule['then'],
-      });
-    }
-    if (this.pressedRoute.value !== 'NONE') {
-      rules.push({
-        when: 'PRESSED_BLOCK',
-        then: this.pressedRoute.value as DiverterRule['then'],
-      });
-    }
+    const rules = readRuleSlots(this.diverterGrid) as DiverterRule[];
     this.apply({ kind: 'SET_DIVERTER_RULES', componentId: this.selectedId, rules });
   };
+
+  private readonly saveSensorConfig = (): void => {
+    if (!this.selectedId) return;
+    this.apply({
+      kind: 'SET_SENSOR_ITEM',
+      componentId: this.selectedId,
+      itemType: this.sensorSelect.value as ItemType,
+    });
+  };
+
+  private readonly saveAssemblerConfig = (): void => {
+    if (!this.selectedId) return;
+    this.apply({
+      kind: 'SET_ASSEMBLER_RECIPE',
+      componentId: this.selectedId,
+      recipeId: this.assemblerSelect.value as AssemblerRecipeId,
+    });
+  };
+
+  private readonly renderAssemblerInputs = (): void => {
+    const recipe = getAssemblerRecipe(this.assemblerSelect.value as AssemblerRecipeId);
+    this.assemblerInputs.textContent = i18n.t('inspector.assemblerInputs', {
+      a: formatItemType(recipe.inputA),
+      b: formatItemType(recipe.inputB),
+    });
+  };
+
+  /** Rebuilds device configuration controls only when the selection or its config changes. */
+  private syncConfigPanels(selected: Component | null): void {
+    const processor = selected?.type === 'PROCESSOR' ? selected : undefined;
+    const diverter = selected?.type === 'DIVERTER' ? selected : undefined;
+    const sensor = selected?.type === 'SENSOR' ? selected : undefined;
+    const assembler = selected?.type === 'ASSEMBLER' ? selected : undefined;
+    this.rulePanel.hidden = !processor;
+    this.diverterRulePanel.hidden = !diverter;
+    this.sensorPanel.hidden = !sensor;
+    this.assemblerPanel.hidden = !assembler;
+    if (!selected) {
+      this.ruleRenderKey = '';
+      return;
+    }
+    const editable = this.state.mode === 'EDITING';
+    const key = `${i18n.getLocale()}|${editable}|${JSON.stringify(selected)}`;
+    if (key === this.ruleRenderKey) return;
+    this.ruleRenderKey = key;
+    const noneLabel = i18n.t('inspector.noRule');
+    if (processor) {
+      renderRuleSlots(this.processorGrid, {
+        slots: MAX_DEVICE_RULES,
+        conditions: PROCESSOR_INPUT_TYPES.map((value) => ({
+          value,
+          label: formatItemType(value),
+        })),
+        targets: (['CUT', 'PRESS'] as const).map((value) => ({
+          value,
+          label: i18n.t(value === 'CUT' ? 'inspector.modeCut' : 'inspector.modePress'),
+        })),
+        noneLabel,
+        conditionAriaLabel: (n) => i18n.t('inspector.ruleInput', { n }),
+        targetAriaLabel: (n) => i18n.t('inspector.ruleMode', { n }),
+        current: processor.rules,
+        disabled: !editable,
+      });
+    }
+    if (diverter) {
+      renderRuleSlots(this.diverterGrid, {
+        slots: MAX_DEVICE_RULES,
+        conditions: ALL_ITEM_TYPES.map((value) => ({ value, label: formatItemType(value) })),
+        targets: [
+          { value: 'A', label: i18n.t('inspector.routeA') },
+          { value: 'B', label: i18n.t('inspector.routeB') },
+        ],
+        noneLabel,
+        conditionAriaLabel: (n) => i18n.t('inspector.ruleInput', { n }),
+        targetAriaLabel: (n) => i18n.t('inspector.ruleRoute', { n }),
+        current: diverter.rules,
+        disabled: !editable,
+      });
+    }
+    if (sensor) {
+      renderSingleSelect(
+        this.sensorSelect,
+        ALL_ITEM_TYPES.map((value) => ({ value, label: formatItemType(value) })),
+        sensor.watchItemType,
+      );
+      this.sensorSelect.disabled = !editable;
+    }
+    if (assembler) {
+      renderSingleSelect(
+        this.assemblerSelect,
+        ALL_ASSEMBLER_RECIPE_IDS.map((value) => ({
+          value,
+          label: formatItemType(getAssemblerRecipe(value).output),
+        })),
+        assembler.recipeId,
+      );
+      this.assemblerSelect.disabled = !editable;
+      this.renderAssemblerInputs();
+    }
+  }
 
   private apply(command: Parameters<typeof reduceEditor>[1]): void {
     const beforeState = this.state;
@@ -976,6 +1086,10 @@ export class EditorController {
       this.status.textContent = i18n.t('editor.processorRulesSaved');
     } else if (command.kind === 'SET_DIVERTER_RULES') {
       this.status.textContent = i18n.t('editor.diverterRoutesSaved');
+    } else if (command.kind === 'SET_SENSOR_ITEM') {
+      this.status.textContent = i18n.t('editor.sensorSaved');
+    } else if (command.kind === 'SET_ASSEMBLER_RECIPE') {
+      this.status.textContent = i18n.t('editor.assemblerSaved');
     }
     this.refresh();
   }
@@ -1011,7 +1125,7 @@ export class EditorController {
       if (countBadge && isBuildTool(toolKey)) {
         countBadge.textContent = this.state.unlimitedInventory
           ? '∞'
-          : String(this.state.inventory[toolKey]);
+          : String(getInventoryCount(this.state.inventory, toolKey));
       }
 
       const reasonBadge = button.querySelector<HTMLElement>(
@@ -1126,27 +1240,7 @@ export class EditorController {
       }
     }
 
-    const selectedProcessor =
-      selectedComponent?.type === 'PROCESSOR' ? selectedComponent : undefined;
-    const selectedDiverter =
-      selectedComponent?.type === 'DIVERTER' ? selectedComponent : undefined;
-    this.rulePanel.hidden = !selectedProcessor;
-    this.diverterRulePanel.hidden = !selectedDiverter;
-    if (selectedProcessor) {
-      this.blueRule.value =
-        selectedProcessor.rules.find((rule) => rule.when === 'BLUE_BLANK')?.then ??
-        'NONE';
-      this.amberRule.value =
-        selectedProcessor.rules.find((rule) => rule.when === 'AMBER_BLANK')?.then ??
-        'NONE';
-    }
-    if (selectedDiverter) {
-      this.cutRoute.value =
-        selectedDiverter.rules.find((rule) => rule.when === 'CUT_PLATE')?.then ?? 'NONE';
-      this.pressedRoute.value =
-        selectedDiverter.rules.find((rule) => rule.when === 'PRESSED_BLOCK')?.then ??
-        'NONE';
-    }
+    this.syncConfigPanels(selectedComponent);
 
     const canRotateSelected = Boolean(selectedComponent && !selectedComponent.isFixed);
     const canRotateGhost = isBuildTool(this.tool);

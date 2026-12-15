@@ -13,6 +13,7 @@ import type { Component, ComponentType } from '../domain/component.model';
 import { getEquipmentCatalogEntry } from '../domain/equipment-catalog.model';
 import type { PreviewLifecycleState } from '../domain/expansion-contracts.model';
 import { ComponentView, type MachineVisualState } from './component-view';
+import { isAdvancedEquipment } from './equipment-models';
 import { disposeSceneResources } from './grid-view';
 import { i18n } from '../../i18n';
 import previewModalHtml from '../ui/equipment-preview-modal.html?raw';
@@ -68,6 +69,54 @@ function buildPreviewComponent(type: ComponentType): Component {
         { when: 'CUT_PLATE' as const, then: 'A' as const },
         { when: 'PRESSED_BLOCK' as const, then: 'B' as const },
       ]),
+    });
+  }
+  if (type === 'BUFFER') {
+    return Object.freeze({
+      id: 'preview-buffer',
+      type: 'BUFFER',
+      isFixed: false,
+      position,
+      direction: 'E',
+      capacity: 4,
+    });
+  }
+  if (type === 'SENSOR') {
+    return Object.freeze({
+      id: 'preview-sensor',
+      type: 'SENSOR',
+      isFixed: false,
+      position,
+      direction: 'E',
+      watchItemType: 'BLUE_BLANK',
+    });
+  }
+  if (type === 'SPLITTER') {
+    return Object.freeze({
+      id: 'preview-splitter',
+      type: 'SPLITTER',
+      isFixed: false,
+      position,
+      direction: 'E',
+    });
+  }
+  if (type === 'MERGER') {
+    return Object.freeze({
+      id: 'preview-merger',
+      type: 'MERGER',
+      isFixed: false,
+      position,
+      direction: 'E',
+    });
+  }
+  if (type === 'ASSEMBLER') {
+    return Object.freeze({
+      id: 'preview-assembler',
+      type: 'ASSEMBLER',
+      isFixed: false,
+      position,
+      direction: 'E',
+      recipeId: 'FRAME',
     });
   }
   return Object.freeze({
@@ -359,11 +408,39 @@ export class EquipmentPreviewCard {
       return;
     }
 
-    if (this.demoItem) {
+    if (isAdvancedEquipment(this.activeType)) {
+      this.componentView?.setRuntimeStates([], true);
+      this.componentView?.animate(ms);
+      this.animateAdvancedDemoItem(this.activeType, cycle);
+    } else if (this.demoItem) {
       this.demoItem.position.set(-0.85 + cycle * 1.7, 0.5, 0);
     }
     if (captionEl) {
       captionEl.textContent = i18n.t(`preview.caption.${this.activeType}`);
+    }
+  }
+
+  /** Demo-only item motion for the advanced machines; independent of the simulation engine. */
+  private animateAdvancedDemoItem(type: ComponentType, cycle: number): void {
+    const item = this.demoItem;
+    if (!item) return;
+    const secondHalf = cycle >= 0.5;
+    const t = (cycle * 2) % 1;
+    const material = item.material as MeshStandardMaterial;
+    if (type === 'SPLITTER') {
+      if (secondHalf) item.position.set(0, 0.5, t * 0.9);
+      else item.position.set(t * 0.9, 0.5, 0);
+      material.color.set(secondHalf ? 0xf59e0b : 0x38bdf8);
+    } else if (type === 'MERGER') {
+      if (secondHalf) item.position.set(0, 0.5, -0.9 + t * 0.9);
+      else item.position.set(-0.9 + t * 0.9, 0.5, 0);
+      material.color.set(secondHalf ? 0xf59e0b : 0x38bdf8);
+    } else if (type === 'ASSEMBLER') {
+      item.position.set(-0.85 + cycle * 1.7, 0.5, 0);
+      material.color.set(secondHalf ? 0x6366f1 : 0x38bdf8);
+    } else {
+      item.position.set(-0.85 + cycle * 1.7, 0.5, 0);
+      material.color.set(0x38bdf8);
     }
   }
 

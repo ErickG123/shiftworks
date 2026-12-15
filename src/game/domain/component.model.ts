@@ -15,7 +15,29 @@ export type ItemType =
   | 'CONTROL_MODULE'
   | 'AUTOMATION_UNIT';
 
+export const ALL_ITEM_TYPES: readonly ItemType[] = Object.freeze([
+  'BLUE_BLANK',
+  'AMBER_BLANK',
+  'CUT_PLATE',
+  'PRESSED_BLOCK',
+  'COPPER_BLANK',
+  'COPPER_STRIP',
+  'INSULATOR',
+  'CIRCUIT',
+  'FRAME',
+  'CONTROL_MODULE',
+  'AUTOMATION_UNIT',
+]);
+
 export type MachineMode = 'CUT' | 'PRESS';
+
+export const PROCESSOR_INPUT_TYPES = Object.freeze([
+  'BLUE_BLANK',
+  'AMBER_BLANK',
+  'COPPER_BLANK',
+] as const);
+
+export const MAX_DEVICE_RULES = 2;
 
 export type ProcessorRule = Readonly<{
   when: 'BLUE_BLANK' | 'AMBER_BLANK' | 'COPPER_BLANK';
@@ -162,6 +184,13 @@ export const ALL_EDITABLE_TYPES: readonly EditableComponentType[] = Object.freez
   'SPLITTER',
   'MERGER',
   'ASSEMBLER',
+]);
+
+export const ALL_ASSEMBLER_RECIPE_IDS: readonly AssemblerRecipeId[] = Object.freeze([
+  'CIRCUIT',
+  'FRAME',
+  'CONTROL_MODULE',
+  'AUTOMATION_UNIT',
 ]);
 
 export function getInventoryCount(
