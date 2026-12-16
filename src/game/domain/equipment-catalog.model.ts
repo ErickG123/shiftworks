@@ -80,8 +80,6 @@ export const EQUIPMENT_CATALOG: readonly EquipmentCatalogEntry[] = Object.freeze
   advancedEntry('ASSEMBLER', 'L14', 'ASSEMBLER_CRAFT'),
 ]);
 
-export function getEquipmentCatalogEntry(
-  id: ComponentType,
-): EquipmentCatalogEntry | undefined {
+export function getEquipmentCatalogEntry(id: ComponentType): EquipmentCatalogEntry | undefined {
   return EQUIPMENT_CATALOG.find((entry) => entry.id === id);
 }

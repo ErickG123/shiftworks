@@ -150,8 +150,7 @@ export type SimulationEventPayload =
   | Readonly<{ kind: 'RULE_MISSING'; componentId: string; itemId: string; itemType: ItemType }>
   | Readonly<{ kind: 'GOAL_COMPLETED'; outputId: string; itemType: ItemType }>;
 
-export type SimulationEvent = SimulationEventPayload &
-  Readonly<{ tick: number; sequence: number }>;
+export type SimulationEvent = SimulationEventPayload & Readonly<{ tick: number; sequence: number }>;
 
 export type StepResult = Readonly<{
   state: SimulationState;

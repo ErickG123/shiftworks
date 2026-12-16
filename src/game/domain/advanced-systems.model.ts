@@ -1,15 +1,30 @@
-import type { Component, Direction, EditableComponentType, ItemType, MachineMode } from './component.model';
+import type {
+  Component,
+  Direction,
+  EditableComponentType,
+  ItemType,
+  MachineMode,
+} from './component.model';
 import type { EditorErrorCode, EditorState } from './editor.model';
 import type { FactoryBlueprint } from './expansion-contracts.model';
 import type { GridCell } from './grid.model';
 import type { ItemInstance } from './simulation.model';
 import { reduceEditor, validatePlacement } from '../editor/editor-reducer';
-import { createSandboxLevel, type SandboxLevel, type SourceSequenceMode } from './sandbox-level.model';
+import {
+  createSandboxLevel,
+  type SandboxLevel,
+  type SourceSequenceMode,
+} from './sandbox-level.model';
 
 /* --- SW-104: Programmable Sensors (EXP-14) --- */
 export type SensorRule =
   | Readonly<{ id: string; kind: 'ITEM_TYPE_MATCH'; itemType: ItemType; targetMode: MachineMode }>
-  | Readonly<{ id: string; kind: 'DELIVERY_COUNT_REACHED'; threshold: number; targetMode: MachineMode }>;
+  | Readonly<{
+      id: string;
+      kind: 'DELIVERY_COUNT_REACHED';
+      threshold: number;
+      targetMode: MachineMode;
+    }>;
 
 export function evaluateSensorRules(
   rules: readonly SensorRule[],
@@ -139,7 +154,9 @@ export function applyBlueprintAtomically(
   state: EditorState,
   blueprint: FactoryBlueprint,
   anchor: GridCell,
-): Readonly<{ ok: true; state: EditorState } | { ok: false; state: EditorState; error: EditorErrorCode }> {
+): Readonly<
+  { ok: true; state: EditorState } | { ok: false; state: EditorState; error: EditorErrorCode }
+> {
   if (state.mode !== 'EDITING') {
     return Object.freeze({ ok: false, state, error: 'NOT_EDITING' });
   }
@@ -160,7 +177,10 @@ export function applyBlueprintAtomically(
       return Object.freeze({ ok: false, state, error: err });
     }
     requiredByType[entry.type] += 1;
-    if (!state.unlimitedInventory && requiredByType[entry.type] > (state.inventory[entry.type] ?? 0)) {
+    if (
+      !state.unlimitedInventory &&
+      requiredByType[entry.type] > (state.inventory[entry.type] ?? 0)
+    ) {
       return Object.freeze({ ok: false, state, error: 'INVENTORY_EXCEEDED' });
     }
   }

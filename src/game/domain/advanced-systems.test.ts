@@ -17,12 +17,28 @@ import { createEditorState } from './editor.model';
 describe('Advanced P2 Deterministic Systems (EXP-12..EXP-20: SW-104..SW-115)', () => {
   it('evaluates programmable sensor rules deterministically (SW-104)', () => {
     const rules = [
-      { id: 's1', kind: 'ITEM_TYPE_MATCH' as const, itemType: 'AMBER_BLANK' as const, targetMode: 'PRESS' as const },
-      { id: 's2', kind: 'DELIVERY_COUNT_REACHED' as const, threshold: 3, targetMode: 'CUT' as const },
+      {
+        id: 's1',
+        kind: 'ITEM_TYPE_MATCH' as const,
+        itemType: 'AMBER_BLANK' as const,
+        targetMode: 'PRESS' as const,
+      },
+      {
+        id: 's2',
+        kind: 'DELIVERY_COUNT_REACHED' as const,
+        threshold: 3,
+        targetMode: 'CUT' as const,
+      },
     ];
-    expect(evaluateSensorRules(rules, { incomingItemType: 'AMBER_BLANK', deliveredCount: 0 })).toBe('PRESS');
-    expect(evaluateSensorRules(rules, { incomingItemType: 'BLUE_BLANK', deliveredCount: 3 })).toBe('CUT');
-    expect(evaluateSensorRules(rules, { incomingItemType: 'BLUE_BLANK', deliveredCount: 1 })).toBeNull();
+    expect(evaluateSensorRules(rules, { incomingItemType: 'AMBER_BLANK', deliveredCount: 0 })).toBe(
+      'PRESS',
+    );
+    expect(evaluateSensorRules(rules, { incomingItemType: 'BLUE_BLANK', deliveredCount: 3 })).toBe(
+      'CUT',
+    );
+    expect(
+      evaluateSensorRules(rules, { incomingItemType: 'BLUE_BLANK', deliveredCount: 1 }),
+    ).toBeNull();
   });
 
   it('preserves base CUT/PRESS recipes and supports chained recipes (SW-105)', () => {
@@ -66,7 +82,12 @@ describe('Advanced P2 Deterministic Systems (EXP-12..EXP-20: SW-104..SW-115)', (
   it('resolves dynamic production order phases by logical tick (SW-106)', () => {
     const schedule = [
       { phaseId: 'p1', activateAtTick: 0, requiredItemType: 'CUT_PLATE' as const, quantity: 3 },
-      { phaseId: 'p2', activateAtTick: 40, requiredItemType: 'PRESSED_BLOCK' as const, quantity: 3 },
+      {
+        phaseId: 'p2',
+        activateAtTick: 40,
+        requiredItemType: 'PRESSED_BLOCK' as const,
+        quantity: 3,
+      },
     ];
     expect(resolveActiveOrderPhase(schedule, 10)?.phaseId).toBe('p1');
     expect(resolveActiveOrderPhase(schedule, 40)?.phaseId).toBe('p2');

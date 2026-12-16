@@ -343,10 +343,7 @@ export class ComponentView {
     item.traverse((object) => {
       if (object instanceof Mesh) object.castShadow = !ghost;
     });
-    if (
-      !ghost &&
-      (animated.processorHead || animated.diverterArm || animated.advanced)
-    ) {
+    if (!ghost && (animated.processorHead || animated.diverterArm || animated.advanced)) {
       this.animationParts.set(component.id, animated);
     }
   }

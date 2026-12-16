@@ -27,30 +27,30 @@
 
 ## 3. Technical evidence
 
-| Command/check | Executed? | Actual result | Notes |
-|---|---:|---|---|
-| `npm run lint` | Yes | PASS | ESLint exit code 0. |
-| `npm run typecheck` | Yes | PASS | Strict TypeScript exit code 0. |
-| `npm run test` | Yes | PASS | 12 test files, 54 tests passed, including the all-orientation test expansion. |
-| `npm run build` | Yes | PASS | Vite build passed; JS chunk 579.65 kB triggers the >500 kB advisory. |
-| `npm run test:e2e` | No | NOT_RUN | No E2E script is defined. |
-| `npm run dev -- --version` | Yes | PASS | Local npm script reports `vite/8.3.8`. |
-| GET `/`, `/src/main.ts`, simulation engine on port 3000 | Yes | PASS | All three requests returned HTTP 200. |
-| Manual browser/screenshot at 1280×720 | No | NOT_RUN | No screenshot or visual interaction evidence was captured. |
+| Command/check                                           | Executed? | Actual result | Notes                                                                         |
+| ------------------------------------------------------- | --------: | ------------- | ----------------------------------------------------------------------------- |
+| `npm run lint`                                          |       Yes | PASS          | ESLint exit code 0.                                                           |
+| `npm run typecheck`                                     |       Yes | PASS          | Strict TypeScript exit code 0.                                                |
+| `npm run test`                                          |       Yes | PASS          | 12 test files, 54 tests passed, including the all-orientation test expansion. |
+| `npm run build`                                         |       Yes | PASS          | Vite build passed; JS chunk 579.65 kB triggers the >500 kB advisory.          |
+| `npm run test:e2e`                                      |        No | NOT_RUN       | No E2E script is defined.                                                     |
+| `npm run dev -- --version`                              |       Yes | PASS          | Local npm script reports `vite/8.3.8`.                                        |
+| GET `/`, `/src/main.ts`, simulation engine on port 3000 |       Yes | PASS          | All three requests returned HTTP 200.                                         |
+| Manual browser/screenshot at 1280×720                   |        No | NOT_RUN       | No screenshot or visual interaction evidence was captured.                    |
 
 ## 4. Acceptance criteria
 
-| Criterion | Status | Evidence |
-|---|---|---|
-| TC-015: duplicate rule configuration rejected | PASS | Editor reducer and layout validator tests; invalid layout throws before Start. |
-| TC-016: missing rule holds item and reports diagnostic | PASS | Processor runtime test covers held input and single RULE_MISSING event. |
-| TC-017: A front / B right after rotation | PASS | Port tests cover four orientations; routing integration test follows B at N orientation. |
-| TC-018: wrong output type is rejected and does not advance a goal | PASS | `routing-output.test.ts` asserts ITEM_REJECTED and unchanged progress. |
-| TC-019: partial delivery does not win early | PASS | Quantity-two goal remains RUNNING after first delivery. |
-| TC-020: complete goals enter RESULT | PASS | Quantity-one delivery records goal and transitions to RESULT. |
-| Configure four rules without code | PARTIAL | Processor and Diverter panels expose four typed selects; no browser interaction evidence. |
-| Output route is physically connected and type checked | PASS | Pure port matching and engine delivery/rejection tests. |
-| G07 complete | PARTIAL | UI is implemented, but manual browser/E2E validation has not been performed. |
+| Criterion                                                         | Status  | Evidence                                                                                  |
+| ----------------------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------- |
+| TC-015: duplicate rule configuration rejected                     | PASS    | Editor reducer and layout validator tests; invalid layout throws before Start.            |
+| TC-016: missing rule holds item and reports diagnostic            | PASS    | Processor runtime test covers held input and single RULE_MISSING event.                   |
+| TC-017: A front / B right after rotation                          | PASS    | Port tests cover four orientations; routing integration test follows B at N orientation.  |
+| TC-018: wrong output type is rejected and does not advance a goal | PASS    | `routing-output.test.ts` asserts ITEM_REJECTED and unchanged progress.                    |
+| TC-019: partial delivery does not win early                       | PASS    | Quantity-two goal remains RUNNING after first delivery.                                   |
+| TC-020: complete goals enter RESULT                               | PASS    | Quantity-one delivery records goal and transitions to RESULT.                             |
+| Configure four rules without code                                 | PARTIAL | Processor and Diverter panels expose four typed selects; no browser interaction evidence. |
+| Output route is physically connected and type checked             | PASS    | Pure port matching and engine delivery/rejection tests.                                   |
+| G07 complete                                                      | PARTIAL | UI is implemented, but manual browser/E2E validation has not been performed.              |
 
 ## 5. Problems, debts and risks
 

@@ -3,10 +3,7 @@ import { SimulationSetupError, validateSimulationLayout } from './layout-validat
 import type { SessionResult, SimulationState } from './simulation.model';
 import { emptySimulationMetrics, snapshotLevel } from './simulation.model';
 
-function resetRuntime(
-  state: SimulationState,
-  mode: SimulationState['mode'],
-): SimulationState {
+function resetRuntime(state: SimulationState, mode: SimulationState['mode']): SimulationState {
   const components = state.layout.components;
   return Object.freeze({
     tick: 0,
@@ -72,9 +69,7 @@ function resetRuntime(
     splitters: Object.freeze(
       components
         .filter((component) => component.type === 'SPLITTER')
-        .map((component) =>
-          Object.freeze({ componentId: component.id, nextPort: 'A' as const }),
-        ),
+        .map((component) => Object.freeze({ componentId: component.id, nextPort: 'A' as const })),
     ),
     assemblers: Object.freeze(
       components
@@ -90,9 +85,7 @@ function resetRuntime(
           }),
         ),
     ),
-    goals: Object.freeze(
-      state.layout.goals.map((goal) => Object.freeze({ goal, delivered: 0 })),
-    ),
+    goals: Object.freeze(state.layout.goals.map((goal) => Object.freeze({ goal, delivered: 0 }))),
     diagnostics: Object.freeze([]),
     metrics: Object.freeze({
       ...emptySimulationMetrics(),

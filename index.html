@@ -8,6 +8,7 @@
       content="SHIFTWORKS is a deterministic factory automation puzzle game."
     />
     <meta name="theme-color" content="#0b1120" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>SHIFTWORKS - Automation Puzzle Factory</title>
     <link rel="stylesheet" href="/src/styles/main.css" />
   </head>
@@ -51,7 +52,11 @@
               Sound is off. Turn it on to hear optional effects.
             </output>
           </div>
-          <div class="runtime-badges visually-hidden" aria-labelledby="status-heading" aria-live="polite">
+          <div
+            class="runtime-badges visually-hidden"
+            aria-labelledby="status-heading"
+            aria-live="polite"
+          >
             <h2 id="status-heading" class="visually-hidden">Runtime</h2>
             <span class="badge">
               <span class="visually-hidden">Game systems: </span>
@@ -147,7 +152,14 @@
             </button>
             <button type="button" data-tool="BUFFER" aria-pressed="false" title="Buffer FIFO">
               <div class="tool-btn-main">
-                <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <svg
+                  class="tool-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
                   <rect x="3" y="6" width="18" height="12" rx="2" />
                   <path d="M8 6v12M12 6v12M16 6v12" />
                 </svg>
@@ -158,7 +170,14 @@
             </button>
             <button type="button" data-tool="SENSOR" aria-pressed="false" title="Sensor">
               <div class="tool-btn-main">
-                <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <svg
+                  class="tool-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
                   <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
                   <circle cx="12" cy="12" r="3" />
                 </svg>
@@ -169,7 +188,14 @@
             </button>
             <button type="button" data-tool="SPLITTER" aria-pressed="false" title="Divisor">
               <div class="tool-btn-main">
-                <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <svg
+                  class="tool-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
                   <path d="M3 12h6m0 0l6-6h6M9 12l6 6h6" />
                 </svg>
                 <span class="tool-label">Divisor</span>
@@ -179,7 +205,14 @@
             </button>
             <button type="button" data-tool="MERGER" aria-pressed="false" title="Mesclador">
               <div class="tool-btn-main">
-                <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <svg
+                  class="tool-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
                   <path d="M3 6h6l6 6M3 18h6l6-6M15 12h6" />
                 </svg>
                 <span class="tool-label">Mesclador</span>
@@ -189,7 +222,14 @@
             </button>
             <button type="button" data-tool="ASSEMBLER" aria-pressed="false" title="Montadora">
               <div class="tool-btn-main">
-                <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <svg
+                  class="tool-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
                   <rect x="4" y="12" width="16" height="8" rx="2" />
                   <path d="M12 12V5m0 0l-3 3m3-3l3 3" />
                 </svg>
@@ -299,7 +339,9 @@
             </div>
 
             <details class="controls-hint-popover">
-              <summary id="controls-hint-summary" data-i18n="hud.controlsHintSummary">Atalhos</summary>
+              <summary id="controls-hint-summary" data-i18n="hud.controlsHintSummary">
+                Atalhos
+              </summary>
               <span id="camera-controls-hint" class="camera-controls-hint">
                 WASD: Mover câmera · Q/E: Girar visão 90° · R: Girar peça · Scroll: Zoom
               </span>
@@ -341,7 +383,12 @@
                 E ↻
               </button>
               <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">-</button>
-              <button id="zoom-reset" type="button" aria-label="Reset camera and zoom" title="Centralizar câmera">
+              <button
+                id="zoom-reset"
+                type="button"
+                aria-label="Reset camera and zoom"
+                title="Centralizar câmera"
+              >
                 100%
               </button>
               <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
@@ -359,7 +406,8 @@
 
           <div id="paused-callout-banner" class="paused-callout-banner" hidden>
             <span id="paused-callout-text">
-              Simulação pausada. Inspecione o tabuleiro, retome a produção ou volte ao modo de edição.
+              Simulação pausada. Inspecione o tabuleiro, retome a produção ou volte ao modo de
+              edição.
             </span>
             <div class="paused-callout-actions">
               <button id="paused-resume-cta" type="button">Retomar</button>
@@ -380,113 +428,159 @@
           </div>
 
           <p id="keyboard-help" class="visually-hidden">
-            Keyboard: WASD pans the camera, Q and E rotate the camera in 90-degree steps, R rotates the active ghost preview or selected component, Space starts or pauses the simulation, and Escape cancels the active build tool.
+            Keyboard: WASD pans the camera, Q and E rotate the camera in 90-degree steps, R rotates
+            the active ghost preview or selected component, Space starts or pauses the simulation,
+            and Escape cancels the active build tool.
           </p>
         </section>
 
         <aside id="right-inspector-panel" class="right-inspector" aria-label="Factory inspector">
           <div class="inspector-tabs" role="tablist" aria-label="Inspector sections">
-            <button type="button" role="tab" data-inspector-tab="objective" aria-selected="true" data-i18n="hud.tabObjective">Objetivo</button>
-            <button type="button" role="tab" data-inspector-tab="selection" aria-selected="false" data-i18n="hud.tabSelection">Seleção</button>
-            <button type="button" role="tab" data-inspector-tab="diagnostics" aria-selected="false" data-i18n="hud.tabDiagnostics">Diagnóstico</button>
-            <button type="button" role="tab" data-inspector-tab="resources" aria-selected="false" data-i18n="hud.tabResources">Recursos</button>
+            <button
+              type="button"
+              role="tab"
+              data-inspector-tab="objective"
+              aria-selected="true"
+              data-i18n="hud.tabObjective"
+            >
+              Objetivo
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-inspector-tab="selection"
+              aria-selected="false"
+              data-i18n="hud.tabSelection"
+            >
+              Seleção
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-inspector-tab="diagnostics"
+              aria-selected="false"
+              data-i18n="hud.tabDiagnostics"
+            >
+              Diagnóstico
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-inspector-tab="resources"
+              aria-selected="false"
+              data-i18n="hud.tabResources"
+            >
+              Recursos
+            </button>
           </div>
           <div class="inspector-tab-pane" data-inspector-pane="objective">
-          <section class="inspector-card objective-card" aria-labelledby="lesson-heading">
-            <h2 id="lesson-heading">Objetivo da Fase</h2>
-            <p id="level-instructions"></p>
-            <output id="goal-status" class="goal-status-pill">No output goals configured.</output>
-          </section>
+            <section class="inspector-card objective-card" aria-labelledby="lesson-heading">
+              <h2 id="lesson-heading">Objetivo da Fase</h2>
+              <p id="level-instructions"></p>
+              <output id="goal-status" class="goal-status-pill">No output goals configured.</output>
+            </section>
           </div>
 
           <div class="inspector-tab-pane" data-inspector-pane="selection" hidden>
-          <section
-            id="selected-component-card"
-            class="inspector-card"
-            aria-labelledby="selected-component-heading"
-          >
-            <h2 id="selected-component-heading">Inspetor de Peça</h2>
-            <p id="selected-component-details" class="selected-component-details">
-              Nenhuma peça selecionada.
-            </p>
-          </section>
+            <section
+              id="selected-component-card"
+              class="inspector-card"
+              aria-labelledby="selected-component-heading"
+            >
+              <h2 id="selected-component-heading">Inspetor de Peça</h2>
+              <p id="selected-component-details" class="selected-component-details">
+                Nenhuma peça selecionada.
+              </p>
+            </section>
 
-          <section
-            id="processor-rule-panel"
-            class="inspector-card rule-card"
-            aria-labelledby="processor-rules-heading"
-            hidden
-          >
-            <h2 id="processor-rules-heading">Receitas do Processador SHIFT</h2>
-            <div id="processor-rule-grid" class="rule-grid rule-slot-grid"></div>
-            <button id="save-processor-rules" type="button" class="btn-primary">
-              Salvar receitas
-            </button>
-          </section>
+            <section
+              id="processor-rule-panel"
+              class="inspector-card rule-card"
+              aria-labelledby="processor-rules-heading"
+              hidden
+            >
+              <h2 id="processor-rules-heading">Receitas do Processador SHIFT</h2>
+              <div id="processor-rule-grid" class="rule-grid rule-slot-grid"></div>
+              <button id="save-processor-rules" type="button" class="btn-primary">
+                Salvar receitas
+              </button>
+            </section>
 
-          <section
-            id="diverter-rule-panel"
-            class="inspector-card rule-card"
-            aria-labelledby="diverter-rules-heading"
-            hidden
-          >
-            <h2 id="diverter-rules-heading">Rotas do Desviador</h2>
-            <div id="diverter-rule-grid" class="rule-grid rule-slot-grid"></div>
-            <button id="save-diverter-rules" type="button" class="btn-primary">Salvar rotas</button>
-          </section>
+            <section
+              id="diverter-rule-panel"
+              class="inspector-card rule-card"
+              aria-labelledby="diverter-rules-heading"
+              hidden
+            >
+              <h2 id="diverter-rules-heading">Rotas do Desviador</h2>
+              <div id="diverter-rule-grid" class="rule-grid rule-slot-grid"></div>
+              <button id="save-diverter-rules" type="button" class="btn-primary">
+                Salvar rotas
+              </button>
+            </section>
 
-          <section
-            id="sensor-config-panel"
-            class="inspector-card rule-card"
-            aria-labelledby="sensor-config-heading"
-            hidden
-          >
-            <h2 id="sensor-config-heading">Configuração do Sensor</h2>
-            <div class="rule-grid">
-              <label for="sensor-watch-item">Item monitorado</label>
-              <select id="sensor-watch-item"></select>
-            </div>
-            <button id="save-sensor-config" type="button" class="btn-primary">Salvar sensor</button>
-          </section>
+            <section
+              id="sensor-config-panel"
+              class="inspector-card rule-card"
+              aria-labelledby="sensor-config-heading"
+              hidden
+            >
+              <h2 id="sensor-config-heading">Configuração do Sensor</h2>
+              <div class="rule-grid">
+                <label for="sensor-watch-item">Item monitorado</label>
+                <select id="sensor-watch-item"></select>
+              </div>
+              <button id="save-sensor-config" type="button" class="btn-primary">
+                Salvar sensor
+              </button>
+            </section>
 
-          <section
-            id="assembler-config-panel"
-            class="inspector-card rule-card"
-            aria-labelledby="assembler-config-heading"
-            hidden
-          >
-            <h2 id="assembler-config-heading">Receita da Montadora</h2>
-            <div class="rule-grid">
-              <label for="assembler-recipe">Produto</label>
-              <select id="assembler-recipe"></select>
-            </div>
-            <p id="assembler-recipe-inputs" class="muted-note"></p>
-            <button id="save-assembler-config" type="button" class="btn-primary">Salvar receita</button>
-          </section>
+            <section
+              id="assembler-config-panel"
+              class="inspector-card rule-card"
+              aria-labelledby="assembler-config-heading"
+              hidden
+            >
+              <h2 id="assembler-config-heading">Receita da Montadora</h2>
+              <div class="rule-grid">
+                <label for="assembler-recipe">Produto</label>
+                <select id="assembler-recipe"></select>
+              </div>
+              <p id="assembler-recipe-inputs" class="muted-note"></p>
+              <button id="save-assembler-config" type="button" class="btn-primary">
+                Salvar receita
+              </button>
+            </section>
           </div>
 
           <div class="inspector-tab-pane" data-inspector-pane="diagnostics" hidden>
-          <section class="inspector-card inspector-status" aria-labelledby="ports-heading">
-            <h2 id="ports-heading">Diagnóstico e Portas</h2>
-            <output id="machine-status" class="simulation-message">Processador: Ocioso</output>
-            <p id="connections" class="muted-note">
-              As portas conectam-se às células adjacentes automaticamente.
-            </p>
-            <output id="editor-feedback" class="editor-feedback" aria-live="polite">
-              Selecione uma ferramenta à esquerda, use R para girar a prévia e clique em uma célula vazia.
-            </output>
-            <output id="placement-feedback" class="placement-feedback" aria-live="off"></output>
-          </section>
+            <section class="inspector-card inspector-status" aria-labelledby="ports-heading">
+              <h2 id="ports-heading">Diagnóstico e Portas</h2>
+              <output id="machine-status" class="simulation-message">Processador: Ocioso</output>
+              <p id="connections" class="muted-note">
+                As portas conectam-se às células adjacentes automaticamente.
+              </p>
+              <output id="editor-feedback" class="editor-feedback" aria-live="polite">
+                Selecione uma ferramenta à esquerda, use R para girar a prévia e clique em uma
+                célula vazia.
+              </output>
+              <output id="placement-feedback" class="placement-feedback" aria-live="off"></output>
+              <section class="diagnostics-readout" aria-labelledby="bottleneck-heading">
+                <h3 id="bottleneck-heading" data-i18n="diagnostics.bottlenecks">Gargalos ativos</h3>
+                <output id="bottleneck-list" aria-live="polite"></output>
+                <output id="efficiency-snapshot" aria-live="polite"></output>
+              </section>
+            </section>
           </div>
 
           <div class="inspector-tab-pane" data-inspector-pane="resources" hidden>
-          <details class="inspector-card inspector-collapsible" open>
-            <summary id="inventory-heading" class="inspector-summary">Orçamento de Peças</summary>
-            <ul id="inventory" class="inventory-list"></ul>
-            <output id="storage-status" class="storage-status" aria-live="polite">
-              Progresso e preferências são salvos localmente quando disponível.
-            </output>
-          </details>
+            <details class="inspector-card inspector-collapsible" open>
+              <summary id="inventory-heading" class="inspector-summary">Orçamento de Peças</summary>
+              <ul id="inventory" class="inventory-list"></ul>
+              <output id="storage-status" class="storage-status" aria-live="polite">
+                Progresso e preferências são salvos localmente quando disponível.
+              </output>
+            </details>
           </div>
         </aside>
       </div>
@@ -556,11 +650,22 @@
           </div>
 
           <output id="result-summary" class="victory-summary-line" aria-live="polite"></output>
+          <section class="result-diagnostics" aria-labelledby="result-achievements-heading">
+            <h3 id="result-achievements-heading" data-i18n="result.achievements">
+              Conquistas desta tentativa
+            </h3>
+            <output id="result-achievements"></output>
+          </section>
+          <section class="result-diagnostics" aria-labelledby="result-diagnostics-heading">
+            <h3 id="result-diagnostics-heading" data-i18n="diagnostics.runSummary">
+              Eficiência da tentativa
+            </h3>
+            <output id="result-efficiency" aria-live="polite"></output>
+            <output id="result-bottlenecks"></output>
+          </section>
 
           <div class="result-actions victory-actions">
-            <button id="next-level" type="button" class="btn-primary" disabled>
-              Próxima fase
-            </button>
+            <button id="next-level" type="button" class="btn-primary" disabled>Próxima fase</button>
             <button id="replay-simulation" type="button" disabled>Repetir fase</button>
             <button id="result-edit-factory" type="button">Editar fábrica</button>
             <button id="result-level-select" type="button">Selecionar fase</button>
@@ -597,6 +702,13 @@
         </output>
         <output
           id="simulation-announcement"
+          class="visually-hidden"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        ></output>
+        <output
+          id="achievement-announcement"
           class="visually-hidden"
           role="status"
           aria-live="polite"

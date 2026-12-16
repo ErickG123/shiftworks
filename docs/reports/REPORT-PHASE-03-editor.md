@@ -28,32 +28,32 @@
 
 ## 3. Technical evidence
 
-| Command/check | Executed? | Actual result | Notes |
-|---|---:|---|---|
-| `node --check` over `src/**/*.ts` | Yes | PASS | Syntax parsing only; does not resolve imports or type-check. |
-| `npm run lint` | No at phase close | NOT_RUN then | Dependencies were unavailable at the time; later full install and lint are recorded in the follow-up. |
-| `npm run typecheck` | No at phase close | NOT_RUN then | Dependencies were unavailable at the time; later typecheck is recorded in the follow-up. |
-| `npm run test` | No at phase close | NOT_RUN then | Vitest could not spawn workers at the time; later suite results are recorded in the follow-up. |
-| `npm run build` | No at phase close | NOT_RUN then | Dependencies were unavailable at the time; later build is recorded in the follow-up. |
-| `npm run test:e2e` | No | NOT_RUN | No E2E script exists in the current package manifest. |
-| Browser validation / screenshot at 1280×720 | No | NOT_RUN | Dev server runs, but Three.js is absent; preview and layout have not been visually inspected. |
-| Initial `npm run dev -- --host 127.0.0.1 --port 3000` | Yes | FAIL | Windows reported `'vite' não é reconhecido` because the interrupted install omitted `.bin/vite.cmd`. |
-| `node node_modules/vite/bin/vite.js --version` | Yes | PASS | Vite package itself is present and reports `vite/8.3.8`. |
-| `npm install` with proxies removed and workspace cache | Yes | FAIL | Global cache attempt failed with `EPERM`; retry stalled without output and was interrupted after 80 seconds. |
-| `npm install --offline --ignore-scripts --cache .npm-cache` | Yes | FAIL | `ENOTCACHED` for `why-is-node-running`; dependency graph remains incomplete. |
-| `npm run dev -- --host 127.0.0.1 --port 3000` after dependency install | Yes | PASS | Standard npm shim starts Vite 8.3.8; server listens on port 3000. |
-| `Invoke-WebRequest http://127.0.0.1:3000/src/main.ts` | Yes | PASS | Vite returns HTTP 200 for the main module after Three.js installation. This does not validate WebGL visuals. |
-| `npm install` | Yes, after phase close | PASS | Installed project dependencies and generated `package-lock.json`; npm reported 11 high severity advisories. |
+| Command/check                                                          |              Executed? | Actual result | Notes                                                                                                        |
+| ---------------------------------------------------------------------- | ---------------------: | ------------- | ------------------------------------------------------------------------------------------------------------ |
+| `node --check` over `src/**/*.ts`                                      |                    Yes | PASS          | Syntax parsing only; does not resolve imports or type-check.                                                 |
+| `npm run lint`                                                         |      No at phase close | NOT_RUN then  | Dependencies were unavailable at the time; later full install and lint are recorded in the follow-up.        |
+| `npm run typecheck`                                                    |      No at phase close | NOT_RUN then  | Dependencies were unavailable at the time; later typecheck is recorded in the follow-up.                     |
+| `npm run test`                                                         |      No at phase close | NOT_RUN then  | Vitest could not spawn workers at the time; later suite results are recorded in the follow-up.               |
+| `npm run build`                                                        |      No at phase close | NOT_RUN then  | Dependencies were unavailable at the time; later build is recorded in the follow-up.                         |
+| `npm run test:e2e`                                                     |                     No | NOT_RUN       | No E2E script exists in the current package manifest.                                                        |
+| Browser validation / screenshot at 1280×720                            |                     No | NOT_RUN       | Dev server runs, but Three.js is absent; preview and layout have not been visually inspected.                |
+| Initial `npm run dev -- --host 127.0.0.1 --port 3000`                  |                    Yes | FAIL          | Windows reported `'vite' não é reconhecido` because the interrupted install omitted `.bin/vite.cmd`.         |
+| `node node_modules/vite/bin/vite.js --version`                         |                    Yes | PASS          | Vite package itself is present and reports `vite/8.3.8`.                                                     |
+| `npm install` with proxies removed and workspace cache                 |                    Yes | FAIL          | Global cache attempt failed with `EPERM`; retry stalled without output and was interrupted after 80 seconds. |
+| `npm install --offline --ignore-scripts --cache .npm-cache`            |                    Yes | FAIL          | `ENOTCACHED` for `why-is-node-running`; dependency graph remains incomplete.                                 |
+| `npm run dev -- --host 127.0.0.1 --port 3000` after dependency install |                    Yes | PASS          | Standard npm shim starts Vite 8.3.8; server listens on port 3000.                                            |
+| `Invoke-WebRequest http://127.0.0.1:3000/src/main.ts`                  |                    Yes | PASS          | Vite returns HTTP 200 for the main module after Three.js installation. This does not validate WebGL visuals. |
+| `npm install`                                                          | Yes, after phase close | PASS          | Installed project dependencies and generated `package-lock.json`; npm reported 11 high severity advisories.  |
 
 ## 4. Acceptance criteria
 
-| Criterion | Status | Evidence |
-|---|---|---|
-| Build, remove and rotate a layout by mouse | PARTIAL | Toolbar and grid callbacks are implemented; runtime interaction was not exercised. |
-| Four negative cases have tests and clear feedback | PARTIAL | Tests and UI error messages cover occupied, out-of-bounds, fixed component and empty inventory. Vitest/browser were not run. RUNNING edit lock is also covered by a test. |
-| UI capture shows ports and valid/invalid previews | NOT_RUN | Port markers and color-coded ghost preview are implemented; no screenshot was captured. |
-| Inventory is reversible across place/remove | PARTIAL | Pure reducer updates counts and a test asserts return on removal; test not run. |
-| Ports connect adjacent components by orientation without cables | PARTIAL | Pure adjacency matcher and tests are implemented; not run. |
+| Criterion                                                       | Status  | Evidence                                                                                                                                                                  |
+| --------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Build, remove and rotate a layout by mouse                      | PARTIAL | Toolbar and grid callbacks are implemented; runtime interaction was not exercised.                                                                                        |
+| Four negative cases have tests and clear feedback               | PARTIAL | Tests and UI error messages cover occupied, out-of-bounds, fixed component and empty inventory. Vitest/browser were not run. RUNNING edit lock is also covered by a test. |
+| UI capture shows ports and valid/invalid previews               | NOT_RUN | Port markers and color-coded ghost preview are implemented; no screenshot was captured.                                                                                   |
+| Inventory is reversible across place/remove                     | PARTIAL | Pure reducer updates counts and a test asserts return on removal; test not run.                                                                                           |
+| Ports connect adjacent components by orientation without cables | PARTIAL | Pure adjacency matcher and tests are implemented; not run.                                                                                                                |
 
 ## 5. Open issues and risks
 

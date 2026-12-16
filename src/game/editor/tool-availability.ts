@@ -8,9 +8,7 @@ import type { EditorMode } from '../domain/editor.model';
 export type EditorTool = 'SELECT' | EditableComponentType | 'REMOVE';
 
 export type ToolAvailabilityReasonKey =
-  | 'tools.finishRunToEdit'
-  | 'tools.notAvailable'
-  | 'tools.noRemaining';
+  'tools.finishRunToEdit' | 'tools.notAvailable' | 'tools.noRemaining';
 
 export type ToolAvailability = Readonly<{
   enabled: boolean;
@@ -38,11 +36,7 @@ export function getToolAvailability(params: {
       reason: 'Finish or exit the current run to edit',
       reasonKey: 'tools.finishRunToEdit',
       remaining:
-        tool === 'REMOVE'
-          ? null
-          : unlimitedInventory
-            ? null
-            : getInventoryCount(inventory, tool),
+        tool === 'REMOVE' ? null : unlimitedInventory ? null : getInventoryCount(inventory, tool),
     };
   }
 

@@ -9,7 +9,6 @@
 
 Você é o agente responsável pela **implementação real** da fase EXP-00. Não responda somente com plano. Audite o código real, implemente, integre, valide e documente; evite mexer no que já está correto.
 
-
 ## Regras transversais — não negociar
 
 1. Leia **antes de codificar**: `AGENTS.md`, regras/skills válidas de `.agents/`, GDD/SPECs/ADRs/roadmap, auditorias e relatórios da fase anterior. Leia `shiftworks-expansion-prompts/docs/00-PRINCIPIOS-E-REGRAS-EXECUCAO.md` e os documentos aplicáveis neste pacote. Se diretórios forem diferentes no repositório, descubra-os, não invente caminhos.
@@ -21,16 +20,18 @@ Você é o agente responsável pela **implementação real** da fase EXP-00. Nã
 7. Atualizar documentação SDD e regras `.agents/` se mudarem as convenções, sem duplicações. Criar relatório da fase com gate explícito e resumo de dependências para próxima execução.
 8. Se algum requisito importante não for validado, status PARCIAL. Se uma mudança ameaça a estabilidade da build jogável, interromper a expansão e preservar a versão funcional.
 
-
 ## Escopo específico e instruções de implementação
 
 ### Diagnóstico técnico inicial
+
 - Inspecionar repositório real: Vite, TS, Three.js, DOM/HTML/CSS, módulos, simulação, níveis, tutorial, progresso, i18n, qualidade e CI; mapear arquivos/fluxos com evidências.
 - Reproduzir falhas já relatadas, se ainda existirem: `R` não gira esteira na construção/tutorial; ao pausar não retorna à edição; L02 sem esteiras quando necessárias; câmera e HUD com layout instável; win-card lateral; mensagens de item tipo `BLUE_BLANK` em inglês.
 - Não presumir que o bug persiste. Se já resolvido, registrar evidência dos cenários E2E e manter o comportamento. Diferenciar impossibilidade intencional de equipar peças em nível vs falha de interface.
 - Capturar baseline de navegação Menu → L01 → vitória → desbloqueio L02 → Processor → L03 → Diverter, sem inventar testes inexistentes; usar screenshots do browser quando houver automação.
 - Analisar .agents/ e AGENTS.md e identificar normas repetidas/inconsistentes com separação `.html/.ts/.css`, models/types/constants e i18n. Corrigir exclusivamente erros triviais validados, reservar decisões novas à fase 01.
+
 ### Plano incremental
+
 - Elaborar inventário de features existentes / ausentes / parciais, responsáveis e testes.
 - Classificar risco de regressão no engine determinístico; produzir decisões de priorização P0 jam, P1 polish, P2 pós-jam.
 - Identificar scripts e ambiente de execução dos testes. Não alterar lógica de fases apenas para tornar teste verde.

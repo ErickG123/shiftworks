@@ -1,11 +1,15 @@
 import { expect, test } from '@playwright/test';
 
-test('Sandbox reuses the factory and remains playable when localStorage is blocked', async ({ page }) => {
+test('Sandbox reuses the factory and remains playable when localStorage is blocked', async ({
+  page,
+}) => {
   test.setTimeout(120_000);
   await page.addInitScript(() => {
     Object.defineProperty(window, 'localStorage', {
       configurable: true,
-      get() { throw new DOMException('Storage is blocked', 'SecurityError'); },
+      get() {
+        throw new DOMException('Storage is blocked', 'SecurityError');
+      },
     });
   });
   await page.goto('/');
@@ -33,8 +37,12 @@ test('Sandbox reuses the factory and remains playable when localStorage is block
   await page.locator('#load-sandbox-example').click();
   await page.locator('#start-simulation').click();
   await expect(page.locator('#pause-simulation')).toBeEnabled();
-  await expect(page.locator('#goal-status')).toContainText(/A \(out-a\) [1-9]/, { timeout: 45_000 });
-  await expect(page.locator('#goal-status')).toContainText(/B \(out-b\) [1-9]/, { timeout: 45_000 });
+  await expect(page.locator('#goal-status')).toContainText(/A \(out-a\) [1-9]/, {
+    timeout: 45_000,
+  });
+  await expect(page.locator('#goal-status')).toContainText(/B \(out-b\) [1-9]/, {
+    timeout: 45_000,
+  });
   await expect(page.locator('#simulation-message')).not.toContainText('complete');
   await page.locator('#pause-simulation').click();
   await page.locator('#reset-simulation').click();

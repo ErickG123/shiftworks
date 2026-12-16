@@ -8,12 +8,12 @@
 
 ## 1. Matriz de Permissões por Estado da Sessão
 
-| Estado | Selecionar / Inspecionar | Colocar / Girar / Remover / Salvar Regras | Comandos Habilitados | Feedback Visual no HUD |
-|---|---|---|---|---|
-| `EDITING` | Sim (seleciona peça e abre inspetor editável) | Sim (sujeito ao orçamento da fase e células livres) | `Iniciar`, `Girar (R)`, `Cancelar (Esc)`, troca de fase/modo | Badge `MODO EDIÇÃO`, prévia `ghost` ativa, contadores de peças nos botões |
-| `RUNNING` | Sim (inspeção somente leitura ao clicar em peça) | Não (`NOT_EDITING`) | `Pausar` (primário), `Editar fábrica`, `Reiniciar tentativa` | Badge verde `EM EXECUÇÃO`, itens e máquinas animados |
-| `PAUSED` | Sim (inspeção somente leitura ao clicar em peça) | Não até acionar `Editar fábrica` | `Retomar`, `Editar fábrica` (CTA primário destacado), `Reiniciar tentativa` | Badge âmbar `SIMULAÇÃO PAUSADA` + Banner `#paused-callout-banner` com CTA `Editar fábrica` |
-| `RESULT` | Resultados no Overlay Central (ou `Editar fábrica` / `Esc` para voltar à edição) | Não até acionar `Editar fábrica` | `Próxima fase`, `Repetir fase`, `Editar fábrica`, `Selecionar fase`, `Menu principal` | Overlay modal central `#result-panel` com scrim sobre o viewport 3D |
+| Estado    | Selecionar / Inspecionar                                                         | Colocar / Girar / Remover / Salvar Regras           | Comandos Habilitados                                                                  | Feedback Visual no HUD                                                                     |
+| --------- | -------------------------------------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `EDITING` | Sim (seleciona peça e abre inspetor editável)                                    | Sim (sujeito ao orçamento da fase e células livres) | `Iniciar`, `Girar (R)`, `Cancelar (Esc)`, troca de fase/modo                          | Badge `MODO EDIÇÃO`, prévia `ghost` ativa, contadores de peças nos botões                  |
+| `RUNNING` | Sim (inspeção somente leitura ao clicar em peça)                                 | Não (`NOT_EDITING`)                                 | `Pausar` (primário), `Editar fábrica`, `Reiniciar tentativa`                          | Badge verde `EM EXECUÇÃO`, itens e máquinas animados                                       |
+| `PAUSED`  | Sim (inspeção somente leitura ao clicar em peça)                                 | Não até acionar `Editar fábrica`                    | `Retomar`, `Editar fábrica` (CTA primário destacado), `Reiniciar tentativa`           | Badge âmbar `SIMULAÇÃO PAUSADA` + Banner `#paused-callout-banner` com CTA `Editar fábrica` |
+| `RESULT`  | Resultados no Overlay Central (ou `Editar fábrica` / `Esc` para voltar à edição) | Não até acionar `Editar fábrica`                    | `Próxima fase`, `Repetir fase`, `Editar fábrica`, `Selecionar fase`, `Menu principal` | Overlay modal central `#result-panel` com scrim sobre o viewport 3D                        |
 
 ---
 

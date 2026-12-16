@@ -9,11 +9,10 @@
 
 Executar de ponta a ponta a fase **Catálogo, desbloqueios visuais e previews 3D dos oito itens**, integrando os recursos à experiência jogável, sem criar sistemas paralelos ou quebrar o jogo existente.
 
-
 ## Contrato obrigatório desta execução (não omitir)
 
 1. **Ler o repositório antes de modificar**: `AGENTS.md`, `.agents/**`, GDD atual, SPECs, ADRs, auditorias e relatórios anteriores, sobretudo `REPORT-EXP-23-documentacao-release-e-consolidacao.md` e o relatório **CNT** imediatamente anterior. Se o caminho não existir, localizar o equivalente e registrar; não fingir leitura.
-2. **Mapear estado real** com evidência (`arquivo:linha`/testes/prints). O usuário relatou EXP-00..EXP-23 concluídas, 125 testes Vitest, fixtures L01–L03 e 11 E2E. Isso é uma *baseline relatada*, **não prova** que equipamentos avançados estejam acessíveis e utilizáveis no jogo. Reutilizar o que já existe antes de adicionar código.
+2. **Mapear estado real** com evidência (`arquivo:linha`/testes/prints). O usuário relatou EXP-00..EXP-23 concluídas, 125 testes Vitest, fixtures L01–L03 e 11 E2E. Isso é uma _baseline relatada_, **não prova** que equipamentos avançados estejam acessíveis e utilizáveis no jogo. Reutilizar o que já existe antes de adicionar código.
 3. **Implementar, não só analisar**, salvo bloqueador real. Não substituir o motor determinístico, não acoplar lógica a Three.js/DOM/FPS e não criar backend, engine de física ou framework UI novo sem ADR aprovado.
 4. **Governança**: seguir estrutura de `.agents/`; `.model.ts` contratos, `.types.ts` aliases/unions, `.constants.ts` constantes, `.config.ts` configs, templates `.html`, estilo `.css`, implementação `.ts`; aplicar apenas onde há benefício concreto. Atualizar regras existentes sem duplicar normas ou destruir histórico.
 5. **Compatibilidade**: PT-BR padrão + EN completo (catálogos sem texto solto), saves versionados e migráveis, campaign L01–L03 e progressão histórica preservadas. Não apagar progresso/recordes; testes de migração para dados antigos.
@@ -21,17 +20,16 @@ Executar de ponta a ponta a fase **Catálogo, desbloqueios visuais e previews 3D
 7. **Rastreabilidade**: atualizar SPECs/ADRs/GDD/roadmap e escrever relatório `docs/reports/REPORT-CNT-XX-<slug>.md` com status `CONCLUÍDO | PARCIAL | BLOQUEADO`, evidência por critério, riscos e próximo passo. Antes de avançar, validar o gate do prompt corrente.
 8. **Entrega**: manter build utilizável a cada etapa. Não declarar `CONCLUÍDO` só porque tipos, stubs ou testes de unidade passaram; demonstrar fluxo real pelo jogador quando a fase exigir UI.
 
-
 ## Fonte do pacote / contrato
 
-Leia também: `shiftworks-content-progression-prompts/docs/00-GOVERNANCA-E-GATES.md`, `01-CAMPANHA-20-FASES.md`, `02-EQUIPAMENTOS-RECEITAS.md`, `03-PROGRESSAO-CONQUISTAS-E-PONTUACAO.md`, `04-TESTES-ACEITE-E-FIXTURES.md` e `05-ARQUITETURA-E-MIGRACAO.md`. Caminhos desse pacote são *referências de implementação*, não substituem GDD/ADRs atualizados do repo. Leia o relatório `docs/reports/REPORT-CNT-09-*.md` e valide se a fase anterior foi concluída.
+Leia também: `shiftworks-content-progression-prompts/docs/00-GOVERNANCA-E-GATES.md`, `01-CAMPANHA-20-FASES.md`, `02-EQUIPAMENTOS-RECEITAS.md`, `03-PROGRESSAO-CONQUISTAS-E-PONTUACAO.md`, `04-TESTES-ACEITE-E-FIXTURES.md` e `05-ARQUITETURA-E-MIGRACAO.md`. Caminhos desse pacote são _referências de implementação_, não substituem GDD/ADRs atualizados do repo. Leia o relatório `docs/reports/REPORT-CNT-09-*.md` e valide se a fase anterior foi concluída.
 
 ## Implementação obrigatória (específica da fase)
 
 - Mapear catálogo existente e cards de preview `equipment-preview-card.ts`/HTML; não criar outra modal paralela.
 - Inserir **8 tipos operacionais**: Conveyor, SHIFT Processor, Smart Diverter, Buffer, Sensor, Splitter, Merger e Assembler; Source/Output continuam equipamentos de fase conforme regra atual.
 - Para cada tipo, criar descrição pt-BR/en concisa, entradas/saídas, capacidade, uso recomendado, limitações, o que significa locked/out-of-stock e botão de aprendizado.
-- Ao hover/foco: tooltip que não bloqueie drag; ao clicar `?`/Detalhes: card flutuante com modelo Three.js real, loop representando *comportamento funcional*, Play/Pause/Reset, teclado/Esc, descrição e receitas.
+- Ao hover/foco: tooltip que não bloqueie drag; ao clicar `?`/Detalhes: card flutuante com modelo Three.js real, loop representando _comportamento funcional_, Play/Pause/Reset, teclado/Esc, descrição e receitas.
 - Adicionar dicas in-game a partir de falha real: falta de regra, buffer cheio, peça esgotada, direção incorreta; nenhuma dica chama processamento que não existe.
 - Testar troca de idioma com modal aberto, desmontagem sem vazamento, reduced motion, foco, descrições longas, 1280×720 e 1920×1080.
 

@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  DEFAULT_GRID_DIMENSIONS,
-  gridToWorld,
-  isCellInBounds,
-  worldToGrid,
-} from './grid.model';
+import { DEFAULT_GRID_DIMENSIONS, gridToWorld, isCellInBounds, worldToGrid } from './grid.model';
 
 describe('grid/world coordinate transforms', () => {
   it('centers the default 8×8 grid around the world origin', () => {

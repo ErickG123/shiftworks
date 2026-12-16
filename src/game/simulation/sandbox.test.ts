@@ -13,7 +13,11 @@ function runSandbox(mode: SourceSequenceMode) {
   for (let tick = 0; tick < 180; tick += 1) {
     const result = step(state);
     state = result.state;
-    emitted.push(...result.events.filter((event) => event.kind === 'ITEM_EMITTED').map((event) => event.item.type));
+    emitted.push(
+      ...result.events
+        .filter((event) => event.kind === 'ITEM_EMITTED')
+        .map((event) => event.item.type),
+    );
   }
   return { state, emitted };
 }
@@ -28,7 +32,9 @@ describe('shared Sandbox simulation', () => {
     expect(state.mode).toBe('RUNNING');
     expect(state.goals).toEqual([]);
     expect(emitted[0]).toBe(firstItem);
-    expect(Object.values(state.metrics.itemsDeliveredByOutput).reduce((sum, count) => sum + count, 0)).toBeGreaterThan(0);
+    expect(
+      Object.values(state.metrics.itemsDeliveredByOutput).reduce((sum, count) => sum + count, 0),
+    ).toBeGreaterThan(0);
     expect(state.metrics.rejectedCount).toBe(0);
   });
 
@@ -41,10 +47,28 @@ describe('shared Sandbox simulation', () => {
   it('still rejects items that an output does not accept when the Sandbox has no goals', () => {
     const level = createSandboxLevel('BLUE');
     const components: readonly FixedComponent[] = [
-      Object.freeze({ id: 'source-test', type: 'SOURCE', isFixed: true, position: { x: 0, y: 0 }, direction: 'E', sequence: Object.freeze(['BLUE_BLANK' as const]), intervalTicks: 1 }),
-      Object.freeze({ id: 'output-test', type: 'OUTPUT', isFixed: true, position: { x: 1, y: 0 }, direction: 'E', acceptedTypes: Object.freeze(['CUT_PLATE' as const]), label: 'DOCK' }),
+      Object.freeze({
+        id: 'source-test',
+        type: 'SOURCE',
+        isFixed: true,
+        position: { x: 0, y: 0 },
+        direction: 'E',
+        sequence: Object.freeze(['BLUE_BLANK' as const]),
+        intervalTicks: 1,
+      }),
+      Object.freeze({
+        id: 'output-test',
+        type: 'OUTPUT',
+        isFixed: true,
+        position: { x: 1, y: 0 },
+        direction: 'E',
+        acceptedTypes: Object.freeze(['CUT_PLATE' as const]),
+        label: 'DOCK',
+      }),
     ];
-    let state = startSession(createSimulationState({ ...level, fixedComponents: components }, components));
+    let state = startSession(
+      createSimulationState({ ...level, fixedComponents: components }, components),
+    );
     if (!state.ok) throw new Error('Expected the no-goal layout to start.');
     state = { ok: true, state: step(state.state).state };
     expect(state.state.metrics.rejectedCount).toBe(1);

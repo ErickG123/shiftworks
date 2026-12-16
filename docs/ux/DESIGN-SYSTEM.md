@@ -6,16 +6,16 @@ Miniatura industrial 3D, fundo grafite/azul escuro, metais suaves e sinais energ
 
 ## Tokens sugeridos (não vinculados a valores finais)
 
-| Token | Sugestão | Uso |
-|---|---|---|
-| Surface | `#151D2A` | Background HUD/painéis |
-| Raised | `#222E3D` | Painéis contextualizados |
-| Text | `#EDF2F6` | Texto principal |
-| Muted | `#A8B5C5` | Secundário |
-| Accent | `#38B6AD` | Seleção e ações |
-| Warn | `#E2AD52` | Troca de modo/atenção |
-| Error | `#E56B71` | Erros |
-| Blue input | `#4F97D6` | BLUE_BLANK (também forma quadrada) |
+| Token       | Sugestão  | Uso                                  |
+| ----------- | --------- | ------------------------------------ |
+| Surface     | `#151D2A` | Background HUD/painéis               |
+| Raised      | `#222E3D` | Painéis contextualizados             |
+| Text        | `#EDF2F6` | Texto principal                      |
+| Muted       | `#A8B5C5` | Secundário                           |
+| Accent      | `#38B6AD` | Seleção e ações                      |
+| Warn        | `#E2AD52` | Troca de modo/atenção                |
+| Error       | `#E56B71` | Erros                                |
+| Blue input  | `#4F97D6` | BLUE_BLANK (também forma quadrada)   |
 | Amber input | `#DBA04C` | AMBER_BLANK (também forma chanfrada) |
 
 Validar contraste real em CSS e protótipos antes do release; cores são propostas, não resultado auditado. Layout em tokens CSS, espaçamento consistente, sem gradientes exagerados.

@@ -1,8 +1,4 @@
-import {
-  LEVEL_CATALOG,
-  getLevel,
-  type PlayableLevel,
-} from '../domain/level-catalog.model';
+import { LEVEL_CATALOG, getLevel, type PlayableLevel } from '../domain/level-catalog.model';
 import {
   ALL_ASSEMBLER_RECIPE_IDS,
   ALL_ITEM_TYPES,
@@ -55,27 +51,16 @@ import {
   type EditorHistoryState,
 } from '../domain/expansion-contracts.model';
 import { mergeAchievements } from '../domain/achievements.model';
-import {
-  createEditorState,
-  type EditorErrorCode,
-  type EditorState,
-} from '../domain/editor.model';
+import { createEditorState, type EditorErrorCode, type EditorState } from '../domain/editor.model';
 import type { GridCell } from '../domain/grid.model';
 import { findPortConnections } from '../domain/ports.model';
 import { reduceEditor, validatePlacement } from './editor-reducer';
+import { commitConveyorDragPath, planConveyorDragPath } from './drag-path-planner';
 import { getToolAvailability } from './tool-availability';
-import {
-  isGlobalShortcutAllowed,
-  resolveShortcutAction,
-} from '../interaction/keyboard-shortcuts';
+import { isGlobalShortcutAllowed, resolveShortcutAction } from '../interaction/keyboard-shortcuts';
 import { ComponentView, type MachineVisualState } from '../rendering/component-view';
 import type { SceneManager } from '../rendering/scene-manager';
-import {
-  formatComponentType,
-  formatDirection,
-  formatItemType,
-  i18n,
-} from '../../i18n';
+import { formatComponentType, formatDirection, formatItemType, i18n } from '../../i18n';
 
 export type Tool = 'SELECT' | 'REMOVE' | EditableComponentType;
 
@@ -109,15 +94,17 @@ export class EditorController {
     this.persisted.bestResultsByLevel ?? Object.freeze({});
   private unlockedAchievements: readonly AchievementId[] =
     this.persisted.unlockedAchievements ?? Object.freeze([]);
+  private tutorialCompletedIds: readonly string[] =
+    this.persisted.tutorialCompletedIds ?? Object.freeze([]);
   private collectedItemsByType: Readonly<Record<string, number>> =
     this.persisted.collectedItemsByType ?? Object.freeze({});
   private history: EditorHistoryState = createEmptyHistory(40);
   private transactionCounter = 0;
-  private equipmentPreviewHandler: ((type: Component['type'], invoker?: HTMLElement | null) => void) | null = null;
+  private equipmentPreviewHandler:
+    ((type: Component['type'], invoker?: HTMLElement | null) => void) | null = null;
   private gameMode: GameModePreference = this.persisted.preferences.gameMode;
   private lastCampaignLevelId = this.persisted.preferences.levelId;
-  private sandboxSourceMode: SourceSequenceMode =
-    this.persisted.preferences.sourceSequenceMode;
+  private sandboxSourceMode: SourceSequenceMode = this.persisted.preferences.sourceSequenceMode;
   private level: PlayableLevel =
     this.gameMode === 'SANDBOX'
       ? createSandboxLevel(this.sandboxSourceMode)
@@ -170,6 +157,7 @@ export class EditorController {
   private readonly clearSandboxButton: HTMLButtonElement;
   private readonly loadExampleButton: HTMLButtonElement;
   private readonly storageStatus: HTMLOutputElement;
+  private readonly achievementAnnouncement: HTMLOutputElement | null;
 
   private readonly handleLevelChange = (): void => {
     this.selectLevel(this.levelSelect.value);
@@ -203,7 +191,12 @@ export class EditorController {
     }
   };
   private readonly handleKey = (event: KeyboardEvent): void => {
-    if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.repeat && this.state.mode === 'EDITING') {
+    if (
+      (event.ctrlKey || event.metaKey) &&
+      !event.altKey &&
+      !event.repeat &&
+      this.state.mode === 'EDITING'
+    ) {
       const lower = event.key.toLowerCase();
       if (lower === 'z' && !event.shiftKey) {
         event.preventDefault();
@@ -263,12 +256,13 @@ export class EditorController {
     this.levelInstructions = document.querySelector<HTMLElement>('#level-instructions')!;
     this.gameModeSelect = document.querySelector<HTMLSelectElement>('#game-mode-select')!;
     this.sandboxControls = document.querySelector<HTMLElement>('#sandbox-controls')!;
-    this.sandboxSourceSelect =
-      document.querySelector<HTMLSelectElement>('#sandbox-source-mode')!;
+    this.sandboxSourceSelect = document.querySelector<HTMLSelectElement>('#sandbox-source-mode')!;
     this.clearSandboxButton = document.querySelector<HTMLButtonElement>('#clear-sandbox')!;
-    this.loadExampleButton =
-      document.querySelector<HTMLButtonElement>('#load-sandbox-example')!;
+    this.loadExampleButton = document.querySelector<HTMLButtonElement>('#load-sandbox-example')!;
     this.storageStatus = document.querySelector<HTMLOutputElement>('#storage-status')!;
+    this.achievementAnnouncement = document.querySelector<HTMLOutputElement>(
+      '#achievement-announcement',
+    );
 
     this.toolbar.addEventListener('click', this.handleToolbarClick);
     this.saveRulesButton.addEventListener('click', this.saveProcessorRules);
@@ -366,8 +360,21 @@ export class EditorController {
     this.unlockedAchievements = mergeAchievements(this.unlockedAchievements, newlyEarned);
     if (this.unlockedAchievements.length > beforeCount) {
       this.persistPreferences();
+      const titles = newlyEarned.map((id) => i18n.t(`achievements.${id}.title`)).join(' · ');
+      if (this.achievementAnnouncement) {
+        this.achievementAnnouncement.textContent = i18n.t('achievements.unlockedToast', {
+          title: titles,
+        });
+      }
     }
     return newlyEarned;
+  }
+
+  recordTutorialCompletion(tutorialId: 'T00'): readonly AchievementId[] {
+    if (this.tutorialCompletedIds.includes(tutorialId)) return [];
+    this.tutorialCompletedIds = Object.freeze([...this.tutorialCompletedIds, tutorialId]);
+    this.persistPreferences();
+    return this.recordAchievements(['TUTORIAL_GRADUATE']);
   }
 
   setEquipmentPreviewHandler(
@@ -502,9 +509,7 @@ export class EditorController {
 
     if (!isEditing) {
       this.status.textContent =
-        mode === 'RUNNING'
-          ? i18n.t('editor.runningLocked')
-          : i18n.t('editor.pausedLocked');
+        mode === 'RUNNING' ? i18n.t('editor.runningLocked') : i18n.t('editor.pausedLocked');
     }
     this.refresh();
     return true;
@@ -515,8 +520,7 @@ export class EditorController {
       // In PAUSED or RUNNING, clicking inspects the cell/component in read-only mode
       const found =
         this.state.components.find(
-          (component) =>
-            component.position.x === cell.x && component.position.y === cell.y,
+          (component) => component.position.x === cell.x && component.position.y === cell.y,
         ) ?? null;
       this.selectedId = found?.id ?? null;
       this.status.textContent = found
@@ -536,8 +540,7 @@ export class EditorController {
     if (this.tool === 'SELECT') {
       const found =
         this.state.components.find(
-          (component) =>
-            component.position.x === cell.x && component.position.y === cell.y,
+          (component) => component.position.x === cell.x && component.position.y === cell.y,
         ) ?? null;
       this.selectedId = found?.id ?? null;
       if (found) {
@@ -558,8 +561,7 @@ export class EditorController {
 
     if (this.tool === 'REMOVE') {
       const found = this.state.components.find(
-        (component) =>
-          component.position.x === cell.x && component.position.y === cell.y,
+        (component) => component.position.x === cell.x && component.position.y === cell.y,
       );
       if (!found) {
         this.status.textContent = i18n.t('editor.noComponentInCell');
@@ -576,6 +578,53 @@ export class EditorController {
       position: cell,
       direction: this.direction,
     });
+  }
+
+  onDrag(start: GridCell, end: GridCell): void {
+    if (this.state.mode !== 'EDITING' || (start.x === end.x && start.y === end.y)) return;
+    if (this.tool !== 'CONVEYOR') {
+      this.onClick(end);
+      return;
+    }
+
+    const before = this.state;
+    const plan = planConveyorDragPath(before, start, end, this.direction);
+    if (!plan.valid) {
+      this.status.textContent = errorMessage(plan.error ?? 'CELL_OCCUPIED');
+      this.refresh();
+      return;
+    }
+
+    const result = commitConveyorDragPath(before, plan);
+    if (!result.ok) {
+      this.status.textContent = errorMessage(result.error);
+      this.refresh();
+      return;
+    }
+
+    this.state = result.state;
+    this.transactionCounter += 1;
+    this.history = pushHistoryTransaction(this.history, {
+      id: `tx-${this.transactionCounter}`,
+      kind: 'PLACE_DRAG_PATH',
+      before,
+      after: this.state,
+      cellsAffected: plan.segments.map((segment) => segment.position),
+    });
+    if (this.isSandbox()) this.sandboxComponents = this.state.components;
+
+    for (let index = 0; index < plan.segments.length; index += 1) {
+      const componentId = `piece-${before.nextComponentOrdinal + index}`;
+      const placed = this.state.components.find(
+        (component): component is EditableComponent =>
+          component.id === componentId && !component.isFixed,
+      );
+      if (placed) this.emitAction({ kind: 'COMPONENT_PLACED', component: placed });
+    }
+    this.status.textContent = i18n.t('editor.dragPathPlaced', {
+      count: plan.segments.length,
+    });
+    this.refresh();
   }
 
   /**
@@ -658,10 +707,7 @@ export class EditorController {
     this.actionListeners.clear();
   }
 
-  selectLevel(
-    levelId: string,
-    options: Readonly<{ forceEditMode?: boolean }> = {},
-  ): boolean {
+  selectLevel(levelId: string, options: Readonly<{ forceEditMode?: boolean }> = {}): boolean {
     if (options.forceEditMode && this.state.mode !== 'EDITING') {
       this.setMode('EDITING');
     }
@@ -701,10 +747,7 @@ export class EditorController {
   }
 
   private selectGameMode(mode: GameModePreference): boolean {
-    if (
-      this.state.mode !== 'EDITING' ||
-      (mode !== 'CAMPAIGN' && mode !== 'SANDBOX')
-    ) {
+    if (this.state.mode !== 'EDITING' || (mode !== 'CAMPAIGN' && mode !== 'SANDBOX')) {
       return false;
     }
     if (this.gameMode === 'SANDBOX') this.sandboxComponents = this.state.components;
@@ -786,6 +829,7 @@ export class EditorController {
     const hasBestResults = Object.keys(this.bestResultsByLevel).length > 0;
     const hasAchievements = this.unlockedAchievements.length > 0;
     const hasCollectedItems = Object.keys(this.collectedItemsByType).length > 0;
+    const hasCompletedTutorials = this.tutorialCompletedIds.length > 0;
     const saved = this.storage.save(
       Object.freeze({
         version: 1,
@@ -796,10 +840,9 @@ export class EditorController {
           sourceSequenceMode: this.sandboxSourceMode,
         }),
         ...(hasBestResults ? { bestResultsByLevel: this.bestResultsByLevel } : {}),
-        ...(hasAchievements
-          ? { unlockedAchievements: this.unlockedAchievements }
-          : {}),
+        ...(hasAchievements ? { unlockedAchievements: this.unlockedAchievements } : {}),
         ...(hasCollectedItems ? { collectedItemsByType: this.collectedItemsByType } : {}),
+        ...(hasCompletedTutorials ? { tutorialCompletedIds: this.tutorialCompletedIds } : {}),
       }),
     );
     this.persisted = this.storage.load();
@@ -842,9 +885,9 @@ export class EditorController {
       this.setTool(nextTool);
       const label = isBuildTool(nextTool)
         ? formatComponentType(nextTool)
-        : button.querySelector('.tool-label')?.textContent?.trim() ??
+        : (button.querySelector('.tool-label')?.textContent?.trim() ??
           button.textContent?.trim() ??
-          value;
+          value);
       this.announce(
         i18n.t('editor.toolSelected', {
           tool: label,
@@ -908,8 +951,7 @@ export class EditorController {
     this.state = result.state;
     if (this.isSandbox()) this.sandboxComponents = this.state.components;
     const rotated = this.state.components.find(
-      (item): item is EditableComponent =>
-        item.id === componentId && !item.isFixed,
+      (item): item is EditableComponent => item.id === componentId && !item.isFixed,
     );
     if (rotated) {
       this.direction = rotated.direction;
@@ -1067,8 +1109,7 @@ export class EditorController {
     if (command.kind === 'PLACE') {
       const placedId = `piece-${previousOrdinal}`;
       const placed = this.state.components.find(
-        (item): item is EditableComponent =>
-          item.id === placedId && !item.isFixed,
+        (item): item is EditableComponent => item.id === placedId && !item.isFixed,
       );
       this.status.textContent = i18n.t('editor.placedAt', {
         type: formatComponentType(command.componentType),
@@ -1119,30 +1160,20 @@ export class EditorController {
         : availability.reason;
       button.title = localizedReason ? `${baseLabel} — ${localizedReason}` : baseLabel;
 
-      const countBadge = button.querySelector<HTMLElement>(
-        `[data-tool-count="${toolKey}"]`,
-      );
+      const countBadge = button.querySelector<HTMLElement>(`[data-tool-count="${toolKey}"]`);
       if (countBadge && isBuildTool(toolKey)) {
         countBadge.textContent = this.state.unlimitedInventory
           ? '∞'
           : String(getInventoryCount(this.state.inventory, toolKey));
       }
 
-      const reasonBadge = button.querySelector<HTMLElement>(
-        `[data-tool-reason="${toolKey}"]`,
-      );
+      const reasonBadge = button.querySelector<HTMLElement>(`[data-tool-reason="${toolKey}"]`);
       if (reasonBadge) {
         if (!availability.enabled && availability.reasonKey === 'tools.notAvailable') {
           reasonBadge.textContent = i18n.t('tools.badgeNotAvailable');
-        } else if (
-          !availability.enabled &&
-          availability.reasonKey === 'tools.noRemaining'
-        ) {
+        } else if (!availability.enabled && availability.reasonKey === 'tools.noRemaining') {
           reasonBadge.textContent = i18n.t('tools.badgeEmpty');
-        } else if (
-          !availability.enabled &&
-          availability.reasonKey === 'tools.finishRunToEdit'
-        ) {
+        } else if (!availability.enabled && availability.reasonKey === 'tools.finishRunToEdit') {
           reasonBadge.textContent = i18n.t('tools.badgeLocked');
         } else {
           reasonBadge.textContent = '';
@@ -1203,16 +1234,13 @@ export class EditorController {
 
     if (this.selectedComponentDetails) {
       if (selectedComponent) {
-        this.selectedComponentDetails.textContent = i18n.t(
-          'inspector.selectedDetails',
-          {
-            type: formatComponentType(selectedComponent.type),
-            x: selectedComponent.position.x,
-            y: selectedComponent.position.y,
-            direction: formatDirection(selectedComponent.direction),
-            fixed: selectedComponent.isFixed ? i18n.t('editor.fixedSuffix') : '',
-          },
-        );
+        this.selectedComponentDetails.textContent = i18n.t('inspector.selectedDetails', {
+          type: formatComponentType(selectedComponent.type),
+          x: selectedComponent.position.x,
+          y: selectedComponent.position.y,
+          direction: formatDirection(selectedComponent.direction),
+          fixed: selectedComponent.isFixed ? i18n.t('editor.fixedSuffix') : '',
+        });
       } else {
         this.selectedComponentDetails.textContent = i18n.t('inspector.noSelection');
       }
@@ -1246,8 +1274,7 @@ export class EditorController {
     const canRotateGhost = isBuildTool(this.tool);
     const rotate = this.toolbar.querySelector<HTMLButtonElement>('[data-action="rotate"]');
     if (rotate) {
-      rotate.disabled =
-        this.state.mode !== 'EDITING' || (!canRotateSelected && !canRotateGhost);
+      rotate.disabled = this.state.mode !== 'EDITING' || (!canRotateSelected && !canRotateGhost);
     }
 
     const cancelBtn = this.toolbar.querySelector<HTMLButtonElement>('[data-action="cancel"]');

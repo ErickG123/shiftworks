@@ -6,6 +6,7 @@ const systemChromium = [
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
 ].find((path) => existsSync(path));
 const executablePath = process.env['PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH'] ?? systemChromium;
+const serveBuiltApp = process.env['PLAYWRIGHT_SERVE_BUILD'] === '1';
 
 export default defineConfig({
   testDir: './e2e',
@@ -22,7 +23,9 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   webServer: {
-    command: 'npm run dev -- --host 127.0.0.1 --port 3000 --strictPort',
+    command: serveBuiltApp
+      ? 'npm run preview -- --host 127.0.0.1 --port 3000 --strictPort'
+      : 'npm run dev -- --host 127.0.0.1 --port 3000 --strictPort',
     url: 'http://127.0.0.1:3000',
     reuseExistingServer: !process.env['CI'],
     timeout: 60_000,

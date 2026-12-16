@@ -14,30 +14,30 @@
 
 ## Proposta de setores
 
-| Setor | Níveis | Foco |
-|---|---|---|
-| Logística | L01 e lições de esteiras | Fluxo e direção |
-| Processamento | L02 | SHIFT e regras CUT/PRESS |
-| Roteamento | L03 | Saídas corretas e desvio |
-| Controle | L04+ (novo, mediante testes) | Sensores e buffers |
-| Adaptação | L05+ (novo) | Pedidos mutáveis e receitas |
-| Otimização | L06+ (novo) | Limites de ciclos e recursos |
+| Setor         | Níveis                       | Foco                         |
+| ------------- | ---------------------------- | ---------------------------- |
+| Logística     | L01 e lições de esteiras     | Fluxo e direção              |
+| Processamento | L02                          | SHIFT e regras CUT/PRESS     |
+| Roteamento    | L03                          | Saídas corretas e desvio     |
+| Controle      | L04+ (novo, mediante testes) | Sensores e buffers           |
+| Adaptação     | L05+ (novo)                  | Pedidos mutáveis e receitas  |
+| Otimização    | L06+ (novo)                  | Limites de ciclos e recursos |
 
 Criar fases novas por dados, com pelo menos uma solução de referência que o teste percorre até vitória. Não renumerar IDs já persistidos sem migração.
 
 ## Conquistas sugeridas
 
-| Achievement ID | Critério determinístico de desbloqueio |
-|---|---|
-| FIRST_DELIVERY | Concluir a primeira entrega válida em uma tentativa |
-| FIRST_AUTOMATION | Concluir L01 |
-| FIRST_SHIFT | Produzir 1 placa e 1 bloco no mesmo processor em uma tentativa válida |
-| CLEAN_RUN | Completar qualquer fase sem rejeições, com pelo menos 1 item entregue |
-| SMART_ROUTING | Concluir L03 com duas saídas corretas |
+| Achievement ID    | Critério determinístico de desbloqueio                                       |
+| ----------------- | ---------------------------------------------------------------------------- |
+| FIRST_DELIVERY    | Concluir a primeira entrega válida em uma tentativa                          |
+| FIRST_AUTOMATION  | Concluir L01                                                                 |
+| FIRST_SHIFT       | Produzir 1 placa e 1 bloco no mesmo processor em uma tentativa válida        |
+| CLEAN_RUN         | Completar qualquer fase sem rejeições, com pelo menos 1 item entregue        |
+| SMART_ROUTING     | Concluir L03 com duas saídas corretas                                        |
 | EFFICIENT_BUILDER | Vencer um desafio com limite de peças aferido por componente realmente gasto |
-| QUICK_THINKER | Completar um desafio de tempo/ciclos com limite calibrado e validado |
-| NO_HANDS | Concluir uma fase com pedido dinâmico sem editar depois do Start |
-| FIRST_BLUEPRINT | Salvar e reusar com sucesso um blueprint válido |
+| QUICK_THINKER     | Completar um desafio de tempo/ciclos com limite calibrado e validado         |
+| NO_HANDS          | Concluir uma fase com pedido dinâmico sem editar depois do Start             |
+| FIRST_BLUEPRINT   | Salvar e reusar com sucesso um blueprint válido                              |
 | TUTORIAL_GRADUATE | Concluir passos obrigatórios de T00 e T01 com eventos reais, não apenas Skip |
 
 Critérios de conquista devem ser `AchievementRule` tipados, com testes; não conceder conquista de feature indisponível antecipadamente. Mensagens toast não devem bloquear cena ou fluxo; menu de conquistas deve oferecer lista, descrição, bloqueado/conquistado, data local opcional e progresso somente quando quantificável de forma real.

@@ -25,29 +25,29 @@
 
 ## 3. Evidências técnicas
 
-| Comando/teste | Executado? | Resultado real | Observações |
-|---|---:|---|---|
-| `npm run lint` | Sim | PASS | Exit code 0 após os ajustes do script. |
-| `npm run typecheck` | Sim | PASS | Exit code 0. |
-| `npm test` | Sim | PASS | 21 arquivos, 86 testes aprovados. |
-| `npm run test:fixtures` | Sim | PASS | L01: 30 ticks/6 peças/3 emitidos/0 rejeições/3 estrelas; L02: 65/1/6/0/3; L03: 70/6/6/0/3. Todos terminam em RESULT. |
-| `npm run build` | Sim | PASS | Bundle JS 606.54 kB minificado; aviso de chunk acima de 500 kB. |
-| `npm run preview -- --host 127.0.0.1 --port 3002 --strictPort` | Sim | PASS | Vite Preview iniciou; GET `/` e `/assets/index-BBVi75bM.js` retornaram 200. Processo encerrado após smoke. |
-| `npx playwright test --list` | Sim | PASS | Descobriu 7 testes em 5 arquivos. Discovery não executa o browser. |
-| `npm run test:e2e -- --workers=1 --reporter=list` | Sim | BLOQUEADO | `Error: spawn EPERM` criando worker, antes do início dos casos. |
-| GitHub Actions CI | Não | NOT_RUN | Workflow atualizado, mas sem push/execução remota. |
-| Capturas/console do browser | Não | NOT_RUN | Nenhum screenshot nem observação visual produzidos. |
+| Comando/teste                                                  | Executado? | Resultado real | Observações                                                                                                          |
+| -------------------------------------------------------------- | ---------: | -------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `npm run lint`                                                 |        Sim | PASS           | Exit code 0 após os ajustes do script.                                                                               |
+| `npm run typecheck`                                            |        Sim | PASS           | Exit code 0.                                                                                                         |
+| `npm test`                                                     |        Sim | PASS           | 21 arquivos, 86 testes aprovados.                                                                                    |
+| `npm run test:fixtures`                                        |        Sim | PASS           | L01: 30 ticks/6 peças/3 emitidos/0 rejeições/3 estrelas; L02: 65/1/6/0/3; L03: 70/6/6/0/3. Todos terminam em RESULT. |
+| `npm run build`                                                |        Sim | PASS           | Bundle JS 606.54 kB minificado; aviso de chunk acima de 500 kB.                                                      |
+| `npm run preview -- --host 127.0.0.1 --port 3002 --strictPort` |        Sim | PASS           | Vite Preview iniciou; GET `/` e `/assets/index-BBVi75bM.js` retornaram 200. Processo encerrado após smoke.           |
+| `npx playwright test --list`                                   |        Sim | PASS           | Descobriu 7 testes em 5 arquivos. Discovery não executa o browser.                                                   |
+| `npm run test:e2e -- --workers=1 --reporter=list`              |        Sim | BLOQUEADO      | `Error: spawn EPERM` criando worker, antes do início dos casos.                                                      |
+| GitHub Actions CI                                              |        Não | NOT_RUN        | Workflow atualizado, mas sem push/execução remota.                                                                   |
+| Capturas/console do browser                                    |        Não | NOT_RUN        | Nenhum screenshot nem observação visual produzidos.                                                                  |
 
 ## 4. Critérios de aceite
 
-| Critério | Status | Evidência |
-|---|---|---|
-| TCs críticos implementados e suíte unitária verde | PASS no escopo executável | 86 testes em 21 arquivos; `npm test` exit code 0. |
-| Referências reproduzíveis com ciclos | PASS | `npm run test:fixtures` termina L01/L02/L03 em 30/65/70 ticks, sem rejeições, com 3 estrelas. |
-| CI inclui lint, tipos, unit, fixtures, build e E2E | Implementado; execução remota NOT_RUN | `.github/workflows/ci.yml` atualizado; não foi executado no GitHub. |
-| Release build estático servível | PASS smoke estático | Preview de `dist/` retornou HTTP 200 para HTML e JS. Não prova interação real do jogo. |
-| E2E-001/002/003/004/005/007 executados em Chromium | NOT_RUN | Playwright bloqueado antes do início dos casos por `spawn EPERM`. |
-| G13 | PARTIAL | Ver decisão abaixo. |
+| Critério                                           | Status                                | Evidência                                                                                     |
+| -------------------------------------------------- | ------------------------------------- | --------------------------------------------------------------------------------------------- |
+| TCs críticos implementados e suíte unitária verde  | PASS no escopo executável             | 86 testes em 21 arquivos; `npm test` exit code 0.                                             |
+| Referências reproduzíveis com ciclos               | PASS                                  | `npm run test:fixtures` termina L01/L02/L03 em 30/65/70 ticks, sem rejeições, com 3 estrelas. |
+| CI inclui lint, tipos, unit, fixtures, build e E2E | Implementado; execução remota NOT_RUN | `.github/workflows/ci.yml` atualizado; não foi executado no GitHub.                           |
+| Release build estático servível                    | PASS smoke estático                   | Preview de `dist/` retornou HTTP 200 para HTML e JS. Não prova interação real do jogo.        |
+| E2E-001/002/003/004/005/007 executados em Chromium | NOT_RUN                               | Playwright bloqueado antes do início dos casos por `spawn EPERM`.                             |
+| G13                                                | PARTIAL                               | Ver decisão abaixo.                                                                           |
 
 ## 5. Problemas, dívidas e riscos
 

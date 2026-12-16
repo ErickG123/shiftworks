@@ -14,31 +14,31 @@ Este pacote **não implementa o jogo sozinho**: são instruções para um agente
 
 ## Sequência e roadmap
 
-| Prompt | Objetivo | Prioridade |
-|---|---|---|
-| CNT-00 | Auditoria da campanha e integrações existentes | P0 |
-| CNT-01 | Especificações, ADRs e contratos de Conteúdo 2.0 | P0 |
-| CNT-02 | Schema de níveis, validador e fixtures executáveis | P0 |
-| CNT-03 | Plataforma única de equipamentos para editor, motor e Three.js | P0 |
-| CNT-04 | Buffer FIFO integrado ao gameplay | P1 |
-| CNT-05 | Sensor programável, sinais e regras | P1 |
-| CNT-06 | Splitter: distribuição previsível de itens | P1 |
-| CNT-07 | Merger: confluência, justiça e bloqueios | P1 |
-| CNT-08 | Catálogo de 11 itens e grafo de receitas | P1 |
-| CNT-09 | Assembler: fabricação com duas entradas | P1 |
-| CNT-10 | Catálogo, desbloqueios visuais e previews 3D dos oito itens | P1 |
-| CNT-11 | Progressão por setores, conquistas e avaliação versionada | P0 |
-| CNT-12 | L04: linha integrada e fechamento do Setor 01 | P0 |
-| CNT-13 | Setor 02: quatro fases de eficiência e buffer | P1 |
-| CNT-14 | Setor 03: sensores, splitter, merger e regras | P1 |
-| CNT-15 | Setor 04: cobre, montagem e receitas encadeadas | P1 |
-| CNT-16 | Setor 05: SHIFT Master e demandas dinâmicas | P2 |
-| CNT-17 | Seleção de 20 níveis e navegação por setores | P1 |
-| CNT-18 | Tutoriais por mecânica com validação real | P1 |
-| CNT-19 | Sandbox com oito equipamentos e receitas completas | P2 |
-| CNT-20 | Balanceamento real, diversidade e experiência de jogo | P1 |
-| CNT-21 | Gate final de QA, regressão, performance e acessibilidade | P0 |
-| CNT-22 | Consolidação SDD, release e roteiro de publicação | P0 |
+| Prompt | Objetivo                                                       | Prioridade |
+| ------ | -------------------------------------------------------------- | ---------- |
+| CNT-00 | Auditoria da campanha e integrações existentes                 | P0         |
+| CNT-01 | Especificações, ADRs e contratos de Conteúdo 2.0               | P0         |
+| CNT-02 | Schema de níveis, validador e fixtures executáveis             | P0         |
+| CNT-03 | Plataforma única de equipamentos para editor, motor e Three.js | P0         |
+| CNT-04 | Buffer FIFO integrado ao gameplay                              | P1         |
+| CNT-05 | Sensor programável, sinais e regras                            | P1         |
+| CNT-06 | Splitter: distribuição previsível de itens                     | P1         |
+| CNT-07 | Merger: confluência, justiça e bloqueios                       | P1         |
+| CNT-08 | Catálogo de 11 itens e grafo de receitas                       | P1         |
+| CNT-09 | Assembler: fabricação com duas entradas                        | P1         |
+| CNT-10 | Catálogo, desbloqueios visuais e previews 3D dos oito itens    | P1         |
+| CNT-11 | Progressão por setores, conquistas e avaliação versionada      | P0         |
+| CNT-12 | L04: linha integrada e fechamento do Setor 01                  | P0         |
+| CNT-13 | Setor 02: quatro fases de eficiência e buffer                  | P1         |
+| CNT-14 | Setor 03: sensores, splitter, merger e regras                  | P1         |
+| CNT-15 | Setor 04: cobre, montagem e receitas encadeadas                | P1         |
+| CNT-16 | Setor 05: SHIFT Master e demandas dinâmicas                    | P2         |
+| CNT-17 | Seleção de 20 níveis e navegação por setores                   | P1         |
+| CNT-18 | Tutoriais por mecânica com validação real                      | P1         |
+| CNT-19 | Sandbox com oito equipamentos e receitas completas             | P2         |
+| CNT-20 | Balanceamento real, diversidade e experiência de jogo          | P1         |
+| CNT-21 | Gate final de QA, regressão, performance e acessibilidade      | P0         |
+| CNT-22 | Consolidação SDD, release e roteiro de publicação              | P0         |
 
 ## Cortes de release
 

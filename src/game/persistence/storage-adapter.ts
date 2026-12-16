@@ -56,10 +56,7 @@ function decodeBestResults(
       Number.isInteger(piecesUsed) &&
       piecesUsed >= 0
     ) {
-      entries.push([
-        levelId,
-        Object.freeze({ stars, ticks, piecesUsed }),
-      ]);
+      entries.push([levelId, Object.freeze({ stars, ticks, piecesUsed })]);
     }
   }
   return entries.length > 0 ? Object.freeze(Object.fromEntries(entries)) : undefined;
@@ -121,9 +118,7 @@ function decodeGameData(raw: string | null): GameData | null {
       }
     }
     const collectedItemsByType =
-      collectedEntries.length > 0
-        ? Object.freeze(Object.fromEntries(collectedEntries))
-        : undefined;
+      collectedEntries.length > 0 ? Object.freeze(Object.fromEntries(collectedEntries)) : undefined;
 
     return Object.freeze({
       version: 1,

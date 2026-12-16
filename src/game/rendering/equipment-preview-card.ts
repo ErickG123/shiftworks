@@ -189,9 +189,7 @@ export class EquipmentPreviewCard {
       .querySelector<HTMLButtonElement>('#preview-reset-demo')
       ?.addEventListener('click', () => this.resetDemo());
 
-    const canvas = this.overlay.querySelector<HTMLCanvasElement>(
-      '#equipment-preview-canvas',
-    );
+    const canvas = this.overlay.querySelector<HTMLCanvasElement>('#equipment-preview-canvas');
     if (canvas) {
       this.mountThreeScene(canvas, type);
     }
@@ -269,9 +267,7 @@ export class EquipmentPreviewCard {
     const btn = this.overlay.querySelector<HTMLButtonElement>('#preview-toggle-play');
     if (!btn) return;
     btn.textContent =
-      this.lifecycle === 'PLAYING'
-        ? i18n.t('simulation.pause')
-        : i18n.t('simulation.resume');
+      this.lifecycle === 'PLAYING' ? i18n.t('simulation.pause') : i18n.t('simulation.resume');
   }
 
   private mountThreeScene(canvas: HTMLCanvasElement, type: ComponentType): void {

@@ -30,30 +30,30 @@
 
 ## 3. Technical evidence
 
-| Command/check | Executed? | Actual result | Notes |
-|---|---:|---|---|
-| `npm ls three vite --depth=0` | Yes | PASS | `three@0.187.0`, `vite@8.3.8`. |
-| Vite smoke check on `127.0.0.1:3000` | Yes | PASS | `npm run dev -- --version` reports Vite 8.3.8; index, Three.js scene module and optimized Three.js dependency return HTTP 200 via `curl.exe --noproxy "*"`. |
-| `npm run lint` | Yes | PASS | Exit code 0. |
-| `npm run typecheck` | Yes | PASS | Exit code 0 after fixing the event handler. |
-| `npm run test` | Yes | PASS | 15 files, 62 tests passed, including level reference, scoring and progression tests. |
-| `npm run build` | Yes | PASS | Vite 8.3.8 production build succeeded. Bundle is 588.07 kB and triggers the >500 kB advisory. |
-| Playwright TypeScript check | Yes | PASS | `npx tsc --noEmit --target ES2022 --module ESNext --moduleResolution Bundler --strict --skipLibCheck --types node playwright.config.ts e2e/l03-victory.spec.ts`. |
-| `npx playwright test --list` | Yes | PASS | Discovers the one L01→L02→L03 journey; discovery is not execution. |
-| `npm run test:e2e -- --reporter=list` | Yes | BLOCKED | Playwright reports `Error: spawn EPERM` while starting its worker, before the test runs. |
-| Manual browser/UI check at 1280×720 | No | NOT_RUN | No browser screenshot or visual inspection is available. |
+| Command/check                         | Executed? | Actual result | Notes                                                                                                                                                            |
+| ------------------------------------- | --------: | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm ls three vite --depth=0`         |       Yes | PASS          | `three@0.187.0`, `vite@8.3.8`.                                                                                                                                   |
+| Vite smoke check on `127.0.0.1:3000`  |       Yes | PASS          | `npm run dev -- --version` reports Vite 8.3.8; index, Three.js scene module and optimized Three.js dependency return HTTP 200 via `curl.exe --noproxy "*"`.      |
+| `npm run lint`                        |       Yes | PASS          | Exit code 0.                                                                                                                                                     |
+| `npm run typecheck`                   |       Yes | PASS          | Exit code 0 after fixing the event handler.                                                                                                                      |
+| `npm run test`                        |       Yes | PASS          | 15 files, 62 tests passed, including level reference, scoring and progression tests.                                                                             |
+| `npm run build`                       |       Yes | PASS          | Vite 8.3.8 production build succeeded. Bundle is 588.07 kB and triggers the >500 kB advisory.                                                                    |
+| Playwright TypeScript check           |       Yes | PASS          | `npx tsc --noEmit --target ES2022 --module ESNext --moduleResolution Bundler --strict --skipLibCheck --types node playwright.config.ts e2e/l03-victory.spec.ts`. |
+| `npx playwright test --list`          |       Yes | PASS          | Discovers the one L01→L02→L03 journey; discovery is not execution.                                                                                               |
+| `npm run test:e2e -- --reporter=list` |       Yes | BLOCKED       | Playwright reports `Error: spawn EPERM` while starting its worker, before the test runs.                                                                         |
+| Manual browser/UI check at 1280×720   |        No | NOT_RUN       | No browser screenshot or visual inspection is available.                                                                                                         |
 
 ## 4. Acceptance criteria
 
-| Criterion | Status | Evidence |
-|---|---|---|
-| L01, L02 and L03 have reference layouts that reach all goals | PASS in engine fixture | `level-reference.test.ts`; measured at 30, 65 and 70 ticks respectively. |
-| L02 demonstrates automatic CUT/PRESS shifting | PASS in engine fixture | L02 reaches both goals and records five mode shifts. |
-| Progression unlocks the next level after completion | PASS in unit tests | `level-progression.test.ts`; completion is idempotent and unknown IDs are rejected. |
-| Star score follows measured ticks, reference pieces and rejects | PASS in unit tests | `level-reference.test.ts` checks all reference fixtures earn three stars and covers rating boundaries/rejections. |
-| Browser flow L01→L02→L03 | NOT_RUN | E2E is authored and discovered; worker spawn fails with `EPERM`. |
-| Contextual tutorial, result and next/replay controls are visually usable | NOT_RUN | UI is implemented but browser inspection is outstanding. |
-| G09 | PARTIAL | Engine/scoring/progression evidence passes; required browser E2E and visual evidence are unavailable. |
+| Criterion                                                                | Status                 | Evidence                                                                                                          |
+| ------------------------------------------------------------------------ | ---------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| L01, L02 and L03 have reference layouts that reach all goals             | PASS in engine fixture | `level-reference.test.ts`; measured at 30, 65 and 70 ticks respectively.                                          |
+| L02 demonstrates automatic CUT/PRESS shifting                            | PASS in engine fixture | L02 reaches both goals and records five mode shifts.                                                              |
+| Progression unlocks the next level after completion                      | PASS in unit tests     | `level-progression.test.ts`; completion is idempotent and unknown IDs are rejected.                               |
+| Star score follows measured ticks, reference pieces and rejects          | PASS in unit tests     | `level-reference.test.ts` checks all reference fixtures earn three stars and covers rating boundaries/rejections. |
+| Browser flow L01→L02→L03                                                 | NOT_RUN                | E2E is authored and discovered; worker spawn fails with `EPERM`.                                                  |
+| Contextual tutorial, result and next/replay controls are visually usable | NOT_RUN                | UI is implemented but browser inspection is outstanding.                                                          |
+| G09                                                                      | PARTIAL                | Engine/scoring/progression evidence passes; required browser E2E and visual evidence are unavailable.             |
 
 ## 5. Problems, questions and risks
 

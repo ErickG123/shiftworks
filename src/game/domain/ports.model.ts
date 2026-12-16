@@ -87,11 +87,11 @@ export function findPortConnections(
           const toComponent = componentById.get(to.componentId);
           return Boolean(
             fromComponent &&
-              toComponent &&
-              from.cell.x === toComponent.position.x &&
-              from.cell.y === toComponent.position.y &&
-              to.cell.x === fromComponent.position.x &&
-              to.cell.y === fromComponent.position.y,
+            toComponent &&
+            from.cell.x === toComponent.position.x &&
+            from.cell.y === toComponent.position.y &&
+            to.cell.x === fromComponent.position.x &&
+            to.cell.y === fromComponent.position.y,
           );
         })
         .map((to) => ({ from, to })),

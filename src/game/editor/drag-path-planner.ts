@@ -73,7 +73,9 @@ export function planConveyorDragPath(
   fallbackDirection: Direction,
 ): DragPathPlan {
   const rawCells = buildOrthogonalCells(start, end);
-  let remainingBudget = state.unlimitedInventory ? Number.MAX_SAFE_INTEGER : state.inventory.CONVEYOR;
+  let remainingBudget = state.unlimitedInventory
+    ? Number.MAX_SAFE_INTEGER
+    : state.inventory.CONVEYOR;
   let firstError: EditorErrorCode | null = null;
 
   const segments: PlannedConveyorSegment[] = rawCells.map((cell, index) => {
@@ -114,7 +116,9 @@ export function planConveyorDragPath(
 export function commitConveyorDragPath(
   state: EditorState,
   plan: DragPathPlan,
-): Readonly<{ ok: true; state: EditorState } | { ok: false; state: EditorState; error: EditorErrorCode }> {
+): Readonly<
+  { ok: true; state: EditorState } | { ok: false; state: EditorState; error: EditorErrorCode }
+> {
   if (!plan.valid) {
     return Object.freeze({
       ok: false,

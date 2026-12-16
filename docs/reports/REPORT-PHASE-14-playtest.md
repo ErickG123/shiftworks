@@ -22,25 +22,25 @@
 
 ## 3. Evidências técnicas
 
-| Comando/teste | Executado? | Resultado real | Observações |
-|---|---:|---|---|
-| `npm run lint` | Sim | PASS | Exit code 0. |
-| `npm run typecheck` | Sim | PASS | Exit code 0. |
-| `npm test` | Sim | PASS | 21 arquivos, 86 testes. |
-| `npm run build` | Sim | PASS | Bundle JS 606.54 kB; aviso de chunk acima de 500 kB. |
-| `npm run test:fixtures` | Sim | PASS | L01/L02/L03 em 30/65/70 ticks, sem rejeições, 3 estrelas cada. |
-| `npm run test:e2e -- --workers=1 --reporter=list` | Sim | BLOQUEADO | `spawn EPERM` ao iniciar worker Playwright, antes de qualquer caso. |
-| Playtest humano P1/P2 | Não | NOT_RUN | Sem participantes nesta execução. |
+| Comando/teste                                     | Executado? | Resultado real | Observações                                                         |
+| ------------------------------------------------- | ---------: | -------------- | ------------------------------------------------------------------- |
+| `npm run lint`                                    |        Sim | PASS           | Exit code 0.                                                        |
+| `npm run typecheck`                               |        Sim | PASS           | Exit code 0.                                                        |
+| `npm test`                                        |        Sim | PASS           | 21 arquivos, 86 testes.                                             |
+| `npm run build`                                   |        Sim | PASS           | Bundle JS 606.54 kB; aviso de chunk acima de 500 kB.                |
+| `npm run test:fixtures`                           |        Sim | PASS           | L01/L02/L03 em 30/65/70 ticks, sem rejeições, 3 estrelas cada.      |
+| `npm run test:e2e -- --workers=1 --reporter=list` |        Sim | BLOQUEADO      | `spawn EPERM` ao iniciar worker Playwright, antes de qualquer caso. |
+| Playtest humano P1/P2                             |        Não | NOT_RUN        | Sem participantes nesta execução.                                   |
 
 ## 4. Critérios de aceite
 
-| Critério | Status | Evidência |
-|---|---|---|
-| Duas sessões humanas observadas | NOT_RUN | P1 e P2 registrados como NOT_RUN em `MANUAL-PLAYTEST.md`. |
-| Observações reais de onboarding/SHIFT | NOT_RUN | Nenhuma sessão disponível; não inventadas. |
+| Critério                                       | Status        | Evidência                                                                              |
+| ---------------------------------------------- | ------------- | -------------------------------------------------------------------------------------- |
+| Duas sessões humanas observadas                | NOT_RUN       | P1 e P2 registrados como NOT_RUN em `MANUAL-PLAYTEST.md`.                              |
+| Observações reais de onboarding/SHIFT          | NOT_RUN       | Nenhuma sessão disponível; não inventadas.                                             |
 | Ajustes de balanceamento baseados em evidência | Sem alteração | Ticks dos fixtures são medições de engine e não justificam ajuste de UX/balanceamento. |
-| Regressão após ajuste de regras | N/A | Nenhuma regra de gameplay foi alterada. |
-| G14 | PARTIAL | Limitação documentada; faltam sessões e browser acessível. |
+| Regressão após ajuste de regras                | N/A           | Nenhuma regra de gameplay foi alterada.                                                |
+| G14                                            | PARTIAL       | Limitação documentada; faltam sessões e browser acessível.                             |
 
 ## 5. Problemas, dívidas e riscos
 

@@ -27,31 +27,31 @@
 
 ## 3. Technical evidence
 
-| Command/check | Executed? | Actual result | Notes |
-|---|---:|---|---|
-| `npm run lint` | Yes | PASS | ESLint exit code 0. |
-| `npm run typecheck` | Yes | PASS | Strict application TypeScript exit code 0. |
-| `npm run test` | Yes | PASS | 13 files, 56 tests passed. Includes exact L03 delivery and deterministic replay fixture. |
-| `npm run build` | Yes | PASS | Vite production build passed. JS chunk is 581.79 kB and triggers the >500 kB advisory. |
-| E2E TypeScript check (`npx tsc ... playwright.config.ts e2e/l03-victory.spec.ts`) | Yes | PASS | Playwright config/spec types checked independently. |
-| `npx playwright test --list` | Yes | PASS | Discovers the L03 victory test. This does not execute the test. |
-| `npm run test:e2e -- --reporter=list` | Yes | BLOCKED | Playwright runner fails before test execution with `spawn EPERM` when creating its worker. |
-| `npx playwright install chromium` | Yes | BLOCKED | Browser installer fails with `spawn EPERM`. |
-| Direct Playwright Chrome launch / system Chrome headless | Yes | BLOCKED | Direct launch returns `browserType.launch: spawn EPERM`; shell-launched headless Chrome exits on Mojo `Acesso negado (0x5)`. |
-| Vite GET `/`, `/src/main.ts`, simulation controller, L03 model | Yes | PASS | All returned HTTP 200 on port 3000. |
-| Browser victory run / screenshot | No | NOT_RUN | No browser could be launched in this environment; no screenshot artifact exists. |
+| Command/check                                                                     | Executed? | Actual result | Notes                                                                                                                        |
+| --------------------------------------------------------------------------------- | --------: | ------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `npm run lint`                                                                    |       Yes | PASS          | ESLint exit code 0.                                                                                                          |
+| `npm run typecheck`                                                               |       Yes | PASS          | Strict application TypeScript exit code 0.                                                                                   |
+| `npm run test`                                                                    |       Yes | PASS          | 13 files, 56 tests passed. Includes exact L03 delivery and deterministic replay fixture.                                     |
+| `npm run build`                                                                   |       Yes | PASS          | Vite production build passed. JS chunk is 581.79 kB and triggers the >500 kB advisory.                                       |
+| E2E TypeScript check (`npx tsc ... playwright.config.ts e2e/l03-victory.spec.ts`) |       Yes | PASS          | Playwright config/spec types checked independently.                                                                          |
+| `npx playwright test --list`                                                      |       Yes | PASS          | Discovers the L03 victory test. This does not execute the test.                                                              |
+| `npm run test:e2e -- --reporter=list`                                             |       Yes | BLOCKED       | Playwright runner fails before test execution with `spawn EPERM` when creating its worker.                                   |
+| `npx playwright install chromium`                                                 |       Yes | BLOCKED       | Browser installer fails with `spawn EPERM`.                                                                                  |
+| Direct Playwright Chrome launch / system Chrome headless                          |       Yes | BLOCKED       | Direct launch returns `browserType.launch: spawn EPERM`; shell-launched headless Chrome exits on Mojo `Acesso negado (0x5)`. |
+| Vite GET `/`, `/src/main.ts`, simulation controller, L03 model                    |       Yes | PASS          | All returned HTTP 200 on port 3000.                                                                                          |
+| Browser victory run / screenshot                                                  |        No | NOT_RUN       | No browser could be launched in this environment; no screenshot artifact exists.                                             |
 
 ## 4. Acceptance criteria
 
-| Criterion | Status | Evidence |
-|---|---|---|
-| L03 reference layout is physically connected and solvable | PASS | `l03-reference.test.ts` runs the checked-in layout through Source, Processor, conveyors, Diverter and Outputs. |
-| Three cut plates reach A and three pressed blocks reach B without input after Start | PASS in engine fixture | Goals end at `3/3` each; exactly six items emitted, zero rejected, and slots empty at RESULT. |
-| Deterministic fixture and events | PASS | Two full reference runs serialize identically. |
-| Replay resets runtime | PASS in domain test | Starting again from RESULT resets tick to zero and empties all slots. |
-| Browser E2E builds the factory and reaches victory | NOT_RUN | Test is written and discovered, but the runner/browser is blocked by process restrictions. |
-| Result screen and replay are visually usable | NOT_RUN | UI code is implemented; no browser or screenshot inspection. |
-| G08 | PARTIAL | Engine acceptance passes, but the gate requires a real browser E2E and evidence, which could not run here. |
+| Criterion                                                                           | Status                 | Evidence                                                                                                       |
+| ----------------------------------------------------------------------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------- |
+| L03 reference layout is physically connected and solvable                           | PASS                   | `l03-reference.test.ts` runs the checked-in layout through Source, Processor, conveyors, Diverter and Outputs. |
+| Three cut plates reach A and three pressed blocks reach B without input after Start | PASS in engine fixture | Goals end at `3/3` each; exactly six items emitted, zero rejected, and slots empty at RESULT.                  |
+| Deterministic fixture and events                                                    | PASS                   | Two full reference runs serialize identically.                                                                 |
+| Replay resets runtime                                                               | PASS in domain test    | Starting again from RESULT resets tick to zero and empties all slots.                                          |
+| Browser E2E builds the factory and reaches victory                                  | NOT_RUN                | Test is written and discovered, but the runner/browser is blocked by process restrictions.                     |
+| Result screen and replay are visually usable                                        | NOT_RUN                | UI code is implemented; no browser or screenshot inspection.                                                   |
+| G08                                                                                 | PARTIAL                | Engine acceptance passes, but the gate requires a real browser E2E and evidence, which could not run here.     |
 
 ## 5. Problems, debts and risks
 

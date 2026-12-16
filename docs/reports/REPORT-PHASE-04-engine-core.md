@@ -30,27 +30,27 @@
 
 ## 3. Technical evidence
 
-| Command/check | Executed? | Actual result | Notes |
-|---|---:|---|---|
-| `npm ci --cache .npm-cache --fetch-timeout=20000 --fetch-retries=0` | Yes | PASS | Installed 198 packages from the generated lockfile. `prepare` printed a Git detection warning but returned exit code 0. npm reported 11 high severity advisories. |
-| `npm run lint` | Yes | PASS | ESLint completed with exit code 0. |
-| `npm run typecheck` | Yes | PASS | Strict TypeScript compilation completed with exit code 0. |
-| `npm run test` | Yes | PASS | 9 files, 35 tests passed. Vitest uses the threads pool; default fork workers are denied by this environment (`spawn EPERM`). |
-| `npm run build` | Yes | PASS | TypeScript and Vite production build passed. Bundle is ~554 kB minified and triggers Vite's >500 kB chunk advisory. |
-| `rg` for Three/DOM/wall-clock/timer/render-loop APIs under `src/game/domain` and `src/game/simulation` | Yes | PASS | No forbidden imports or API references found in domain/simulation. |
-| `npm run dev -- --host 127.0.0.1 --port 3000` | Yes | PASS | Vite 8.3.8 started using the standard `.bin` command. Server remains running. |
-| `GET /` and `GET /src/main.ts` on port 3000 | Yes | PASS | Both returned HTTP 200. No browser screenshot or WebGL inspection was performed. |
-| `npm run test:e2e` | No | NOT_RUN | No E2E script exists in the manifest. |
+| Command/check                                                                                          | Executed? | Actual result | Notes                                                                                                                                                             |
+| ------------------------------------------------------------------------------------------------------ | --------: | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm ci --cache .npm-cache --fetch-timeout=20000 --fetch-retries=0`                                    |       Yes | PASS          | Installed 198 packages from the generated lockfile. `prepare` printed a Git detection warning but returned exit code 0. npm reported 11 high severity advisories. |
+| `npm run lint`                                                                                         |       Yes | PASS          | ESLint completed with exit code 0.                                                                                                                                |
+| `npm run typecheck`                                                                                    |       Yes | PASS          | Strict TypeScript compilation completed with exit code 0.                                                                                                         |
+| `npm run test`                                                                                         |       Yes | PASS          | 9 files, 35 tests passed. Vitest uses the threads pool; default fork workers are denied by this environment (`spawn EPERM`).                                      |
+| `npm run build`                                                                                        |       Yes | PASS          | TypeScript and Vite production build passed. Bundle is ~554 kB minified and triggers Vite's >500 kB chunk advisory.                                               |
+| `rg` for Three/DOM/wall-clock/timer/render-loop APIs under `src/game/domain` and `src/game/simulation` |       Yes | PASS          | No forbidden imports or API references found in domain/simulation.                                                                                                |
+| `npm run dev -- --host 127.0.0.1 --port 3000`                                                          |       Yes | PASS          | Vite 8.3.8 started using the standard `.bin` command. Server remains running.                                                                                     |
+| `GET /` and `GET /src/main.ts` on port 3000                                                            |       Yes | PASS          | Both returned HTTP 200. No browser screenshot or WebGL inspection was performed.                                                                                  |
+| `npm run test:e2e`                                                                                     |        No | NOT_RUN       | No E2E script exists in the manifest.                                                                                                                             |
 
 ## 4. Acceptance criteria
 
-| Criterion | Status | Evidence |
-|---|---|---|
-| Same seeded state produces the same snapshots/events over N ticks | PARTIAL | TC-036 ran within the passing suite; current kernel only advances ticks and therefore does not yet produce transport/machine events. |
-| Session transitions and pause/reset behavior are explicit | PASS | TC-037 and invalid-transition tests passed; Edit/Reset preserve layout and clear runtime. |
-| Domain/simulation have no DOM, Three.js, timers or frame-clock dependency | PASS | Static `rg` returned no matches; imports remain type/model modules only. |
-| Event sequencing and destination reservation are stable | PASS | TC-038/039 passed with fixed sequence and order-independent reservation winner. |
-| Layout/goals/rules are validated before a session begins | PASS | TC-040 passed for overlap, duplicate rules, incompatible goals and setup rejection. |
+| Criterion                                                                 | Status  | Evidence                                                                                                                             |
+| ------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Same seeded state produces the same snapshots/events over N ticks         | PARTIAL | TC-036 ran within the passing suite; current kernel only advances ticks and therefore does not yet produce transport/machine events. |
+| Session transitions and pause/reset behavior are explicit                 | PASS    | TC-037 and invalid-transition tests passed; Edit/Reset preserve layout and clear runtime.                                            |
+| Domain/simulation have no DOM, Three.js, timers or frame-clock dependency | PASS    | Static `rg` returned no matches; imports remain type/model modules only.                                                             |
+| Event sequencing and destination reservation are stable                   | PASS    | TC-038/039 passed with fixed sequence and order-independent reservation winner.                                                      |
+| Layout/goals/rules are validated before a session begins                  | PASS    | TC-040 passed for overlap, duplicate rules, incompatible goals and setup rejection.                                                  |
 
 ## 5. Problems, debts and risks
 

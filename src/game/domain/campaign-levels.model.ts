@@ -200,11 +200,42 @@ function makeAssemblerLevel(params: {
     label: 'DOCK' as const,
   });
   const editable: readonly Component[] = Object.freeze([
-    Object.freeze({ id: 'c-a', type: 'CONVEYOR' as const, isFixed: false as const, position: { x: 1, y: 3 }, direction: 'E' as const }),
-    Object.freeze({ id: 'c-b', type: 'CONVEYOR' as const, isFixed: false as const, position: { x: 2, y: 2 }, direction: 'S' as const }),
-    Object.freeze({ id: 'asm-1', type: 'ASSEMBLER' as const, isFixed: false as const, position: { x: 2, y: 3 }, direction: 'E' as const, recipeId: params.recipeId }),
-    Object.freeze({ id: 'c-out1', type: 'CONVEYOR' as const, isFixed: false as const, position: { x: 3, y: 3 }, direction: 'E' as const }),
-    Object.freeze({ id: 'c-out2', type: 'CONVEYOR' as const, isFixed: false as const, position: { x: 4, y: 3 }, direction: 'E' as const }),
+    Object.freeze({
+      id: 'c-a',
+      type: 'CONVEYOR' as const,
+      isFixed: false as const,
+      position: { x: 1, y: 3 },
+      direction: 'E' as const,
+    }),
+    Object.freeze({
+      id: 'c-b',
+      type: 'CONVEYOR' as const,
+      isFixed: false as const,
+      position: { x: 2, y: 2 },
+      direction: 'S' as const,
+    }),
+    Object.freeze({
+      id: 'asm-1',
+      type: 'ASSEMBLER' as const,
+      isFixed: false as const,
+      position: { x: 2, y: 3 },
+      direction: 'E' as const,
+      recipeId: params.recipeId,
+    }),
+    Object.freeze({
+      id: 'c-out1',
+      type: 'CONVEYOR' as const,
+      isFixed: false as const,
+      position: { x: 3, y: 3 },
+      direction: 'E' as const,
+    }),
+    Object.freeze({
+      id: 'c-out2',
+      type: 'CONVEYOR' as const,
+      isFixed: false as const,
+      position: { x: 4, y: 3 },
+      direction: 'E' as const,
+    }),
   ]);
   return Object.freeze({
     id: params.id,
@@ -282,7 +313,13 @@ export const EXPANDED_CAMPAIGN_LEVELS: readonly PlayableLevel[] = Object.freeze(
     qtyA: 3,
     qtyB: 3,
     inventory: { CONVEYOR: 12, PROCESSOR: 1, DIVERTER: 1 },
-    referenceEditable: [procBoth(1), belt('b2', 2, 3), belt('b3', 3, 3), divStd(4), belt('bb', 4, 4, 'S')],
+    referenceEditable: [
+      procBoth(1),
+      belt('b2', 2, 3),
+      belt('b3', 3, 3),
+      divStd(4),
+      belt('bb', 4, 4, 'S'),
+    ],
     twoStarMaxTicks: 72,
     threeStarMaxTicks: 66,
     threeStarMaxPieces: 5,
@@ -302,7 +339,14 @@ export const EXPANDED_CAMPAIGN_LEVELS: readonly PlayableLevel[] = Object.freeze(
     goals: [{ outputId: 'dock', itemType: 'CUT_PLATE', quantity: 4 }],
     inventory: { CONVEYOR: 10, PROCESSOR: 1, DIVERTER: 0, BUFFER: 1 },
     referenceComponents: [
-      Object.freeze({ id: 'buf-1', type: 'BUFFER' as const, isFixed: false as const, position: { x: 1, y: 3 }, direction: 'E' as const, capacity: 4 }),
+      Object.freeze({
+        id: 'buf-1',
+        type: 'BUFFER' as const,
+        isFixed: false as const,
+        position: { x: 1, y: 3 },
+        direction: 'E' as const,
+        capacity: 4,
+      }),
       procBoth(2),
       belt('b3', 3, 3),
       belt('b4', 4, 3),
@@ -328,7 +372,14 @@ export const EXPANDED_CAMPAIGN_LEVELS: readonly PlayableLevel[] = Object.freeze(
     ],
     inventory: { CONVEYOR: 10, PROCESSOR: 1, DIVERTER: 0, BUFFER: 1 },
     referenceComponents: [
-      Object.freeze({ id: 'buf-1', type: 'BUFFER' as const, isFixed: false as const, position: { x: 1, y: 3 }, direction: 'E' as const, capacity: 4 }),
+      Object.freeze({
+        id: 'buf-1',
+        type: 'BUFFER' as const,
+        isFixed: false as const,
+        position: { x: 1, y: 3 },
+        direction: 'E' as const,
+        capacity: 4,
+      }),
       procBoth(2),
       belt('b3', 3, 3),
       belt('b4', 4, 3),
@@ -355,7 +406,14 @@ export const EXPANDED_CAMPAIGN_LEVELS: readonly PlayableLevel[] = Object.freeze(
     ],
     inventory: { CONVEYOR: 8, PROCESSOR: 1, DIVERTER: 0, BUFFER: 1 },
     referenceComponents: [
-      Object.freeze({ id: 'buf-1', type: 'BUFFER' as const, isFixed: false as const, position: { x: 1, y: 3 }, direction: 'E' as const, capacity: 4 }),
+      Object.freeze({
+        id: 'buf-1',
+        type: 'BUFFER' as const,
+        isFixed: false as const,
+        position: { x: 1, y: 3 },
+        direction: 'E' as const,
+        capacity: 4,
+      }),
       procBoth(2),
       belt('b3', 3, 3),
       belt('b4', 4, 3),
@@ -382,7 +440,14 @@ export const EXPANDED_CAMPAIGN_LEVELS: readonly PlayableLevel[] = Object.freeze(
     qtyB: 3,
     inventory: { CONVEYOR: 8, PROCESSOR: 1, DIVERTER: 1, BUFFER: 1 },
     referenceEditable: [
-      Object.freeze({ id: 'buf-1', type: 'BUFFER' as const, isFixed: false as const, position: { x: 1, y: 3 }, direction: 'E' as const, capacity: 4 }),
+      Object.freeze({
+        id: 'buf-1',
+        type: 'BUFFER' as const,
+        isFixed: false as const,
+        position: { x: 1, y: 3 },
+        direction: 'E' as const,
+        capacity: 4,
+      }),
       procBoth(2),
       belt('b3', 3, 3),
       belt('b4', 4, 3),
@@ -408,7 +473,14 @@ export const EXPANDED_CAMPAIGN_LEVELS: readonly PlayableLevel[] = Object.freeze(
     goals: [{ outputId: 'dock', itemType: 'CUT_PLATE', quantity: 4 }],
     inventory: { CONVEYOR: 10, PROCESSOR: 1, DIVERTER: 0, SENSOR: 1 },
     referenceComponents: [
-      Object.freeze({ id: 'sen-1', type: 'SENSOR' as const, isFixed: false as const, position: { x: 1, y: 3 }, direction: 'E' as const, watchItemType: 'BLUE_BLANK' as const }),
+      Object.freeze({
+        id: 'sen-1',
+        type: 'SENSOR' as const,
+        isFixed: false as const,
+        position: { x: 1, y: 3 },
+        direction: 'E' as const,
+        watchItemType: 'BLUE_BLANK' as const,
+      }),
       procBoth(2),
       belt('b3', 3, 3),
       belt('b4', 4, 3),
@@ -438,7 +510,13 @@ export const EXPANDED_CAMPAIGN_LEVELS: readonly PlayableLevel[] = Object.freeze(
       belt('b1', 1, 3),
       belt('b2', 2, 3),
       belt('b3', 3, 3),
-      Object.freeze({ id: 'spl-1', type: 'SPLITTER' as const, isFixed: false as const, position: { x: 4, y: 3 }, direction: 'E' as const }),
+      Object.freeze({
+        id: 'spl-1',
+        type: 'SPLITTER' as const,
+        isFixed: false as const,
+        position: { x: 4, y: 3 },
+        direction: 'E' as const,
+      }),
       belt('bb', 4, 4, 'S'),
     ],
     twoStarMaxTicks: 42,
@@ -447,13 +525,43 @@ export const EXPANDED_CAMPAIGN_LEVELS: readonly PlayableLevel[] = Object.freeze(
   }),
 
   (() => {
-    const s1 = Object.freeze({ id: 'source-1', type: 'SOURCE' as const, isFixed: true as const, position: { x: 0, y: 3 }, direction: 'E' as const, sequence: Object.freeze(['BLUE_BLANK' as const]), intervalTicks: 8 });
-    const s2 = Object.freeze({ id: 'source-2', type: 'SOURCE' as const, isFixed: true as const, position: { x: 2, y: 1 }, direction: 'S' as const, sequence: Object.freeze(['BLUE_BLANK' as const]), intervalTicks: 8 });
-    const dock = Object.freeze({ id: 'dock', type: 'OUTPUT' as const, isFixed: true as const, position: { x: 5, y: 3 }, direction: 'E' as const, acceptedTypes: Object.freeze(['BLUE_BLANK' as const]), label: 'DOCK' as const });
+    const s1 = Object.freeze({
+      id: 'source-1',
+      type: 'SOURCE' as const,
+      isFixed: true as const,
+      position: { x: 0, y: 3 },
+      direction: 'E' as const,
+      sequence: Object.freeze(['BLUE_BLANK' as const]),
+      intervalTicks: 8,
+    });
+    const s2 = Object.freeze({
+      id: 'source-2',
+      type: 'SOURCE' as const,
+      isFixed: true as const,
+      position: { x: 2, y: 1 },
+      direction: 'S' as const,
+      sequence: Object.freeze(['BLUE_BLANK' as const]),
+      intervalTicks: 8,
+    });
+    const dock = Object.freeze({
+      id: 'dock',
+      type: 'OUTPUT' as const,
+      isFixed: true as const,
+      position: { x: 5, y: 3 },
+      direction: 'E' as const,
+      acceptedTypes: Object.freeze(['BLUE_BLANK' as const]),
+      label: 'DOCK' as const,
+    });
     const editable: readonly Component[] = Object.freeze([
       belt('b1', 1, 3),
       belt('b2', 2, 2, 'S'),
-      Object.freeze({ id: 'mrg-1', type: 'MERGER' as const, isFixed: false as const, position: { x: 2, y: 3 }, direction: 'E' as const }),
+      Object.freeze({
+        id: 'mrg-1',
+        type: 'MERGER' as const,
+        isFixed: false as const,
+        position: { x: 2, y: 3 },
+        direction: 'E' as const,
+      }),
       belt('b3', 3, 3),
       belt('b4', 4, 3),
     ]);
@@ -469,7 +577,8 @@ export const EXPANDED_CAMPAIGN_LEVELS: readonly PlayableLevel[] = Object.freeze(
       referenceLayoutId: 'l11-reference',
       title: 'Two Paths, One Destination',
       lesson: 'Combine two incoming lines deterministically with a Merger.',
-      tutorial: 'Connect both Sources into the Merger (rear + left) and deliver 4 Blue Blanks to Dock.',
+      tutorial:
+        'Connect both Sources into the Merger (rear + left) and deliver 4 Blue Blanks to Dock.',
       referenceComponents: Object.freeze([s1, s2, dock, ...editable]),
       twoStarMaxTicks: 38,
       threeStarMaxTicks: 30,
@@ -494,7 +603,14 @@ export const EXPANDED_CAMPAIGN_LEVELS: readonly PlayableLevel[] = Object.freeze(
     qtyB: 3,
     inventory: { CONVEYOR: 10, PROCESSOR: 1, DIVERTER: 1, SENSOR: 1 },
     referenceEditable: [
-      Object.freeze({ id: 'sen-1', type: 'SENSOR' as const, isFixed: false as const, position: { x: 1, y: 3 }, direction: 'E' as const, watchItemType: 'BLUE_BLANK' as const }),
+      Object.freeze({
+        id: 'sen-1',
+        type: 'SENSOR' as const,
+        isFixed: false as const,
+        position: { x: 1, y: 3 },
+        direction: 'E' as const,
+        watchItemType: 'BLUE_BLANK' as const,
+      }),
       procBoth(2),
       belt('b3', 3, 3),
       belt('b4', 4, 3),
@@ -592,7 +708,14 @@ export const EXPANDED_CAMPAIGN_LEVELS: readonly PlayableLevel[] = Object.freeze(
     qtyB: 4,
     inventory: { CONVEYOR: 10, PROCESSOR: 1, DIVERTER: 1, BUFFER: 1 },
     referenceEditable: [
-      Object.freeze({ id: 'buf-1', type: 'BUFFER' as const, isFixed: false as const, position: { x: 1, y: 3 }, direction: 'E' as const, capacity: 4 }),
+      Object.freeze({
+        id: 'buf-1',
+        type: 'BUFFER' as const,
+        isFixed: false as const,
+        position: { x: 1, y: 3 },
+        direction: 'E' as const,
+        capacity: 4,
+      }),
       procBoth(2),
       belt('b3', 3, 3),
       belt('b4', 4, 3),
@@ -621,7 +744,14 @@ export const EXPANDED_CAMPAIGN_LEVELS: readonly PlayableLevel[] = Object.freeze(
     qtyB: 4,
     inventory: { CONVEYOR: 10, PROCESSOR: 1, DIVERTER: 1, SENSOR: 1 },
     referenceEditable: [
-      Object.freeze({ id: 'sen-1', type: 'SENSOR' as const, isFixed: false as const, position: { x: 1, y: 3 }, direction: 'E' as const, watchItemType: 'BLUE_BLANK' as const }),
+      Object.freeze({
+        id: 'sen-1',
+        type: 'SENSOR' as const,
+        isFixed: false as const,
+        position: { x: 1, y: 3 },
+        direction: 'E' as const,
+        watchItemType: 'BLUE_BLANK' as const,
+      }),
       procBoth(2),
       belt('b3', 3, 3),
       belt('b4', 4, 3),
@@ -650,7 +780,8 @@ export const EXPANDED_CAMPAIGN_LEVELS: readonly PlayableLevel[] = Object.freeze(
     sectorId: 'SECTOR-05',
     title: 'SHIFT Master',
     lesson: 'Master all fundamentals in the final SHIFTWORKS capstone.',
-    tutorial: 'Combine Buffer, Sensor, SHIFT Processor, and Diverter to deliver 4 Cut Plates and 4 Pressed Blocks.',
+    tutorial:
+      'Combine Buffer, Sensor, SHIFT Processor, and Diverter to deliver 4 Cut Plates and 4 Pressed Blocks.',
     sourceSeq: ['BLUE_BLANK', 'AMBER_BLANK'],
     intervalTicks: 8,
     outAX: 6,
@@ -662,8 +793,22 @@ export const EXPANDED_CAMPAIGN_LEVELS: readonly PlayableLevel[] = Object.freeze(
     qtyB: 4,
     inventory: { CONVEYOR: 12, PROCESSOR: 1, DIVERTER: 1, BUFFER: 1, SENSOR: 1 },
     referenceEditable: [
-      Object.freeze({ id: 'buf-1', type: 'BUFFER' as const, isFixed: false as const, position: { x: 1, y: 3 }, direction: 'E' as const, capacity: 4 }),
-      Object.freeze({ id: 'sen-1', type: 'SENSOR' as const, isFixed: false as const, position: { x: 2, y: 3 }, direction: 'E' as const, watchItemType: 'BLUE_BLANK' as const }),
+      Object.freeze({
+        id: 'buf-1',
+        type: 'BUFFER' as const,
+        isFixed: false as const,
+        position: { x: 1, y: 3 },
+        direction: 'E' as const,
+        capacity: 4,
+      }),
+      Object.freeze({
+        id: 'sen-1',
+        type: 'SENSOR' as const,
+        isFixed: false as const,
+        position: { x: 2, y: 3 },
+        direction: 'E' as const,
+        watchItemType: 'BLUE_BLANK' as const,
+      }),
       procBoth(3),
       belt('b4', 4, 3),
       divStd(5),

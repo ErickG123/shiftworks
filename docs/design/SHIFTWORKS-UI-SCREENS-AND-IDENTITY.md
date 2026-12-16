@@ -4,6 +4,7 @@
 > Escopo: Identidade visual, separação de telas (`MAIN_MENU`, `LEVEL_SELECT`, `GAMEPLAY`) e overlays (`SETTINGS`).
 
 ## 1. Separação de Telas (Telas ≠ Overlays sobre Gameplay)
+
 - **`MAIN_MENU` (`app[data-screen="MAIN_MENU"]`)**:
   - Oculta completamente o HUD de gameplay (`.game-header`, `.left-rail`, `.viewport-toolbar`, `.right-inspector`, `.bottom-bar` com `display: none !important`).
   - O viewport 3D (`#factory-canvas`) expande para `100vw × 100vh` exibindo o **Diorama 3D em Tempo Real** (`MenuDiorama`), com a linha `Source → SHIFT Processor (CUT ↔ PRESS) → Esteiras → Diverter (A ↔ B) → Outputs` em operação contínua.

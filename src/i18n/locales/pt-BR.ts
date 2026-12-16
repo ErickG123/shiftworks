@@ -157,7 +157,8 @@ export const ptBR = {
   'inspector.assemblerConfig': 'Receita da Montadora',
   'inspector.assemblerProduct': 'Produto',
   'inspector.saveAssembler': 'Salvar receita',
-  'inspector.assemblerInputs': 'Ingredientes: {a} (entrada traseira) + {b} (entrada lateral esquerda).',
+  'inspector.assemblerInputs':
+    'Ingredientes: {a} (entrada traseira) + {b} (entrada lateral esquerda).',
   'inspector.ruleInput': 'Regra {n}: item de entrada',
   'inspector.ruleMode': 'Regra {n}: modo da máquina',
   'inspector.ruleRoute': 'Regra {n}: rota',
@@ -197,6 +198,7 @@ export const ptBR = {
   'editor.selectBeforeRotate':
     'Selecione uma peça posicionada ou ative uma ferramenta de construção antes de girar com R.',
   'editor.placedAt': '{type} posicionado em ({x}, {y}) voltado para {direction}.',
+  'editor.dragPathPlaced': '{count} esteiras posicionadas em uma única construção.',
   'editor.removed': 'Componente removido; peça devolvida ao inventário.',
   'editor.processorRulesSaved': 'Receitas do processador salvas.',
   'editor.diverterRoutesSaved': 'Rotas do desviador salvas.',
@@ -261,6 +263,16 @@ export const ptBR = {
   'simulation.factoryCompleteShort': 'Fábrica concluída! Todas as metas foram atingidas.',
   'simulation.metricsFormat':
     'Ciclos: {ticks} · Entregues: {delivered} · Rejeitados: {rejected} · Trocas de modo: {shifts} · Peças: {pieces}',
+  'diagnostics.bottlenecks': 'Gargalos ativos',
+  'diagnostics.runSummary': 'Eficiência da tentativa',
+  'diagnostics.currentOccupancy': 'Ocupação atual: {utilization}%',
+  'diagnostics.none': 'Nenhum gargalo detectado.',
+  'diagnostics.efficiency':
+    'Ritmo: {throughput} itens/10 ciclos · Rejeição: {rejectionRate}% · Ocupação atual: {utilization}% · Trocas SHIFT: {shifts}',
+  'diagnostics.bottleneckEntry': '{severity}: {component} ({x}, {y}) — {reason}',
+  'diagnostics.severity.INFO': 'Info',
+  'diagnostics.severity.WARNING': 'Atenção',
+  'diagnostics.severity.CRITICAL': 'Crítico',
   'simulation.starsFormat': 'Estrelas: {stars} / 3',
   'simulation.outputCounts': 'Entregas nas saídas: {counts}',
   'simulation.noOutputs': 'Nenhuma saída configurada.',
@@ -302,7 +314,8 @@ export const ptBR = {
   'simulation.reason.WRONG_TYPE': 'produto incompatível com esta saída',
   'simulation.reason.NO_GOAL': 'item não solicitado por esta saída',
   'simulation.audioEnabled': 'Efeitos sonoros ativados.',
-  'simulation.audioUnavailable': 'Áudio indisponível. A fábrica permanece 100% legível visualmente.',
+  'simulation.audioUnavailable':
+    'Áudio indisponível. A fábrica permanece 100% legível visualmente.',
   'simulation.audioMuted': 'Efeitos sonoros silenciados.',
 
   'result.eyebrow': 'PEDIDO DE PRODUÇÃO CONCLUÍDO',
@@ -313,6 +326,8 @@ export const ptBR = {
   'result.statRejected': 'Rejeitados',
   'result.statShifts': 'Trocas SHIFT',
   'result.statPieces': 'Peças usadas',
+  'result.achievements': 'Conquistas desta tentativa',
+  'result.noAchievements': 'Nenhuma conquista nova nesta tentativa.',
   'result.newRecord': 'Novo recorde da fase!',
   'result.bestRecord': 'Melhor marca: {stars}★ · {ticks} ciclos · {pieces} peças',
   'result.replay': 'Repetir fase',
@@ -346,6 +361,74 @@ export const ptBR = {
   'levels.L03.lesson': 'Separe os dois produtos com o Desviador.',
   'levels.L03.tutorial':
     'Conecte Fonte → Processador → Esteiras → Desviador. Envie Placas cortadas para a Saída A (frente) e Blocos prensados para a Saída B (direita).',
+  'levels.L04.title': 'Linha Integrada',
+  'levels.L04.lesson': 'Combine esteiras, Processador SHIFT e Desviador em uma linha compacta.',
+  'levels.L04.tutorial':
+    'Conecte Fonte → Processador → Desviador → Saídas A e B para concluir o Setor 01.',
+  'levels.L05.title': 'Fila de Espera',
+  'levels.L05.lesson': 'Use um Buffer FIFO para absorver o fluxo antes do Processador.',
+  'levels.L05.tutorial':
+    'Coloque um Buffer e um Processador entre a Fonte e a Doca para produzir 4 Placas cortadas.',
+  'levels.L06.title': 'Ritmos Diferentes',
+  'levels.L06.lesson': 'Suavize entradas alternadas com um Buffer antes do processamento SHIFT.',
+  'levels.L06.tutorial':
+    'Armazene os blocos no Buffer para entregar 3 Placas cortadas e 3 Blocos prensados.',
+  'levels.L07.title': 'Uma Máquina Só',
+  'levels.L07.lesson': 'Maximize o fluxo em um único Processador SHIFT compartilhado.',
+  'levels.L07.tutorial':
+    'Entregue 3 Placas cortadas e 3 Blocos prensados com ciclos bem planejados.',
+  'levels.L08.title': 'Espaço Apertado',
+  'levels.L08.lesson': 'Entregue os dois produtos com uma linha SHIFT compacta e com Buffer.',
+  'levels.L08.tutorial':
+    'Combine Buffer, Processador e Desviador respeitando o orçamento de peças.',
+  'levels.L09.title': 'Olhos na Linha',
+  'levels.L09.lesson': 'Instale um Sensor na linha para monitorar os blocos recebidos.',
+  'levels.L09.tutorial':
+    'Conecte Fonte → Sensor → Processador → Doca para produzir 4 Placas cortadas.',
+  'levels.L10.title': 'Dividir para Vencer',
+  'levels.L10.lesson': 'Use um Divisor para distribuir os itens entre duas saídas.',
+  'levels.L10.tutorial':
+    'Posicione o Divisor para que as Saídas A e B recebam 2 Blocos azuis cada.',
+  'levels.L11.title': 'Dois Caminhos, Um Destino',
+  'levels.L11.lesson': 'Una duas linhas de entrada de forma determinística com um Mesclador.',
+  'levels.L11.tutorial':
+    'Conecte as duas Fontes ao Mesclador (traseira + esquerda) e entregue 4 Blocos azuis à Doca.',
+  'levels.L12.title': 'Fábrica Autônoma',
+  'levels.L12.lesson': 'Integre Sensor, Processador SHIFT e Desviador em uma linha automatizada.',
+  'levels.L12.tutorial':
+    'Monitore e encaminhe 3 Placas cortadas para A e 3 Blocos prensados para B.',
+  'levels.L13.title': 'Metal Novo',
+  'levels.L13.lesson': 'Processe Blocos de cobre em Tiras de cobre usando o modo CORTE.',
+  'levels.L13.tutorial':
+    'Conecte Fonte (Bloco de cobre) → Processador (CORTE) → Doca para entregar 4 Tiras de cobre.',
+  'levels.L14.title': 'Primeira Montagem',
+  'levels.L14.lesson': 'Combine Tira de cobre e Isolante na Montadora para criar Circuitos.',
+  'levels.L14.tutorial':
+    'Alimente as duas entradas da Montadora (traseira + esquerda) e entregue 3 Circuitos.',
+  'levels.L15.title': 'Duas Linhas',
+  'levels.L15.lesson': 'Monte Placas cortadas e Blocos prensados para criar Estruturas.',
+  'levels.L15.tutorial':
+    'Alimente a Montadora com uma Placa cortada e um Bloco prensado para entregar 3 Estruturas.',
+  'levels.L16.title': 'Módulo de Controle',
+  'levels.L16.lesson': 'Fabrique Módulos de controle com Estruturas e Circuitos.',
+  'levels.L16.tutorial':
+    'Combine Estrutura e Circuito na Montadora para entregar 3 Módulos de controle.',
+  'levels.L17.title': 'Troca de Turno',
+  'levels.L17.lesson': 'Lide com ondas rápidas de produção alternada sem gargalos.',
+  'levels.L17.tutorial':
+    'Use Buffer, Processador e Desviador para entregar 4 Placas cortadas e 4 Blocos prensados.',
+  'levels.L18.title': 'Sem Parar',
+  'levels.L18.lesson': 'Mantenha a operação SHIFT contínua com monitoramento por Sensor.',
+  'levels.L18.tutorial':
+    'Monte uma linha automatizada sem rejeições para 4 Placas cortadas e 4 Blocos prensados.',
+  'levels.L19.title': 'Linha de Elite',
+  'levels.L19.lesson':
+    'Monte a Unidade de automação final com Módulos de controle e Blocos prensados.',
+  'levels.L19.tutorial': 'Una os dois fluxos na Montadora e entregue 3 Unidades de automação.',
+  'levels.L20.title': 'Mestre do SHIFT',
+  'levels.L20.lesson': 'Domine os fundamentos no desafio final de SHIFTWORKS.',
+  'levels.L20.tutorial':
+    'Combine Buffer, Sensor, Processador SHIFT e Desviador para entregar 4 Placas cortadas e 4 Blocos prensados.',
   'levels.SANDBOX.title': 'Fábrica Livre',
   'levels.SANDBOX.lesson': 'Experimente livremente com estoque ilimitado.',
   'levels.SANDBOX.tutorial':
@@ -360,7 +443,8 @@ export const ptBR = {
   'simulation.stepOne': '+1 Ciclo',
   'simulation.speed': 'Velocidade',
   'simulation.flowOverlay': 'Fluxo',
-  'simulation.efficiencySummary': 'Vazão: {throughput}/10 ciclos · Uso: {utilization}% · Rejeição: {rejection}%',
+  'simulation.efficiencySummary':
+    'Vazão: {throughput}/10 ciclos · Uso: {utilization}% · Rejeição: {rejection}%',
 
   'catalog.SOURCE.summary': 'Emite matérias-primas em sequência determinística.',
   'catalog.SOURCE.usage': 'Conecte a porta frontal a uma Esteira ou Processador.',
@@ -427,6 +511,16 @@ export const ptBR = {
   'achievements.SHIFT_AUTOMATION.desc': 'Conclua uma fase com comutação automática SHIFT.',
   'achievements.TUTORIAL_GRADUATE.title': 'Operador Certificado',
   'achievements.TUTORIAL_GRADUATE.desc': 'Conclua todos os passos do tutorial guiado.',
+  'achievements.SECTOR_01_COMPLETE.title': 'Setor de Fundamentos',
+  'achievements.SECTOR_01_COMPLETE.desc': 'Conclua todas as fases do Setor 1, incluindo L04.',
+  'achievements.SECTOR_02_COMPLETE.title': 'Setor de Eficiência',
+  'achievements.SECTOR_02_COMPLETE.desc': 'Conclua todas as fases de L05 a L08.',
+  'achievements.SECTOR_03_COMPLETE.title': 'Setor de Automação',
+  'achievements.SECTOR_03_COMPLETE.desc': 'Conclua todas as fases de L09 a L12.',
+  'achievements.SECTOR_04_COMPLETE.title': 'Setor de Produção Avançada',
+  'achievements.SECTOR_04_COMPLETE.desc': 'Conclua todas as fases de L13 a L16.',
+  'achievements.SECTOR_05_COMPLETE.title': 'Setor de Turnos Dinâmicos',
+  'achievements.SECTOR_05_COMPLETE.desc': 'Conclua todas as fases de L17 a L20.',
 
   'mainMenu.catalog': 'Catálogo',
   'hud.groupSelect': 'Seleção',
@@ -462,13 +556,18 @@ export const ptBR = {
   'catalog.categoryProcessed': 'Componente processado',
   'catalog.open3DPreview': 'Ver demonstração 3D',
   'catalog.machineDesc.CONVEYOR': 'Transporta itens em linha reta de uma célula para a seguinte.',
-  'catalog.machineDesc.PROCESSOR': 'Transforma blocos brutos aplicando receitas de Corte ou Prensa (SHIFT).',
-  'catalog.machineDesc.DIVERTER': 'Separa o fluxo entre saída frontal (A) e lateral direita (B) por tipo de item.',
+  'catalog.machineDesc.PROCESSOR':
+    'Transforma blocos brutos aplicando receitas de Corte ou Prensa (SHIFT).',
+  'catalog.machineDesc.DIVERTER':
+    'Separa o fluxo entre saída frontal (A) e lateral direita (B) por tipo de item.',
   'catalog.machineDesc.BUFFER': 'Armazena itens em fila FIFO para absorver picos de produção.',
   'catalog.machineDesc.SENSOR': 'Monitora a passagem de itens na linha sem interromper o fluxo.',
-  'catalog.machineDesc.SPLITTER': 'Divide alternadamente o fluxo de entrada entre duas saídas (A e B).',
-  'catalog.machineDesc.MERGER': 'Combina duas entradas convergentes em uma única saída determinística.',
-  'catalog.machineDesc.ASSEMBLER': 'Combina dois ingredientes distintos para montar componentes avançados.',
+  'catalog.machineDesc.SPLITTER':
+    'Divide alternadamente o fluxo de entrada entre duas saídas (A e B).',
+  'catalog.machineDesc.MERGER':
+    'Combina duas entradas convergentes em uma única saída determinística.',
+  'catalog.machineDesc.ASSEMBLER':
+    'Combina dois ingredientes distintos para montar componentes avançados.',
   'catalog.resourceDesc.BLUE_BLANK': 'Bloco bruto azul extraído para linhas de corte.',
   'catalog.resourceDesc.AMBER_BLANK': 'Bloco bruto âmbar usado em linhas de prensagem.',
   'catalog.resourceDesc.COPPER_BLANK': 'Minério de cobre bruto para fiação e circuitos.',
@@ -479,7 +578,8 @@ export const ptBR = {
   'catalog.resourceDesc.CIRCUIT': 'Circuito lógico montado com Fita de cobre + Isolante.',
   'catalog.resourceDesc.FRAME': 'Estrutura mecânica montada com Placa cortada + Bloco prensado.',
   'catalog.resourceDesc.CONTROL_MODULE': 'Módulo de controle montado com Estrutura + Circuito.',
-  'catalog.resourceDesc.AUTOMATION_UNIT': 'Unidade final de automação montada com Módulo de controle + Bloco prensado.',
+  'catalog.resourceDesc.AUTOMATION_UNIT':
+    'Unidade final de automação montada com Módulo de controle + Bloco prensado.',
 } as const;
 
 export type TranslationKey = keyof typeof ptBR;

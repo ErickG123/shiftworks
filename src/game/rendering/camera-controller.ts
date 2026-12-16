@@ -25,10 +25,7 @@ export type CameraStateSnapshot = Readonly<{
 
 export const DEFAULT_CAMERA_OFFSET_XZ = 10;
 export const DEFAULT_CAMERA_HEIGHT = 13;
-export const DEFAULT_ORBIT_RADIUS = Math.hypot(
-  DEFAULT_CAMERA_OFFSET_XZ,
-  DEFAULT_CAMERA_OFFSET_XZ,
-);
+export const DEFAULT_ORBIT_RADIUS = Math.hypot(DEFAULT_CAMERA_OFFSET_XZ, DEFAULT_CAMERA_OFFSET_XZ);
 export const INITIAL_AZIMUTH_RADIANS = Math.PI / 4;
 export const DEFAULT_PAN_SPEED = 6.5;
 export const INITIAL_KEY_TAP_DT = 0.08;
@@ -231,10 +228,8 @@ export class CameraController {
   }
 
   private stepFromKeys(dtSeconds: number): boolean {
-    const forwardAxis =
-      (this.pressedKeys.has('W') ? 1 : 0) - (this.pressedKeys.has('S') ? 1 : 0);
-    const rightAxis =
-      (this.pressedKeys.has('D') ? 1 : 0) - (this.pressedKeys.has('A') ? 1 : 0);
+    const forwardAxis = (this.pressedKeys.has('W') ? 1 : 0) - (this.pressedKeys.has('S') ? 1 : 0);
+    const rightAxis = (this.pressedKeys.has('D') ? 1 : 0) - (this.pressedKeys.has('A') ? 1 : 0);
     return this.pan(forwardAxis, rightAxis, dtSeconds);
   }
 

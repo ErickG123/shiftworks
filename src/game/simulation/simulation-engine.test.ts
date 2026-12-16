@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_EDITOR_LEVEL } from '../domain/default-level.model';
 import type { Component } from '../domain/component.model';
-import { createSimulationState, editSession, pauseSession, resetSession, resumeSession, startSession } from '../domain/session.model';
+import {
+  createSimulationState,
+  editSession,
+  pauseSession,
+  resetSession,
+  resumeSession,
+  startSession,
+} from '../domain/session.model';
 import { EventSequencer } from './event-sequencer';
 import { step } from './simulation-engine';
 import type { ItemInstance, SimulationState } from '../domain/simulation.model';
@@ -9,7 +16,15 @@ import type { ItemInstance, SimulationState } from '../domain/simulation.model';
 const initialComponents: readonly Component[] = [
   ...DEFAULT_EDITOR_LEVEL.fixedComponents,
   { id: 'belt-1', type: 'CONVEYOR', isFixed: false, position: { x: 1, y: 3 }, direction: 'E' },
-  { id: 'processor-1', type: 'PROCESSOR', isFixed: false, position: { x: 2, y: 3 }, direction: 'E', defaultMode: 'CUT', rules: [] },
+  {
+    id: 'processor-1',
+    type: 'PROCESSOR',
+    isFixed: false,
+    position: { x: 2, y: 3 },
+    direction: 'E',
+    defaultMode: 'CUT',
+    rules: [],
+  },
 ];
 
 function runTicks(ticks: number) {
@@ -83,10 +98,18 @@ describe('simulation session and deterministic tick core', () => {
 
   it('rejects invalid session transitions without changing state', () => {
     const editing = createSimulationState(DEFAULT_EDITOR_LEVEL);
-    expect(pauseSession(editing)).toEqual({ ok: false, state: editing, error: 'INVALID_TRANSITION' });
+    expect(pauseSession(editing)).toEqual({
+      ok: false,
+      state: editing,
+      error: 'INVALID_TRANSITION',
+    });
     const started = startSession(editing);
     if (!started.ok) throw new Error('Expected start to succeed.');
-    expect(startSession(started.state)).toEqual({ ok: false, state: started.state, error: 'INVALID_TRANSITION' });
+    expect(startSession(started.state)).toEqual({
+      ok: false,
+      state: started.state,
+      error: 'INVALID_TRANSITION',
+    });
   });
 });
 
@@ -110,34 +133,84 @@ describe('source emission and conveyor transport', () => {
     ];
     let state = runningState(components);
     for (let tick = 0; tick < 4; tick += 1) {
-      const result = step(state); state = result.state; expect(result.events).toEqual([]);
+      const result = step(state);
+      state = result.state;
+      expect(result.events).toEqual([]);
     }
-    const emitted = step(state); state = emitted.state;
+    const emitted = step(state);
+    state = emitted.state;
     expect(emitted.state.tick).toBe(5);
-    expect(emitted.events).toMatchObject([{ kind: 'ITEM_EMITTED', componentId: 'source-1', item: { id: 'source-1:0', type: 'BLUE_BLANK', sequence: 0 } }]);
+    expect(emitted.events).toMatchObject([
+      {
+        kind: 'ITEM_EMITTED',
+        componentId: 'source-1',
+        item: { id: 'source-1:0', type: 'BLUE_BLANK', sequence: 0 },
+      },
+    ]);
     expect(state.slots.find((slot) => slot.componentId === 'belt-1')?.item?.id).toBe('source-1:0');
     const moved = step(state);
-    expect(moved.events).toMatchObject([{ kind: 'ITEM_MOVED', componentId: 'belt-1', destinationId: 'belt-2', itemId: 'source-1:0' }]);
-    expect(moved.state.slots.find((slot) => slot.componentId === 'belt-2')?.item?.id).toBe('source-1:0');
+    expect(moved.events).toMatchObject([
+      { kind: 'ITEM_MOVED', componentId: 'belt-1', destinationId: 'belt-2', itemId: 'source-1:0' },
+    ]);
+    expect(moved.state.slots.find((slot) => slot.componentId === 'belt-2')?.item?.id).toBe(
+      'source-1:0',
+    );
     expect(moved.state.slots.find((slot) => slot.componentId === 'belt-3')?.item).toBeNull();
   });
 
   it('preserves a blocked source ordinal and emits that same item when congestion clears', () => {
-    const belts: readonly Component[] = Array.from({ length: 7 }, (_, index) => ({ id: `belt-${index + 1}`, type: 'CONVEYOR' as const, isFixed: false as const, position: { x: index + 1, y: 3 }, direction: 'E' as const }));
+    const belts: readonly Component[] = Array.from({ length: 7 }, (_, index) => ({
+      id: `belt-${index + 1}`,
+      type: 'CONVEYOR' as const,
+      isFixed: false as const,
+      position: { x: index + 1, y: 3 },
+      direction: 'E' as const,
+    }));
     let state = runningState([...DEFAULT_EDITOR_LEVEL.fixedComponents, ...belts]);
-    const seeded: ItemInstance[] = Array.from({ length: 6 }, (_, index) => ({ id: `seed:${index}`, type: 'BLUE_BLANK', sequence: index, bornTick: 0, route: null }));
-    state = Object.freeze({ ...state, slots: Object.freeze(state.slots.map((slot) => {
-      const index = Number(slot.componentId.replace('belt-', '')) - 1;
-      return Object.freeze({ ...slot, item: index >= 0 && index < seeded.length ? seeded[index]! : null });
-    })) });
+    const seeded: ItemInstance[] = Array.from({ length: 6 }, (_, index) => ({
+      id: `seed:${index}`,
+      type: 'BLUE_BLANK',
+      sequence: index,
+      bornTick: 0,
+      route: null,
+    }));
+    state = Object.freeze({
+      ...state,
+      slots: Object.freeze(
+        state.slots.map((slot) => {
+          const index = Number(slot.componentId.replace('belt-', '')) - 1;
+          return Object.freeze({
+            ...slot,
+            item: index >= 0 && index < seeded.length ? seeded[index]! : null,
+          });
+        }),
+      ),
+    });
 
     for (let tick = 0; tick < 4; tick += 1) state = step(state).state;
-    const firstBlocked = step(state); state = firstBlocked.state;
-    expect(firstBlocked.events).toContainEqual(expect.objectContaining({ kind: 'BLOCKED', componentId: 'source-1', itemId: 'source-1:0', reason: 'SOURCE_BLOCKED' }));
+    const firstBlocked = step(state);
+    state = firstBlocked.state;
+    expect(firstBlocked.events).toContainEqual(
+      expect.objectContaining({
+        kind: 'BLOCKED',
+        componentId: 'source-1',
+        itemId: 'source-1:0',
+        reason: 'SOURCE_BLOCKED',
+      }),
+    );
     expect(state.sources[0]).toMatchObject({ emissionOrdinal: 0, pending: true, nextDueTick: 5 });
     const resumed = step(state);
-    expect(resumed.events).toContainEqual(expect.objectContaining({ kind: 'ITEM_EMITTED', item: expect.objectContaining({ id: 'source-1:0', type: 'BLUE_BLANK' }) }));
-    expect(resumed.state.sources[0]).toMatchObject({ emissionOrdinal: 1, pending: false, nextDueTick: 11 });
+    expect(resumed.events).toContainEqual(
+      expect.objectContaining({
+        kind: 'ITEM_EMITTED',
+        item: expect.objectContaining({ id: 'source-1:0', type: 'BLUE_BLANK' }),
+      }),
+    );
+    expect(resumed.state.sources[0]).toMatchObject({
+      emissionOrdinal: 1,
+      pending: false,
+      nextDueTick: 11,
+    });
     expect(resumed.state.slots.filter((slot) => slot.item?.id === 'source-1:0')).toHaveLength(1);
   });
 
@@ -148,8 +221,16 @@ describe('source emission and conveyor transport', () => {
     ];
     let state = runningState(components);
     for (let tick = 0; tick < 5; tick += 1) state = step(state).state;
-    const firstBlocked = step(state); state = firstBlocked.state;
-    expect(firstBlocked.events).toContainEqual(expect.objectContaining({ kind: 'BLOCKED', componentId: 'belt-1', itemId: 'source-1:0', reason: 'NO_PORT' }));
+    const firstBlocked = step(state);
+    state = firstBlocked.state;
+    expect(firstBlocked.events).toContainEqual(
+      expect.objectContaining({
+        kind: 'BLOCKED',
+        componentId: 'belt-1',
+        itemId: 'source-1:0',
+        reason: 'NO_PORT',
+      }),
+    );
     const repeatedEvents = [];
     let nextBlocked = step(state);
     repeatedEvents.push(...firstBlocked.events, ...nextBlocked.events);
@@ -159,9 +240,15 @@ describe('source emission and conveyor transport', () => {
       repeatedEvents.push(...nextBlocked.events);
       state = nextBlocked.state;
     }
-    expect(repeatedEvents.filter((event) => event.kind === 'BLOCKED' && event.componentId === 'belt-1')).toHaveLength(1);
+    expect(
+      repeatedEvents.filter((event) => event.kind === 'BLOCKED' && event.componentId === 'belt-1'),
+    ).toHaveLength(1);
     expect(state.slots.find((slot) => slot.componentId === 'belt-1')?.item?.id).toBe('source-1:0');
-    expect(state.diagnostics).toContainEqual({ componentId: 'belt-1', itemId: 'source-1:0', reason: 'NO_PORT' });
+    expect(state.diagnostics).toContainEqual({
+      componentId: 'belt-1',
+      itemId: 'source-1:0',
+      reason: 'NO_PORT',
+    });
     expect(state.metrics).toMatchObject({ itemsEmitted: 1, itemsMoved: 0 });
   });
 
@@ -172,22 +259,50 @@ describe('source emission and conveyor transport', () => {
       { id: 'belt-2', type: 'CONVEYOR', isFixed: false, position: { x: 2, y: 3 }, direction: 'E' },
     ];
     let state = runningState(components);
-    state = Object.freeze({ ...state, slots: Object.freeze(state.slots.map((slot) => Object.freeze({
-      ...slot,
-      item: slot.componentId === 'belt-1'
-        ? { id: 'seed:1', type: 'BLUE_BLANK' as const, sequence: 1, bornTick: 0, route: null }
-        : slot.componentId === 'belt-2'
-          ? { id: 'seed:2', type: 'AMBER_BLANK' as const, sequence: 2, bornTick: 0, route: null }
-          : null,
-    }))) });
+    state = Object.freeze({
+      ...state,
+      slots: Object.freeze(
+        state.slots.map((slot) =>
+          Object.freeze({
+            ...slot,
+            item:
+              slot.componentId === 'belt-1'
+                ? {
+                    id: 'seed:1',
+                    type: 'BLUE_BLANK' as const,
+                    sequence: 1,
+                    bornTick: 0,
+                    route: null,
+                  }
+                : slot.componentId === 'belt-2'
+                  ? {
+                      id: 'seed:2',
+                      type: 'AMBER_BLANK' as const,
+                      sequence: 2,
+                      bornTick: 0,
+                      route: null,
+                    }
+                  : null,
+          }),
+        ),
+      ),
+    });
     const events = [];
     for (let tick = 0; tick < 10; tick += 1) {
-      const result = step(state); state = result.state; events.push(...result.events);
+      const result = step(state);
+      state = result.state;
+      events.push(...result.events);
     }
     expect(state.slots.find((slot) => slot.componentId === 'belt-1')?.item?.id).toBe('seed:1');
     expect(state.slots.find((slot) => slot.componentId === 'belt-2')?.item?.id).toBe('seed:2');
-    expect(state.diagnostics).toContainEqual({ componentId: 'belt-1', itemId: 'seed:1', reason: 'DESTINATION_OCCUPIED' });
-    expect(events.filter((event) => event.kind === 'BLOCKED' && event.componentId === 'belt-1')).toHaveLength(1);
+    expect(state.diagnostics).toContainEqual({
+      componentId: 'belt-1',
+      itemId: 'seed:1',
+      reason: 'DESTINATION_OCCUPIED',
+    });
+    expect(
+      events.filter((event) => event.kind === 'BLOCKED' && event.componentId === 'belt-1'),
+    ).toHaveLength(1);
     expect(state.metrics).toMatchObject({ itemsEmitted: 0, itemsMoved: 0 });
   });
 
@@ -202,13 +317,20 @@ describe('source emission and conveyor transport', () => {
     let state = runningState(components);
     const emissions = [];
     for (let tick = 0; tick < 15; tick += 1) {
-      const result = step(state); state = result.state;
+      const result = step(state);
+      state = result.state;
       emissions.push(...result.events.filter((event) => event.kind === 'ITEM_EMITTED'));
     }
-    expect(emissions.map((event) => event.kind === 'ITEM_EMITTED' ? [event.item.id, event.item.type] : null)).toEqual([
-      ['source-1:0', 'BLUE_BLANK'], ['source-1:1', 'AMBER_BLANK'], ['source-1:2', 'BLUE_BLANK'],
+    expect(
+      emissions.map((event) =>
+        event.kind === 'ITEM_EMITTED' ? [event.item.id, event.item.type] : null,
+      ),
+    ).toEqual([
+      ['source-1:0', 'BLUE_BLANK'],
+      ['source-1:1', 'AMBER_BLANK'],
+      ['source-1:2', 'BLUE_BLANK'],
     ]);
-    const liveIds = state.slots.flatMap((slot) => slot.item ? [slot.item.id] : []);
+    const liveIds = state.slots.flatMap((slot) => (slot.item ? [slot.item.id] : []));
     expect(new Set(liveIds).size).toBe(liveIds.length);
     expect(state.metrics.itemsEmitted).toBe(3);
   });

@@ -55,7 +55,10 @@ export type EditorResult =
   | Readonly<{ ok: true; state: EditorState }>
   | Readonly<{ ok: false; state: EditorState; error: EditorError }>;
 
-export function createEditorState(level: LevelDefinition, options: Readonly<{ unlimitedInventory?: boolean; components?: readonly Component[] }> = {}): EditorState {
+export function createEditorState(
+  level: LevelDefinition,
+  options: Readonly<{ unlimitedInventory?: boolean; components?: readonly Component[] }> = {},
+): EditorState {
   return Object.freeze({
     levelId: level.id,
     width: level.width,

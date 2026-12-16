@@ -13,9 +13,7 @@ describe('EquipmentPreviewCard lifecycle (EXP-09 SW-203)', () => {
       expect(card.getLifecycle()).toBe('PLAYING');
       card.togglePlay();
       expect(card.getLifecycle()).toBe('PAUSED');
-      document.dispatchEvent(
-        new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }),
-      );
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
       expect(card.getLifecycle()).toBe('IDLE');
       expect(app.querySelectorAll('#equipment-preview-canvas')).toHaveLength(0);
     }

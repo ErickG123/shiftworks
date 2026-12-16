@@ -4,10 +4,12 @@
 > Escopo: Ciclo de vida de navegação (`NavigationController`) e do Diorama Three.js (`MenuDiorama`).
 
 ## 1. Contrato de Navegação
+
 - `ScreenState = 'MAIN_MENU' | 'LEVEL_SELECT' | 'GAMEPLAY'` em [navigation-controller.ts](file:///C:/Users/erick.alves/Documents/GitHub/shiftworks/src/game/ui/navigation-controller.ts).
 - `app.dataset.screen` controla a visibilidade estrutural do DOM: quando `screen !== 'GAMEPLAY'`, todas as barras do editor são ocultadas e `ResizeObserver` redimensiona o `WebGLRenderer` compartilhado sem recriar contextos WebGL.
 
 ## 2. Ciclo de Vida do Diorama 3D (`MenuDiorama`)
+
 - Implementado em [menu-diorama.ts](file:///C:/Users/erick.alves/Documents/GitHub/shiftworks/src/game/rendering/menu-diorama.ts).
 - **`start()`**:
   - Idempotente (`if (this.active) return`).

@@ -6,8 +6,8 @@
 
 ## Achados
 
-| ID | Severidade | Evidência | Requisito violado | Ação sugerida |
-|---|---|---|---|---|
+| ID  | Severidade | Evidência | Requisito violado | Ação sugerida |
+| --- | ---------- | --------- | ----------------- | ------------- |
 
 ## Riscos de regressão
 

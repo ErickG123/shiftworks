@@ -1,10 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Component } from '../domain/component.model';
 import { getLevel, LEVEL_CATALOG } from '../domain/level-catalog.model';
-import {
-  calculateStarRating,
-  isBetterLevelResult,
-} from '../domain/level-scoring.model';
+import { calculateStarRating, isBetterLevelResult } from '../domain/level-scoring.model';
 import { createEditorState } from '../domain/editor.model';
 import { createSimulationState, startSession } from '../domain/session.model';
 import { reduceEditor } from '../editor/editor-reducer';
@@ -17,9 +14,7 @@ describe('catalog level reference solutions & L02 layout flexibility', () => {
     (level) => {
       const state = runLevelReference(level);
       expect(state.mode).toBe('RESULT');
-      expect(
-        state.goals.every(({ goal, delivered }) => delivered === goal.quantity),
-      ).toBe(true);
+      expect(state.goals.every(({ goal, delivered }) => delivered === goal.quantity)).toBe(true);
       expect(state.metrics.rejectedCount).toBe(0);
       if (['L01', 'L02', 'L03'].includes(level.id)) {
         expect(state.slots.every((slot) => slot.item === null)).toBe(true);
@@ -122,9 +117,7 @@ describe('catalog level reference solutions & L02 layout flexibility', () => {
     ).toBe(2);
     expect(calculateStarRating(level, { ...won, mode: 'RUNNING' })).toBe(0);
 
-    expect(isBetterLevelResult({ stars: 3, ticks: 30, piecesUsed: 6 }, undefined)).toBe(
-      true,
-    );
+    expect(isBetterLevelResult({ stars: 3, ticks: 30, piecesUsed: 6 }, undefined)).toBe(true);
     expect(
       isBetterLevelResult(
         { stars: 3, ticks: 29, piecesUsed: 6 },

@@ -3,29 +3,18 @@ import {
   Color,
   DirectionalLight,
   OrthographicCamera,
-  PCFSoftShadowMap,
+  PCFShadowMap,
   Raycaster,
   SRGBColorSpace,
   Scene,
   Vector2,
   WebGLRenderer,
 } from 'three';
-import {
-  DEFAULT_GRID_DIMENSIONS,
-  type GridCell,
-  type GridDimensions,
-} from '../domain/grid.model';
+import { DEFAULT_GRID_DIMENSIONS, type GridCell, type GridDimensions } from '../domain/grid.model';
 import { pickGridCell } from '../interaction/grid-picking';
-import {
-  isGlobalShortcutAllowed,
-  resolveShortcutAction,
-} from '../interaction/keyboard-shortcuts';
+import { isGlobalShortcutAllowed, resolveShortcutAction } from '../interaction/keyboard-shortcuts';
 import { i18n } from '../../i18n';
-import {
-  CameraController,
-  type CameraStateSnapshot,
-  type PanKey,
-} from './camera-controller';
+import { CameraController, type CameraStateSnapshot, type PanKey } from './camera-controller';
 import { disposeSceneResources, GridView } from './grid-view';
 
 export type SceneManagerOptions = Readonly<{
@@ -34,7 +23,9 @@ export type SceneManagerOptions = Readonly<{
   dimensions?: GridDimensions;
   onCellHover?: (cell: GridCell | null) => void;
   onCellClick?: (cell: GridCell, event: PointerEvent) => void;
+  onCellDrag?: (start: GridCell, end: GridCell) => void;
   onFrame?: (time: number) => void;
+  collectPerformanceMetrics?: boolean;
 }>;
 
 const MAX_PIXEL_RATIO = 2;
@@ -60,21 +51,43 @@ export class SceneManager {
   private readonly cameraAngleOutput: HTMLElement | null;
   private readonly onCellHover?: (cell: GridCell | null) => void;
   private readonly onCellClick?: (cell: GridCell, event: PointerEvent) => void;
+  private readonly onCellDrag?: (start: GridCell, end: GridCell) => void;
   private readonly onFrame?: (time: number) => void;
+  private readonly collectPerformanceMetrics: boolean;
+  private readonly frameIntervals: number[] = [];
+  private readonly frameWorkDurations: number[] = [];
   private resizeObserver: ResizeObserver | null = null;
   private animationFrame: number | null = null;
   private lastFrameTime: number | null = null;
   private running = false;
   private selectedCell: GridCell | null = null;
+  private pointerDownCell: GridCell | null = null;
 
   private readonly handleResize = (): void => this.resize();
   private readonly handlePointerMove = (event: PointerEvent): void => this.updatePointer(event);
   private readonly handlePointerDown = (event: PointerEvent): void => {
     this.canvas.focus({ preventScroll: true });
     this.updatePointer(event);
-    if (event.button === 0 && this.selectedCell) {
-      this.onCellClick?.(this.selectedCell, event);
+    if (event.button !== 0 || !this.selectedCell) return;
+    this.pointerDownCell = this.selectedCell;
+    try {
+      this.canvas.setPointerCapture(event.pointerId);
+    } catch {
+      // Synthetic and unsupported pointer implementations may not expose capture.
     }
+  };
+  private readonly handlePointerUp = (event: PointerEvent): void => {
+    if (event.button !== 0) return;
+    const start = this.pointerDownCell;
+    this.pointerDownCell = null;
+    this.updatePointer(event);
+    const end = this.selectedCell;
+    if (!start || !end) return;
+    if (start.x === end.x && start.y === end.y) this.onCellClick?.(end, event);
+    else this.onCellDrag?.(start, end);
+  };
+  private readonly handlePointerCancel = (): void => {
+    this.pointerDownCell = null;
   };
   private readonly handlePointerLeave = (): void => {
     this.hasActivePointer = false;
@@ -112,11 +125,7 @@ export class SceneManager {
     if (!action) return;
 
     // Never handle R here: R is exclusively reserved for piece/ghost rotation
-    if (
-      action === 'ROTATE_PIECE' ||
-      action === 'CANCEL_TOOL' ||
-      action === 'TOGGLE_SIMULATION'
-    ) {
+    if (action === 'ROTATE_PIECE' || action === 'CANCEL_TOOL' || action === 'TOGGLE_SIMULATION') {
       return;
     }
 
@@ -201,12 +210,14 @@ export class SceneManager {
     this.cameraAngleOutput = document.querySelector<HTMLElement>('#camera-angle-indicator');
     this.onCellHover = options.onCellHover;
     this.onCellClick = options.onCellClick;
+    this.onCellDrag = options.onCellDrag;
     this.onFrame = options.onFrame;
+    this.collectPerformanceMetrics = options.collectPerformanceMetrics ?? false;
     this.renderer = new WebGLRenderer({ canvas: this.canvas, antialias: true, alpha: false });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO));
     this.renderer.outputColorSpace = SRGBColorSpace;
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = PCFSoftShadowMap;
+    this.renderer.shadowMap.type = PCFShadowMap;
     this.scene.background = new Color(0x0d1526);
 
     this.cameraController = new CameraController(this.camera, this.dimensions);
@@ -242,6 +253,9 @@ export class SceneManager {
       }
 
       const now = performance.now();
+      if (this.collectPerformanceMetrics && this.lastFrameTime !== null) {
+        this.recordMetric(this.frameIntervals, now - this.lastFrameTime);
+      }
       const dtSeconds =
         this.lastFrameTime !== null ? Math.max(0, (now - this.lastFrameTime) / 1000) : 0;
       this.lastFrameTime = now;
@@ -250,8 +264,12 @@ export class SceneManager {
         this.recomputeRaycastIfPointerActive();
       }
 
+      const workStarted = this.collectPerformanceMetrics ? performance.now() : 0;
       this.onFrame?.(now);
       this.renderer.render(this.scene, this.camera);
+      if (this.collectPerformanceMetrics) {
+        this.recordMetric(this.frameWorkDurations, performance.now() - workStarted);
+      }
       this.animationFrame = window.requestAnimationFrame(renderFrame);
     };
 
@@ -292,6 +310,8 @@ export class SceneManager {
 
     this.canvas.removeEventListener('pointermove', this.handlePointerMove);
     this.canvas.removeEventListener('pointerdown', this.handlePointerDown);
+    this.canvas.removeEventListener('pointerup', this.handlePointerUp);
+    this.canvas.removeEventListener('pointercancel', this.handlePointerCancel);
     this.canvas.removeEventListener('pointerleave', this.handlePointerLeave);
     this.canvas.removeEventListener('wheel', this.handleWheel);
     this.canvas.removeEventListener('webglcontextlost', this.handleContextLost);
@@ -341,6 +361,10 @@ export class SceneManager {
     triangles: number;
     geometries: number;
     textures: number;
+    fps: number;
+    averageFrameMs: number;
+    averageWorkAndRenderMs: number;
+    measuredFrames: number;
     zoom: number;
     selectedCell: GridCell | null;
     camera: CameraStateSnapshot;
@@ -350,6 +374,10 @@ export class SceneManager {
       triangles: this.renderer.info.render.triangles,
       geometries: this.renderer.info.memory.geometries,
       textures: this.renderer.info.memory.textures,
+      fps: this.average(this.frameIntervals) > 0 ? 1000 / this.average(this.frameIntervals) : 0,
+      averageFrameMs: this.average(this.frameIntervals),
+      averageWorkAndRenderMs: this.average(this.frameWorkDurations),
+      measuredFrames: this.frameIntervals.length,
       zoom: this.cameraController.getZoom(),
       selectedCell: this.selectedCell,
       camera: this.cameraController.getState(),
@@ -358,6 +386,16 @@ export class SceneManager {
 
   getZoom(): number {
     return this.cameraController.getZoom();
+  }
+
+  private recordMetric(samples: number[], value: number): void {
+    if (samples.length === 60) samples.shift();
+    samples.push(value);
+  }
+
+  private average(samples: readonly number[]): number {
+    if (samples.length === 0) return 0;
+    return samples.reduce((sum, sample) => sum + sample, 0) / samples.length;
   }
 
   getSelectedCell(): GridCell | null {
@@ -379,6 +417,8 @@ export class SceneManager {
   private bindEvents(): void {
     this.canvas.addEventListener('pointermove', this.handlePointerMove);
     this.canvas.addEventListener('pointerdown', this.handlePointerDown);
+    this.canvas.addEventListener('pointerup', this.handlePointerUp);
+    this.canvas.addEventListener('pointercancel', this.handlePointerCancel);
     this.canvas.addEventListener('pointerleave', this.handlePointerLeave);
     this.canvas.addEventListener('wheel', this.handleWheel, { passive: false });
     this.canvas.addEventListener('webglcontextlost', this.handleContextLost);
@@ -401,9 +441,7 @@ export class SceneManager {
     }
   }
 
-  private actionToPanKey(
-    action: ReturnType<typeof resolveShortcutAction>,
-  ): PanKey | null {
+  private actionToPanKey(action: ReturnType<typeof resolveShortcutAction>): PanKey | null {
     if (action === 'CAMERA_PAN_FORWARD') return 'W';
     if (action === 'CAMERA_PAN_BACKWARD') return 'S';
     if (action === 'CAMERA_PAN_LEFT') return 'A';

@@ -14,9 +14,20 @@ for (const [path, metadata] of packages) {
   if (license) counts.set(license, (counts.get(license) ?? 0) + 1);
   else missingLicenseMetadata.push(path);
   if (metadata.optional) continue;
-  const manifestPath = resolve(modulesDirectory, path.slice('node_modules/'.length), 'package.json');
-  try { await access(manifestPath); } catch { missingRequiredInstallation.push(path); }
+  const manifestPath = resolve(
+    modulesDirectory,
+    path.slice('node_modules/'.length),
+    'package.json',
+  );
+  try {
+    await access(manifestPath);
+  } catch {
+    missingRequiredInstallation.push(path);
+  }
 }
 
-process.stdout.write(`${JSON.stringify({ packageCount: packages.length, licenseCounts: Object.fromEntries(counts), missingLicenseMetadata, missingRequiredInstallation }, null, 2)}\n`);
-if (missingLicenseMetadata.length > 0 || missingRequiredInstallation.length > 0) process.exitCode = 1;
+process.stdout.write(
+  `${JSON.stringify({ packageCount: packages.length, licenseCounts: Object.fromEntries(counts), missingLicenseMetadata, missingRequiredInstallation }, null, 2)}\n`,
+);
+if (missingLicenseMetadata.length > 0 || missingRequiredInstallation.length > 0)
+  process.exitCode = 1;

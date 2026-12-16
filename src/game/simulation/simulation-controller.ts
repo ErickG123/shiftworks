@@ -13,6 +13,15 @@ import {
   startSession,
 } from '../domain/session.model';
 import type { SimulationEvent, SimulationState } from '../domain/simulation.model';
+import type {
+  AchievementId,
+  BottleneckEntry,
+  EfficiencySnapshot,
+} from '../domain/expansion-contracts.model';
+import {
+  computeEfficiencySnapshot,
+  detectBottlenecks,
+} from '../domain/diagnostics-efficiency.model';
 import type { EditorController } from '../editor/editor-controller';
 import type { SceneManager } from '../rendering/scene-manager';
 import type { MachineVisualState } from '../rendering/component-view';
@@ -20,10 +29,7 @@ import { SoundEffects, soundCueForEvent } from '../audio/sound-effects';
 import { ItemView } from '../rendering/item-view';
 import { projectItems } from '../rendering/item-projection';
 import { step } from './simulation-engine';
-import {
-  isGlobalShortcutAllowed,
-  resolveShortcutAction,
-} from '../interaction/keyboard-shortcuts';
+import { isGlobalShortcutAllowed, resolveShortcutAction } from '../interaction/keyboard-shortcuts';
 import {
   formatComponentType,
   formatDiagnosticReason,
@@ -56,6 +62,7 @@ export class SimulationController {
     isNewRecord: boolean;
     best: LevelBestResult;
   }> | null = null;
+  private lastRunAchievements: readonly AchievementId[] = Object.freeze([]);
   private navigationCallbacks: SimulationNavigationCallbacks = {};
   private readonly actionListeners = new Set<(event: SimulationActionEvent) => void>();
 
@@ -93,6 +100,16 @@ export class SimulationController {
   private readonly statRejectedValue: HTMLElement | null;
   private readonly statShiftsValue: HTMLElement | null;
   private readonly statPiecesValue: HTMLElement | null;
+  private readonly bottleneckList: HTMLOutputElement | null;
+  private readonly efficiencyOutput: HTMLOutputElement | null;
+  private readonly resultEfficiencyOutput: HTMLOutputElement | null;
+  private readonly resultBottlenecksOutput: HTMLOutputElement | null;
+  private readonly resultAchievementsOutput: HTMLOutputElement | null;
+  private diagnosticsCache: Readonly<{
+    state: SimulationState;
+    efficiency: EfficiencySnapshot;
+    bottlenecks: readonly BottleneckEntry[];
+  }> | null = null;
   private readonly audio = new SoundEffects();
   private readonly audioToggle: HTMLButtonElement;
   private readonly audioVolume: HTMLInputElement;
@@ -177,23 +194,25 @@ export class SimulationController {
     this.resultSummary = document.querySelector<HTMLOutputElement>('#result-summary')!;
     this.replayButton = document.querySelector<HTMLButtonElement>('#replay-simulation')!;
     this.nextLevelButton = document.querySelector<HTMLButtonElement>('#next-level')!;
-    this.resultEditButton =
-      document.querySelector<HTMLButtonElement>('#result-edit-factory');
+    this.resultEditButton = document.querySelector<HTMLButtonElement>('#result-edit-factory');
     this.resultLevelSelectButton =
       document.querySelector<HTMLButtonElement>('#result-level-select');
-    this.resultMainMenuButton =
-      document.querySelector<HTMLButtonElement>('#result-main-menu');
-    this.resultLevelTitle =
-      document.querySelector<HTMLOutputElement>('#result-level-title')!;
+    this.resultMainMenuButton = document.querySelector<HTMLButtonElement>('#result-main-menu');
+    this.resultLevelTitle = document.querySelector<HTMLOutputElement>('#result-level-title')!;
     this.resultStars = document.querySelector<HTMLOutputElement>('#result-stars')!;
     this.resultStarsVisual = document.querySelector<HTMLElement>('#result-stars-visual');
-    this.resultRecordBadge =
-      document.querySelector<HTMLOutputElement>('#result-record-badge');
+    this.resultRecordBadge = document.querySelector<HTMLOutputElement>('#result-record-badge');
     this.statCyclesValue = document.querySelector<HTMLElement>('#stat-cycles-value');
     this.statDeliveredValue = document.querySelector<HTMLElement>('#stat-delivered-value');
     this.statRejectedValue = document.querySelector<HTMLElement>('#stat-rejected-value');
     this.statShiftsValue = document.querySelector<HTMLElement>('#stat-shifts-value');
     this.statPiecesValue = document.querySelector<HTMLElement>('#stat-pieces-value');
+    this.bottleneckList = document.querySelector<HTMLOutputElement>('#bottleneck-list');
+    this.efficiencyOutput = document.querySelector<HTMLOutputElement>('#efficiency-snapshot');
+    this.resultEfficiencyOutput = document.querySelector<HTMLOutputElement>('#result-efficiency');
+    this.resultBottlenecksOutput = document.querySelector<HTMLOutputElement>('#result-bottlenecks');
+    this.resultAchievementsOutput =
+      document.querySelector<HTMLOutputElement>('#result-achievements');
     this.audioToggle = document.querySelector<HTMLButtonElement>('#audio-toggle')!;
     this.audioVolume = document.querySelector<HTMLInputElement>('#audio-volume')!;
     this.audioStatus = document.querySelector<HTMLOutputElement>('#audio-status')!;
@@ -236,6 +255,10 @@ export class SimulationController {
     return this.state?.mode ?? 'EDITING';
   }
 
+  animate(time: number): void {
+    this.itemView.animate(time);
+  }
+
   ensureEditingMode(): void {
     this.stopTimer();
     if (this.state && this.state.mode !== 'EDITING') {
@@ -244,6 +267,7 @@ export class SimulationController {
       this.state = null;
     }
     this.lastCompletionRecord = null;
+    this.lastRunAchievements = Object.freeze([]);
     this.itemView.render([]);
     this.editor.setMode('EDITING');
     this.updateControls();
@@ -265,10 +289,7 @@ export class SimulationController {
     this.replayButton.removeEventListener('click', this.handleReplay);
     this.nextLevelButton.removeEventListener('click', this.handleNextLevel);
     this.resultEditButton?.removeEventListener('click', this.handleEdit);
-    this.resultLevelSelectButton?.removeEventListener(
-      'click',
-      this.handleResultLevelSelect,
-    );
+    this.resultLevelSelectButton?.removeEventListener('click', this.handleResultLevelSelect);
     this.resultMainMenuButton?.removeEventListener('click', this.handleResultMainMenu);
     document.removeEventListener('keydown', this.handleKey);
     this.audioToggle.removeEventListener('click', this.handleAudioToggle);
@@ -279,10 +300,7 @@ export class SimulationController {
 
   private start(): void {
     try {
-      const initial = createSimulationState(
-        this.editor.getLevel(),
-        this.editor.getComponents(),
-      );
+      const initial = createSimulationState(this.editor.getLevel(), this.editor.getComponents());
       const result = startSession(initial);
       if (!result.ok) {
         this.messageOutput.textContent = i18n.t('simulation.cannotStart');
@@ -290,6 +308,7 @@ export class SimulationController {
         return;
       }
       this.lastCompletionRecord = null;
+      this.lastRunAchievements = Object.freeze([]);
       this.state = result.state;
       this.editor.setMode('RUNNING');
       this.startTimer();
@@ -343,6 +362,7 @@ export class SimulationController {
     if (!result.ok) return;
     this.stopTimer();
     this.lastCompletionRecord = null;
+    this.lastRunAchievements = Object.freeze([]);
     this.state = result.state;
     this.editor.setMode('EDITING');
     this.render();
@@ -356,6 +376,7 @@ export class SimulationController {
     if (!this.state) return;
     this.stopTimer();
     this.lastCompletionRecord = null;
+    this.lastRunAchievements = Object.freeze([]);
     this.state = resetSession(this.state);
     this.editor.setMode('EDITING');
     this.render();
@@ -370,6 +391,7 @@ export class SimulationController {
     const result = startSession(this.state);
     if (!result.ok) return;
     this.lastCompletionRecord = null;
+    this.lastRunAchievements = Object.freeze([]);
     this.state = result.state;
     this.editor.setMode('RUNNING');
     this.startTimer();
@@ -386,6 +408,7 @@ export class SimulationController {
     }
     this.stopTimer();
     this.lastCompletionRecord = null;
+    this.lastRunAchievements = Object.freeze([]);
     this.editor.setMode('EDITING');
     if (!this.editor.selectNextLevel()) return;
     this.state = null;
@@ -403,9 +426,7 @@ export class SimulationController {
     this.messageOutput.textContent = i18n.t('simulation.levelSelected', {
       id: this.editor.getLevel().id,
     });
-    this.announce(
-      i18n.t('simulation.levelSelectedShort', { id: this.editor.getLevel().id }),
-    );
+    this.announce(i18n.t('simulation.levelSelectedShort', { id: this.editor.getLevel().id }));
     this.updateControls();
     this.sceneManager.renderNow();
   }
@@ -446,8 +467,9 @@ export class SimulationController {
       this.editor.getLevel().id,
       stars,
       this.editor.getUnlockedAchievements(),
+      this.editor.getCompletedLevels(),
     );
-    this.editor.recordAchievements(earned);
+    this.lastRunAchievements = this.editor.recordAchievements(earned);
     const deliveredByType: Record<string, number> = {};
     for (const goalProgress of this.state.goals) {
       if (goalProgress.delivered > 0) {
@@ -505,6 +527,7 @@ export class SimulationController {
 
   private render(): void {
     if (!this.state) return;
+    const diagnostics = this.getDiagnostics(this.state);
     this.itemView.render(projectItems(this.state), this.state.mode === 'RUNNING');
     this.syncMachineVisuals();
     this.renderMachineStatus();
@@ -521,6 +544,12 @@ export class SimulationController {
     });
     this.metricsOutput.textContent = metrics;
     this.resultSummary.textContent = metrics;
+    const efficiencyText = this.formatEfficiency(diagnostics.efficiency);
+    const bottleneckText = this.formatBottlenecks(diagnostics.bottlenecks);
+    if (this.efficiencyOutput) this.efficiencyOutput.textContent = efficiencyText;
+    if (this.bottleneckList) this.bottleneckList.textContent = bottleneckText;
+    if (this.resultEfficiencyOutput) this.resultEfficiencyOutput.textContent = efficiencyText;
+    if (this.resultBottlenecksOutput) this.resultBottlenecksOutput.textContent = bottleneckText;
 
     if (this.statCyclesValue) this.statCyclesValue.textContent = String(this.state.tick);
     if (this.statDeliveredValue) this.statDeliveredValue.textContent = String(delivered);
@@ -536,21 +565,22 @@ export class SimulationController {
 
     const isResult = this.state.mode === 'RESULT';
     this.resultPanel.hidden = !isResult;
+    if (this.resultAchievementsOutput) {
+      this.resultAchievementsOutput.textContent = this.lastRunAchievements.length
+        ? this.lastRunAchievements.map((id) => i18n.t(`achievements.${id}.title`)).join(' · ')
+        : i18n.t('result.noAchievements');
+    }
     const level = this.editor.getLevel();
     this.resultLevelTitle.textContent = `${level.id} · ${i18n.t(`levels.${level.id}.title`)}`;
 
     const stars = isResult ? calculateStarRating(level, this.state) : 0;
-    this.resultStars.textContent = isResult
-      ? i18n.t('simulation.starsFormat', { stars })
-      : '';
+    this.resultStars.textContent = isResult ? i18n.t('simulation.starsFormat', { stars }) : '';
 
     if (this.resultStarsVisual) {
-      this.resultStarsVisual
-        .querySelectorAll<SVGElement>('[data-star-index]')
-        .forEach((starEl) => {
-          const idx = Number(starEl.dataset['starIndex'] ?? 0);
-          starEl.dataset['earned'] = String(isResult && idx <= stars);
-        });
+      this.resultStarsVisual.querySelectorAll<SVGElement>('[data-star-index]').forEach((starEl) => {
+        const idx = Number(starEl.dataset['starIndex'] ?? 0);
+        starEl.dataset['earned'] = String(isResult && idx <= stars);
+      });
     }
 
     if (this.resultRecordBadge) {
@@ -582,16 +612,50 @@ export class SimulationController {
     this.sceneManager.renderNow();
   }
 
+  private getDiagnostics(state: SimulationState): NonNullable<typeof this.diagnosticsCache> {
+    if (this.diagnosticsCache?.state === state) return this.diagnosticsCache;
+    this.diagnosticsCache = Object.freeze({
+      state,
+      efficiency: computeEfficiencySnapshot(state),
+      bottlenecks: detectBottlenecks(state),
+    });
+    return this.diagnosticsCache;
+  }
+
+  private formatEfficiency(snapshot: EfficiencySnapshot): string {
+    return i18n.t('diagnostics.efficiency', {
+      throughput: snapshot.throughputPer10Ticks,
+      rejectionRate: snapshot.rejectionRatePercent,
+      utilization: snapshot.utilizationPercent,
+      shifts: snapshot.modeShiftCount,
+    });
+  }
+
+  private formatBottlenecks(entries: readonly BottleneckEntry[]): string {
+    if (entries.length === 0) return i18n.t('diagnostics.none');
+    return entries
+      .map((entry) => {
+        const component = this.state?.layout.components.find(
+          (candidate) => candidate.id === entry.componentId,
+        );
+        const name = component ? formatComponentType(component.type) : entry.componentId;
+        return i18n.t('diagnostics.bottleneckEntry', {
+          component: name,
+          x: entry.position.x,
+          y: entry.position.y,
+          reason: formatDiagnosticReason(entry.reason),
+          severity: i18n.t(`diagnostics.severity.${entry.severity}`),
+        });
+      })
+      .join(' · ');
+  }
+
   private formatInitialGoals(): string {
     const level = this.editor.getLevel();
-    const outputs = level.fixedComponents.filter(
-      (component) => component.type === 'OUTPUT',
-    );
+    const outputs = level.fixedComponents.filter((component) => component.type === 'OUTPUT');
     if (this.editor.isSandbox()) {
       return i18n.t('simulation.outputCounts', {
-        counts: outputs
-          .map((output) => `${output.label} (${output.id}) 0`)
-          .join(' · '),
+        counts: outputs.map((output) => `${output.label} (${output.id}) 0`).join(' · '),
       });
     }
     return level.goals.length
@@ -648,8 +712,7 @@ export class SimulationController {
         : runtime.componentId;
       const blocked = this.state!.diagnostics.some(
         (diagnostic) =>
-          diagnostic.componentId === runtime.componentId &&
-          diagnostic.reason !== 'RULE_MISSING',
+          diagnostic.componentId === runtime.componentId && diagnostic.reason !== 'RULE_MISSING',
       );
       let status = i18n.t('simulation.idle');
       if (runtime.phase === 'SHIFTING') {
@@ -680,8 +743,7 @@ export class SimulationController {
         : runtime.componentId;
       const blocked = this.state.diagnostics.some(
         (diagnostic) =>
-          diagnostic.componentId === runtime.componentId &&
-          diagnostic.reason !== 'RULE_MISSING',
+          diagnostic.componentId === runtime.componentId && diagnostic.reason !== 'RULE_MISSING',
       );
       const status = runtime.itemId
         ? runtime.route
@@ -787,9 +849,7 @@ export class SimulationController {
       'PROCESS_COMPLETED',
       'RULE_MISSING',
     ];
-    const important = [...events]
-      .reverse()
-      .find((event) => importantKinds.includes(event.kind));
+    const important = [...events].reverse().find((event) => importantKinds.includes(event.kind));
     return important ? this.describeEvents([important]) : null;
   }
 
@@ -799,9 +859,7 @@ export class SimulationController {
 
   refreshTranslations(): void {
     const enabled = this.audioToggle.getAttribute('aria-pressed') === 'true';
-    this.audioToggle.textContent = enabled
-      ? i18n.t('common.soundOn')
-      : i18n.t('common.soundOff');
+    this.audioToggle.textContent = enabled ? i18n.t('common.soundOn') : i18n.t('common.soundOff');
     if (this.state) {
       this.render();
       this.tickOutput.textContent = i18n.t('simulation.tick', {
@@ -913,6 +971,7 @@ export class SimulationController {
     this.stopTimer();
     this.state = null;
     this.lastCompletionRecord = null;
+    this.lastRunAchievements = Object.freeze([]);
     this.itemView.render([]);
     const level = this.editor.getLevel();
     this.goalStatus.textContent = this.formatInitialGoals();

@@ -35,42 +35,42 @@
 
 ## 3. Evidências técnicas
 
-| Comando/verificação | Executado? | Resultado real | Observações |
-|---|---:|---|---|
-| `git init --initial-branch=main` | Sim | PASS | Criou repositório local e branch `main`; não criou commit. |
-| `node --version` / `npm --version` / `git --version` | Sim | PASS | Node `v24.16.0`, npm `11.13.0`, Git `2.54.0.windows.1`. |
-| Parse de `package.json` e `tsconfig.json` via Node | Sim | PASS | Ambos são JSON sintaticamente válidos. Não valida dependências ou compilação TypeScript. |
-| `node --check` nos quatro arquivos TS | Sim | PASS | Validação sintática pelo Node; não substitui typecheck, lint, resolução de imports ou execução. |
-| `npm install` | Sim | FAIL | npm offline: `ENOTCACHED`, sem resposta/pacote no cache. |
-| `npm --offline=false --fetch-retries=0 --fetch-timeout=8000 install` | Sim | FAIL | Registry `https://registry.npmjs.org/` recusou conexão: `ECONNREFUSED 127.0.0.1:9`. |
-| `npm --offline=false --fetch-retries=0 --fetch-timeout=10000 view @eslint/js version` | Sim | FAIL | Mesma conexão recusada pelo proxy local; consulta de metadados não completou. |
-| `npm --offline=false --fetch-retries=0 --fetch-timeout=10000 install` | Sim | FAIL | Repetido após autorização do usuário; `ECONNREFUSED 127.0.0.1:9`, sem `package-lock.json` nem dependências instaladas. |
-| `npm --offline=false --fetch-retries=0 --fetch-timeout=10000 install --no-save --package-lock=false --ignore-scripts vite@8.3.8` | Sim | FAIL | Tentativa explícita de instalar Vite; bloqueada na resolução de `@eslint/js` pelo mesmo proxy recusado. |
-| `npm run dev -- --host 127.0.0.1 --port 3000` | Sim | FAIL | `vite` não é reconhecido porque ainda não foi instalado; nenhum servidor iniciou na porta 3000. |
-| `npm ci` | Sim | FAIL | `EUSAGE`: falta `package-lock.json`; não foi possível gerá-lo devido à falha de registry. |
-| `npm run lint` | Sim | FAIL | Script iniciou, mas `eslint` não é reconhecido porque dependências não foram instaladas. |
-| `npm run typecheck` | Sim | FAIL | Script iniciou, mas `tsc` não é reconhecido; nenhum typecheck ocorreu. |
-| `npm run test` | Sim | FAIL | Script iniciou, mas `vitest` não é reconhecido; os quatro casos não foram executados. |
-| `npm run build` | Sim | FAIL | Script iniciou, mas `tsc` não é reconhecido; nenhum build foi produzido. |
-| `npm run test:e2e` | Não | NOT_RUN | Playwright não foi instalado e o script foi intencionalmente omitido. |
-| App em `dev` / build estático em preview | Não | NOT_RUN | Vite não está instalado; nenhuma página servida ou build estático foi verificado. |
-| Verificação visual/manual no navegador | Não | NOT_RUN | Não há servidor executável enquanto o Vite não estiver instalado. |
-| CI GitHub Actions | Definida, não executada | NOT_RUN | Workflow criado; não há remote/execução GitHub para validar nesta pasta. |
+| Comando/verificação                                                                                                              |              Executado? | Resultado real | Observações                                                                                                            |
+| -------------------------------------------------------------------------------------------------------------------------------- | ----------------------: | -------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `git init --initial-branch=main`                                                                                                 |                     Sim | PASS           | Criou repositório local e branch `main`; não criou commit.                                                             |
+| `node --version` / `npm --version` / `git --version`                                                                             |                     Sim | PASS           | Node `v24.16.0`, npm `11.13.0`, Git `2.54.0.windows.1`.                                                                |
+| Parse de `package.json` e `tsconfig.json` via Node                                                                               |                     Sim | PASS           | Ambos são JSON sintaticamente válidos. Não valida dependências ou compilação TypeScript.                               |
+| `node --check` nos quatro arquivos TS                                                                                            |                     Sim | PASS           | Validação sintática pelo Node; não substitui typecheck, lint, resolução de imports ou execução.                        |
+| `npm install`                                                                                                                    |                     Sim | FAIL           | npm offline: `ENOTCACHED`, sem resposta/pacote no cache.                                                               |
+| `npm --offline=false --fetch-retries=0 --fetch-timeout=8000 install`                                                             |                     Sim | FAIL           | Registry `https://registry.npmjs.org/` recusou conexão: `ECONNREFUSED 127.0.0.1:9`.                                    |
+| `npm --offline=false --fetch-retries=0 --fetch-timeout=10000 view @eslint/js version`                                            |                     Sim | FAIL           | Mesma conexão recusada pelo proxy local; consulta de metadados não completou.                                          |
+| `npm --offline=false --fetch-retries=0 --fetch-timeout=10000 install`                                                            |                     Sim | FAIL           | Repetido após autorização do usuário; `ECONNREFUSED 127.0.0.1:9`, sem `package-lock.json` nem dependências instaladas. |
+| `npm --offline=false --fetch-retries=0 --fetch-timeout=10000 install --no-save --package-lock=false --ignore-scripts vite@8.3.8` |                     Sim | FAIL           | Tentativa explícita de instalar Vite; bloqueada na resolução de `@eslint/js` pelo mesmo proxy recusado.                |
+| `npm run dev -- --host 127.0.0.1 --port 3000`                                                                                    |                     Sim | FAIL           | `vite` não é reconhecido porque ainda não foi instalado; nenhum servidor iniciou na porta 3000.                        |
+| `npm ci`                                                                                                                         |                     Sim | FAIL           | `EUSAGE`: falta `package-lock.json`; não foi possível gerá-lo devido à falha de registry.                              |
+| `npm run lint`                                                                                                                   |                     Sim | FAIL           | Script iniciou, mas `eslint` não é reconhecido porque dependências não foram instaladas.                               |
+| `npm run typecheck`                                                                                                              |                     Sim | FAIL           | Script iniciou, mas `tsc` não é reconhecido; nenhum typecheck ocorreu.                                                 |
+| `npm run test`                                                                                                                   |                     Sim | FAIL           | Script iniciou, mas `vitest` não é reconhecido; os quatro casos não foram executados.                                  |
+| `npm run build`                                                                                                                  |                     Sim | FAIL           | Script iniciou, mas `tsc` não é reconhecido; nenhum build foi produzido.                                               |
+| `npm run test:e2e`                                                                                                               |                     Não | NOT_RUN        | Playwright não foi instalado e o script foi intencionalmente omitido.                                                  |
+| App em `dev` / build estático em preview                                                                                         |                     Não | NOT_RUN        | Vite não está instalado; nenhuma página servida ou build estático foi verificado.                                      |
+| Verificação visual/manual no navegador                                                                                           |                     Não | NOT_RUN        | Não há servidor executável enquanto o Vite não estiver instalado.                                                      |
+| CI GitHub Actions                                                                                                                | Definida, não executada | NOT_RUN        | Workflow criado; não há remote/execução GitHub para validar nesta pasta.                                               |
 
 As versões declaradas no `package.json` são intervalos, não versões instaladas. Nenhuma versão resolvida, lockfile, dependência instalada, build ou teste verde é alegado.
 
 ## 4. Critérios de aceite
 
-| Critério | PASS/FAIL/NOT_RUN | Evidência |
-|---|---|---|
-| Vite + TypeScript estrito + Three.js definidos sem framework de UI | PARTIAL | Manifesto/configuração e código criados; dependências indisponíveis para instalação e validação. |
-| Scripts npm, lint, formatter, Vitest e `.editorconfig` | PARTIAL | Scripts/configurações criados; lint/typecheck/test/build não executam sem dependências. |
-| `npm ci` reproduz instalação com lockfile | FAIL | Não existe lockfile; instalação bloqueada pelo registry inacessível no ambiente. |
-| Smoke test da ferramenta passa | FAIL | Quatro testes existem, mas o runner Vitest não está instalado. |
-| CI valida checks sem segredo | PARTIAL | `.github/workflows/ci.yml` configurado para npm ci/lint/typecheck/test/build; não executado. |
-| Página mostra status do motor/WebGL e fallback sem tela branca | PARTIAL | HTML e comportamento de fallback implementados; navegador real não verificado. O texto identifica engine como scaffold, sem fingir gameplay. |
-| README, licença e documentação de dependências | PARTIAL | README e licença MIT criados; inventário real de licenças depende de instalação e auditoria das versões resolvidas. |
-| App dev e build estático funcionam | NOT_RUN | Sem Vite instalado; não se pode declarar sucesso. |
+| Critério                                                           | PASS/FAIL/NOT_RUN | Evidência                                                                                                                                    |
+| ------------------------------------------------------------------ | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Vite + TypeScript estrito + Three.js definidos sem framework de UI | PARTIAL           | Manifesto/configuração e código criados; dependências indisponíveis para instalação e validação.                                             |
+| Scripts npm, lint, formatter, Vitest e `.editorconfig`             | PARTIAL           | Scripts/configurações criados; lint/typecheck/test/build não executam sem dependências.                                                      |
+| `npm ci` reproduz instalação com lockfile                          | FAIL              | Não existe lockfile; instalação bloqueada pelo registry inacessível no ambiente.                                                             |
+| Smoke test da ferramenta passa                                     | FAIL              | Quatro testes existem, mas o runner Vitest não está instalado.                                                                               |
+| CI valida checks sem segredo                                       | PARTIAL           | `.github/workflows/ci.yml` configurado para npm ci/lint/typecheck/test/build; não executado.                                                 |
+| Página mostra status do motor/WebGL e fallback sem tela branca     | PARTIAL           | HTML e comportamento de fallback implementados; navegador real não verificado. O texto identifica engine como scaffold, sem fingir gameplay. |
+| README, licença e documentação de dependências                     | PARTIAL           | README e licença MIT criados; inventário real de licenças depende de instalação e auditoria das versões resolvidas.                          |
+| App dev e build estático funcionam                                 | NOT_RUN           | Sem Vite instalado; não se pode declarar sucesso.                                                                                            |
 
 ## 5. Problemas, dívidas e riscos
 

@@ -27,18 +27,11 @@ export function validatePlacement(
   position: { x: number; y: number },
 ): EditorErrorCode | null {
   if (state.mode !== 'EDITING') return 'NOT_EDITING';
-  if (
-    position.x < 0 ||
-    position.y < 0 ||
-    position.x >= state.width ||
-    position.y >= state.height
-  ) {
+  if (position.x < 0 || position.y < 0 || position.x >= state.width || position.y >= state.height) {
     return 'OUT_OF_BOUNDS';
   }
   if (
-    state.components.some(
-      (component) => getCellKey(component.position) === getCellKey(position),
-    )
+    state.components.some((component) => getCellKey(component.position) === getCellKey(position))
   ) {
     return 'CELL_OCCUPIED';
   }
@@ -186,8 +179,7 @@ export function reduceEditor(state: EditorState, command: EditorCommand): Editor
     }
     if (
       command.rules.some(
-        (rule) =>
-          !ALL_ITEM_TYPES.includes(rule.when) || !['A', 'B'].includes(rule.then),
+        (rule) => !ALL_ITEM_TYPES.includes(rule.when) || !['A', 'B'].includes(rule.then),
       )
     ) {
       return { ok: false, state, error: { code: 'UNSUPPORTED_RULE', componentId: target.id } };
@@ -237,9 +229,7 @@ export function reduceEditor(state: EditorState, command: EditorCommand): Editor
         ...state,
         components: Object.freeze(
           state.components.map((item) =>
-            item.id === target.id
-              ? Object.freeze({ ...target, recipeId: command.recipeId })
-              : item,
+            item.id === target.id ? Object.freeze({ ...target, recipeId: command.recipeId }) : item,
           ),
         ),
       }),
@@ -247,17 +237,14 @@ export function reduceEditor(state: EditorState, command: EditorCommand): Editor
   }
 
   if (command.kind === 'ROTATE') {
-    const direction =
-      DIRECTIONS[(DIRECTIONS.indexOf(target.direction) + 1) % DIRECTIONS.length]!;
+    const direction = DIRECTIONS[(DIRECTIONS.indexOf(target.direction) + 1) % DIRECTIONS.length]!;
     return {
       ok: true,
       state: Object.freeze({
         ...state,
         components: Object.freeze(
           state.components.map((item) =>
-            item.id === target.id
-              ? (Object.freeze({ ...item, direction }) as Component)
-              : item,
+            item.id === target.id ? (Object.freeze({ ...item, direction }) as Component) : item,
           ),
         ),
       }),

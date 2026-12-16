@@ -6,12 +6,19 @@ import { EditorController } from './game/editor/editor-controller';
 import { SimulationController } from './game/simulation/simulation-controller';
 import { NavigationController } from './game/ui/navigation-controller';
 
+declare global {
+  interface Window {
+    __shiftworksRenderStats?: () => ReturnType<SceneManager['getRenderStats']>;
+  }
+}
+
 const app = document.querySelector<HTMLElement>('#app');
 const canvas = document.querySelector<HTMLCanvasElement>('#factory-canvas');
 
 if (app && canvas) {
   try {
     let editor: EditorController | null = null;
+    let simulationController: SimulationController | null = null;
     let menuDiorama: MenuDiorama | null = null;
     const sceneManager = new SceneManager({
       canvas,
@@ -22,20 +29,29 @@ if (app && canvas) {
       onCellClick: (cell) => {
         if (!menuDiorama?.isActive()) editor?.onClick(cell);
       },
+      onCellDrag: (start, end) => {
+        if (!menuDiorama?.isActive()) editor?.onDrag(start, end);
+      },
       onFrame: (time) => {
         if (menuDiorama?.isActive()) {
           menuDiorama.animate(time);
         } else {
           editor?.animate(time);
+          simulationController?.animate(time);
         }
       },
+      collectPerformanceMetrics:
+        new URLSearchParams(window.location.search).get('diagnostics') === 'render',
     });
+    if (new URLSearchParams(window.location.search).get('diagnostics') === 'render') {
+      window.__shiftworksRenderStats = () => sceneManager.getRenderStats();
+    }
     editor = new EditorController(sceneManager);
     const equipmentPreview = new EquipmentPreviewCard(app);
     editor.setEquipmentPreviewHandler((type, invoker) => {
       equipmentPreview.open(type, invoker);
     });
-    const simulationController = new SimulationController(sceneManager, editor);
+    simulationController = new SimulationController(sceneManager, editor);
     menuDiorama = new MenuDiorama(sceneManager);
     const navigationController = new NavigationController(
       app,
@@ -53,6 +69,7 @@ if (app && canvas) {
         simulationController.dispose();
         editor?.dispose();
         sceneManager.dispose();
+        delete window.__shiftworksRenderStats;
       },
       { once: true },
     );

@@ -198,6 +198,7 @@ export const en: Record<TranslationKey, string> = {
   'editor.selectBeforeRotate':
     'Select a placed component or activate a build tool before pressing R to rotate.',
   'editor.placedAt': '{type} placed at ({x}, {y}) facing {direction}.',
+  'editor.dragPathPlaced': 'Placed {count} conveyors in one build transaction.',
   'editor.removed': 'Component removed; piece returned to inventory.',
   'editor.processorRulesSaved': 'Processor recipes saved.',
   'editor.diverterRoutesSaved': 'Diverter routes saved.',
@@ -260,6 +261,16 @@ export const en: Record<TranslationKey, string> = {
   'simulation.factoryCompleteShort': 'Factory complete. All output goals completed.',
   'simulation.metricsFormat':
     'Ticks: {ticks} · Delivered: {delivered} · Rejected: {rejected} · Mode shifts: {shifts} · Pieces: {pieces}',
+  'diagnostics.bottlenecks': 'Active bottlenecks',
+  'diagnostics.runSummary': 'Run efficiency',
+  'diagnostics.currentOccupancy': 'Current occupancy: {utilization}%',
+  'diagnostics.none': 'No bottlenecks detected.',
+  'diagnostics.efficiency':
+    'Throughput: {throughput} items/10 ticks · Rejections: {rejectionRate}% · Current occupancy: {utilization}% · SHIFT changes: {shifts}',
+  'diagnostics.bottleneckEntry': '{severity}: {component} ({x}, {y}) — {reason}',
+  'diagnostics.severity.INFO': 'Info',
+  'diagnostics.severity.WARNING': 'Warning',
+  'diagnostics.severity.CRITICAL': 'Critical',
   'simulation.starsFormat': 'Stars: {stars} / 3',
   'simulation.outputCounts': 'Output counts: {counts}',
   'simulation.noOutputs': 'No outputs configured.',
@@ -314,6 +325,8 @@ export const en: Record<TranslationKey, string> = {
   'result.statRejected': 'Rejected',
   'result.statShifts': 'SHIFT changes',
   'result.statPieces': 'Pieces used',
+  'result.achievements': 'Achievements earned this run',
+  'result.noAchievements': 'No new achievements this run.',
   'result.newRecord': 'New level record!',
   'result.bestRecord': 'Best record: {stars}★ · {ticks} cycles · {pieces} pieces',
   'result.replay': 'Replay level',
@@ -326,14 +339,12 @@ export const en: Record<TranslationKey, string> = {
   'tutorial.t00.step1.instruction':
     'Click the "Conveyor" tool on the left rail to activate placement preview.',
   'tutorial.t00.step2.title': 'Tutorial T00 · Step 2/4',
-  'tutorial.t00.step2.instruction':
-    'Click any empty cell on the 8 × 8 board to place a conveyor.',
+  'tutorial.t00.step2.instruction': 'Click any empty cell on the 8 × 8 board to place a conveyor.',
   'tutorial.t00.step3.title': 'Tutorial T00 · Step 3/4',
   'tutorial.t00.step3.instruction':
     'Press R (or click "Rotate (R)") to rotate the conveyor orientation.',
   'tutorial.t00.step4.title': 'Tutorial T00 · Step 4/4',
-  'tutorial.t00.step4.instruction':
-    'Press "Start" in the bottom bar to set the factory in motion.',
+  'tutorial.t00.step4.instruction': 'Press "Start" in the bottom bar to set the factory in motion.',
 
   'levels.L01.title': 'First Line',
   'levels.L01.lesson': 'Connect the Source to the Dock with conveyors.',
@@ -347,6 +358,68 @@ export const en: Record<TranslationKey, string> = {
   'levels.L03.lesson': 'Split the two products with the Diverter.',
   'levels.L03.tutorial':
     'Connect Source → Processor → Conveyors → Diverter. Route Cut plates to Output A (front) and Pressed blocks to Output B (right).',
+  'levels.L04.title': 'Integrated Line',
+  'levels.L04.lesson': 'Combine conveyors, SHIFT Processor, and Diverter in a compact line.',
+  'levels.L04.tutorial':
+    'Connect Source → Processor → Diverter → Outputs A and B to close Sector 01.',
+  'levels.L05.title': 'Waiting Queue',
+  'levels.L05.lesson': 'Use a FIFO Buffer to absorb flow ahead of the Processor.',
+  'levels.L05.tutorial':
+    'Place a Buffer and a Processor between Source and Dock to produce 4 Cut Plates.',
+  'levels.L06.title': 'Different Rhythms',
+  'levels.L06.lesson': 'Smooth alternating inflows with a Buffer before SHIFT processing.',
+  'levels.L06.tutorial':
+    'Buffer incoming blanks so the Processor delivers 3 Cut Plates and 3 Pressed Blocks.',
+  'levels.L07.title': 'One Machine Only',
+  'levels.L07.lesson': 'Maximize throughput through a single shared SHIFT Processor.',
+  'levels.L07.tutorial': 'Deliver 3 Cut Plates and 3 Pressed Blocks with tight cycle discipline.',
+  'levels.L08.title': 'Tight Space',
+  'levels.L08.lesson': 'Deliver both products with a compact buffered SHIFT line.',
+  'levels.L08.tutorial':
+    'Combine Buffer, Processor, and Diverter within a strict component budget.',
+  'levels.L09.title': 'Eyes on the Line',
+  'levels.L09.lesson': 'Place a Sensor in-line to monitor incoming blanks.',
+  'levels.L09.tutorial': 'Connect Source → Sensor → Processor → Dock to produce 4 Cut Plates.',
+  'levels.L10.title': 'Divide to Win',
+  'levels.L10.lesson': 'Use a Splitter to balance items evenly across two outputs.',
+  'levels.L10.tutorial': 'Place a Splitter so Output A and Output B each receive 2 Blue Blanks.',
+  'levels.L11.title': 'Two Paths, One Destination',
+  'levels.L11.lesson': 'Combine two incoming lines deterministically with a Merger.',
+  'levels.L11.tutorial':
+    'Connect both Sources into the Merger (rear + left) and deliver 4 Blue Blanks to Dock.',
+  'levels.L12.title': 'Autonomous Factory',
+  'levels.L12.lesson':
+    'Integrate Sensor, SHIFT Processor, and Diverter into one automated pipeline.',
+  'levels.L12.tutorial': 'Monitor and route 3 Cut Plates to A and 3 Pressed Blocks to B.',
+  'levels.L13.title': 'New Metal',
+  'levels.L13.lesson': 'Process Copper Blanks into Copper Strips with CUT mode.',
+  'levels.L13.tutorial':
+    'Connect Source (Copper Blank) → Processor (CUT) → Dock to deliver 4 Copper Strips.',
+  'levels.L14.title': 'First Assembly',
+  'levels.L14.lesson': 'Combine Copper Strip + Insulator in an Assembler to craft Circuits.',
+  'levels.L14.tutorial': 'Feed both inputs into the Assembler (rear + left) to deliver 3 Circuits.',
+  'levels.L15.title': 'Two Lines',
+  'levels.L15.lesson': 'Assemble Cut Plates and Pressed Blocks into Structural Frames.',
+  'levels.L15.tutorial': 'Feed Cut Plate and Pressed Block into the Assembler to deliver 3 Frames.',
+  'levels.L16.title': 'Control Module',
+  'levels.L16.lesson': 'Craft Control Modules from Frames and Circuits.',
+  'levels.L16.tutorial': 'Combine Frame + Circuit in the Assembler to deliver 3 Control Modules.',
+  'levels.L17.title': 'Shift Change',
+  'levels.L17.lesson': 'Handle rapid alternating production waves without bottlenecks.',
+  'levels.L17.tutorial':
+    'Use Buffer + Processor + Diverter to deliver 4 Cut Plates and 4 Pressed Blocks.',
+  'levels.L18.title': 'Without Stopping',
+  'levels.L18.lesson': 'Sustain continuous SHIFT operation with Sensor monitoring.',
+  'levels.L18.tutorial':
+    'Build a zero-rejection automated line for 4 Cut Plates and 4 Pressed Blocks.',
+  'levels.L19.title': 'Elite Line',
+  'levels.L19.lesson':
+    'Assemble the final Automation Unit from Control Modules and Pressed Blocks.',
+  'levels.L19.tutorial': 'Connect both streams into the Assembler to deliver 3 Automation Units.',
+  'levels.L20.title': 'SHIFT Master',
+  'levels.L20.lesson': 'Master all fundamentals in the final SHIFTWORKS capstone.',
+  'levels.L20.tutorial':
+    'Combine Buffer, Sensor, SHIFT Processor, and Diverter to deliver 4 Cut Plates and 4 Pressed Blocks.',
   'levels.SANDBOX.title': 'Free Factory',
   'levels.SANDBOX.lesson': 'Experiment freely with unlimited inventory.',
   'levels.SANDBOX.tutorial':
@@ -361,7 +434,8 @@ export const en: Record<TranslationKey, string> = {
   'simulation.stepOne': '+1 Tick',
   'simulation.speed': 'Speed',
   'simulation.flowOverlay': 'Flow',
-  'simulation.efficiencySummary': 'Throughput: {throughput}/10 ticks · Utilization: {utilization}% · Rejects: {rejection}%',
+  'simulation.efficiencySummary':
+    'Throughput: {throughput}/10 ticks · Utilization: {utilization}% · Rejects: {rejection}%',
 
   'catalog.SOURCE.summary': 'Emits raw blanks in a deterministic sequence.',
   'catalog.SOURCE.usage': 'Connect the front output port to a Conveyor or Processor.',
@@ -428,6 +502,16 @@ export const en: Record<TranslationKey, string> = {
   'achievements.SHIFT_AUTOMATION.desc': 'Complete a level using automatic SHIFT mode changes.',
   'achievements.TUTORIAL_GRADUATE.title': 'Certified Operator',
   'achievements.TUTORIAL_GRADUATE.desc': 'Complete all steps of the guided tutorial.',
+  'achievements.SECTOR_01_COMPLETE.title': 'Foundations Sector',
+  'achievements.SECTOR_01_COMPLETE.desc': 'Complete every level in Sector 1, including L04.',
+  'achievements.SECTOR_02_COMPLETE.title': 'Efficiency Sector',
+  'achievements.SECTOR_02_COMPLETE.desc': 'Complete every level from L05 through L08.',
+  'achievements.SECTOR_03_COMPLETE.title': 'Automation Sector',
+  'achievements.SECTOR_03_COMPLETE.desc': 'Complete every level from L09 through L12.',
+  'achievements.SECTOR_04_COMPLETE.title': 'Advanced Production Sector',
+  'achievements.SECTOR_04_COMPLETE.desc': 'Complete every level from L13 through L16.',
+  'achievements.SECTOR_05_COMPLETE.title': 'Dynamic Shifts Sector',
+  'achievements.SECTOR_05_COMPLETE.desc': 'Complete every level from L17 through L20.',
 
   'mainMenu.catalog': 'Catalog',
   'hud.groupSelect': 'Select',
@@ -464,12 +548,15 @@ export const en: Record<TranslationKey, string> = {
   'catalog.open3DPreview': 'Open 3D demo',
   'catalog.machineDesc.CONVEYOR': 'Moves items forward from one grid cell to the next.',
   'catalog.machineDesc.PROCESSOR': 'Transforms raw blanks using Cut or Press recipes (SHIFT).',
-  'catalog.machineDesc.DIVERTER': 'Splits flow between front (A) and right (B) outputs by item type.',
+  'catalog.machineDesc.DIVERTER':
+    'Splits flow between front (A) and right (B) outputs by item type.',
   'catalog.machineDesc.BUFFER': 'Stores items in a FIFO queue to absorb production bursts.',
   'catalog.machineDesc.SENSOR': 'Monitors passing items along the line without interrupting flow.',
   'catalog.machineDesc.SPLITTER': 'Alternates incoming items evenly across two outputs (A and B).',
-  'catalog.machineDesc.MERGER': 'Combines two converging inputs into a single deterministic output.',
-  'catalog.machineDesc.ASSEMBLER': 'Combines two distinct ingredients to craft advanced components.',
+  'catalog.machineDesc.MERGER':
+    'Combines two converging inputs into a single deterministic output.',
+  'catalog.machineDesc.ASSEMBLER':
+    'Combines two distinct ingredients to craft advanced components.',
   'catalog.resourceDesc.BLUE_BLANK': 'Raw blue blank mined for cutting lines.',
   'catalog.resourceDesc.AMBER_BLANK': 'Raw amber blank used in pressing lines.',
   'catalog.resourceDesc.COPPER_BLANK': 'Raw copper ore refined for wiring and circuits.',
@@ -480,5 +567,6 @@ export const en: Record<TranslationKey, string> = {
   'catalog.resourceDesc.CIRCUIT': 'Logic circuit assembled from Copper strip + Insulator.',
   'catalog.resourceDesc.FRAME': 'Mechanical frame assembled from Cut plate + Pressed block.',
   'catalog.resourceDesc.CONTROL_MODULE': 'Control module assembled from Frame + Circuit.',
-  'catalog.resourceDesc.AUTOMATION_UNIT': 'Final automation unit assembled from Control module + Pressed block.',
+  'catalog.resourceDesc.AUTOMATION_UNIT':
+    'Final automation unit assembled from Control module + Pressed block.',
 };

@@ -50,10 +50,10 @@ test('completes L01 (with pause/inspect/edit), L02 (Processor + conveyors), and 
 
   await expect(page.locator('#result-panel')).toBeVisible({ timeout: 45_000 });
   await expect(page.locator('#result-heading')).toHaveText('Factory Complete!');
-  await expect(
-    page.locator('#result-stars-visual [data-earned="true"]'),
-  ).toHaveCount(3);
+  await expect(page.locator('#result-stars-visual [data-earned="true"]')).toHaveCount(3);
   await expect(page.locator('#goal-status')).toContainText('Blue blank at Dock: 3/3');
+  await expect(page.locator('#result-efficiency')).toContainText('Throughput:');
+  await expect(page.locator('#result-bottlenecks')).toHaveText('No bottlenecks detected.');
   await expect(page.locator('#next-level')).toBeEnabled();
 
   await page.screenshot({
@@ -87,9 +87,7 @@ test('completes L01 (with pause/inspect/edit), L02 (Processor + conveyors), and 
   await expect(page.locator('#result-panel')).toBeVisible({ timeout: 45_000 });
   await expect(page.locator('#goal-status')).toContainText('Cut plate at Dock: 3/3');
   await expect(page.locator('#goal-status')).toContainText('Pressed block at Dock: 3/3');
-  await expect(
-    page.locator('#result-stars-visual [data-earned="true"]'),
-  ).toHaveCount(3);
+  await expect(page.locator('#result-stars-visual [data-earned="true"]')).toHaveCount(3);
   await page.locator('#next-level').click();
 
   // 3. L03: Build Processor + Conveyors + Diverter route and win
@@ -115,9 +113,7 @@ test('completes L01 (with pause/inspect/edit), L02 (Processor + conveyors), and 
   await page.locator('#start-simulation').click();
   await expect(page.locator('#result-panel')).toBeVisible({ timeout: 45_000 });
   await expect(page.locator('#goal-status')).toContainText('Cut plate at Output A: 3/3');
-  await expect(page.locator('#goal-status')).toContainText(
-    'Pressed block at Output B: 3/3',
-  );
+  await expect(page.locator('#goal-status')).toContainText('Pressed block at Output B: 3/3');
   await expect(page.locator('#simulation-metrics')).toContainText('Rejected: 0');
   await expect(page.locator('#replay-simulation')).toBeEnabled();
 

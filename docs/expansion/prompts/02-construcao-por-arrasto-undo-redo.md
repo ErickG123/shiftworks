@@ -9,7 +9,6 @@
 
 Você é o agente responsável pela **implementação real** da fase EXP-02. Não responda somente com plano. Audite o código real, implemente, integre, valide e documente; evite mexer no que já está correto.
 
-
 ## Regras transversais — não negociar
 
 1. Leia **antes de codificar**: `AGENTS.md`, regras/skills válidas de `.agents/`, GDD/SPECs/ADRs/roadmap, auditorias e relatórios da fase anterior. Leia `shiftworks-expansion-prompts/docs/00-PRINCIPIOS-E-REGRAS-EXECUCAO.md` e os documentos aplicáveis neste pacote. Se diretórios forem diferentes no repositório, descubra-os, não invente caminhos.
@@ -21,10 +20,10 @@ Você é o agente responsável pela **implementação real** da fase EXP-02. Nã
 7. Atualizar documentação SDD e regras `.agents/` se mudarem as convenções, sem duplicações. Criar relatório da fase com gate explícito e resumo de dependências para próxima execução.
 8. Se algum requisito importante não for validado, status PARCIAL. Se uma mudança ameaça a estabilidade da build jogável, interromper a expansão e preservar a versão funcional.
 
-
 ## Escopo específico e instruções de implementação
 
 ### Interação 3D
+
 - Implementar clique+arraste contínuo sobre células válidas via raycasting em viewport Three.js; criar preview fantasma mostrando **toda rota** antes de confirmar. Respeitar direção atual da câmera, pan WASD/Q/E, zoom, limites do grid e UI sobreposta.
 - Planejar rota pelo grid com política documentada: linha reta quando simples, mudanças ortogonais via segmentos em ângulo, bloqueios e ocupação. Não prometer pathfinding A* se escopo não justificar; explicitar rota de menor custo ou desenho manual por cursor de células.
 - Validar orçamento de esteiras antes de efetivar operação inteira (commit atômico ou versão parcial com mensagem explicativa). Prévia deve indicar custo, peças disponíveis, conflitos, direção e entrada/saída.

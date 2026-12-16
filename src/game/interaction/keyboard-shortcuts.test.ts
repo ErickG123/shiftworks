@@ -19,12 +19,8 @@ describe('global keyboard shortcuts', () => {
     (tagName) => {
       const element = document.createElement(tagName);
       expect(isGlobalShortcutAllowed(keydown(element))).toBe(false);
-      expect(
-        isGlobalShortcutAllowed(keydown(element, { key: 'w', code: 'KeyW' })),
-      ).toBe(false);
-      expect(
-        isGlobalShortcutAllowed(keydown(element, { key: 'q', code: 'KeyQ' })),
-      ).toBe(false);
+      expect(isGlobalShortcutAllowed(keydown(element, { key: 'w', code: 'KeyW' }))).toBe(false);
+      expect(isGlobalShortcutAllowed(keydown(element, { key: 'q', code: 'KeyQ' }))).toBe(false);
     },
   );
 
@@ -33,12 +29,8 @@ describe('global keyboard shortcuts', () => {
     const label = document.createElement('span');
     button.append(label);
 
-    expect(
-      isGlobalShortcutAllowed(keydown(button, { key: ' ', code: 'Space' })),
-    ).toBe(false);
-    expect(
-      isGlobalShortcutAllowed(keydown(label, { key: 'Enter', code: 'Enter' })),
-    ).toBe(false);
+    expect(isGlobalShortcutAllowed(keydown(button, { key: ' ', code: 'Space' }))).toBe(false);
+    expect(isGlobalShortcutAllowed(keydown(label, { key: 'Enter', code: 'Enter' }))).toBe(false);
 
     // R, WASD, Q/E must still work after clicking a toolbar button
     expect(isGlobalShortcutAllowed(keydown(button, { key: 'r', code: 'KeyR' }))).toBe(true);
@@ -67,19 +59,15 @@ describe('global keyboard shortcuts', () => {
     expect(isGlobalShortcutAllowed(keydown(canvas, { metaKey: true }))).toBe(false);
     expect(isGlobalShortcutAllowed(keydown(canvas, { shiftKey: true }))).toBe(false);
     expect(isGlobalShortcutAllowed(keydown(canvas, { repeat: true }))).toBe(false);
-    expect(
-      isGlobalShortcutAllowed(keydown(canvas, { repeat: true }), { allowRepeat: true }),
-    ).toBe(true);
+    expect(isGlobalShortcutAllowed(keydown(canvas, { repeat: true }), { allowRepeat: true })).toBe(
+      true,
+    );
   });
 
   it('maps R to piece rotation and WASD/QE to camera navigation independently', () => {
     const canvas = document.createElement('canvas');
-    expect(resolveShortcutAction(keydown(canvas, { key: 'r', code: 'KeyR' }))).toBe(
-      'ROTATE_PIECE',
-    );
-    expect(resolveShortcutAction(keydown(canvas, { key: 'R', code: 'KeyR' }))).toBe(
-      'ROTATE_PIECE',
-    );
+    expect(resolveShortcutAction(keydown(canvas, { key: 'r', code: 'KeyR' }))).toBe('ROTATE_PIECE');
+    expect(resolveShortcutAction(keydown(canvas, { key: 'R', code: 'KeyR' }))).toBe('ROTATE_PIECE');
     expect(resolveShortcutAction(keydown(canvas, { key: 'w', code: 'KeyW' }))).toBe(
       'CAMERA_PAN_FORWARD',
     );

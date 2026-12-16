@@ -2,17 +2,17 @@
 
 ## Gates por nível
 
-| Gate | Evidência obrigatória |
-|---|---|
-| Schema | validado e referenciando apenas itens/receitas/components existentes |
-| Topologia | Source, Output, portas e dimensões coerentes |
+| Gate       | Evidência obrigatória                                                      |
+| ---------- | -------------------------------------------------------------------------- |
+| Schema     | validado e referenciando apenas itens/receitas/components existentes       |
+| Topologia  | Source, Output, portas e dimensões coerentes                               |
 | Inventário | fornece peças suficientes para solução e não deixa obrigatória com count 0 |
-| Tutor | primeira mecânica ensinada por ação validada; pular sem quebrar |
-| Simulação | fixture conclui sem intervenção durante RUNNING; determinismo |
-| Score | thresholds 2★/3★ plausíveis e demonstrados |
-| UI | fase abrível pelo fluxo normal, objetivos traduzidos, resultado correto |
-| Save | desbloqueia próximo sem apagar progresso histórico |
-| E2E | ao menos teste representativo por setor e fixtures para **todas** as fases |
+| Tutor      | primeira mecânica ensinada por ação validada; pular sem quebrar            |
+| Simulação  | fixture conclui sem intervenção durante RUNNING; determinismo              |
+| Score      | thresholds 2★/3★ plausíveis e demonstrados                                 |
+| UI         | fase abrível pelo fluxo normal, objetivos traduzidos, resultado correto    |
+| Save       | desbloqueia próximo sem apagar progresso histórico                         |
+| E2E        | ao menos teste representativo por setor e fixtures para **todas** as fases |
 
 ## Gates de integração dos equipamentos
 

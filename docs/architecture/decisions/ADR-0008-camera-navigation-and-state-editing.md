@@ -6,6 +6,7 @@
 ## Contexto
 
 Durante os testes de usabilidade e auditoria visual do SHIFTWORKS:
+
 1. O jogador não dispunha de controles de teclado para deslocar (`pan`) ou girar a visão isométrica do tabuleiro 8×8, e existia o risco de conflito entre girar a câmera e girar a peça (`R`).
 2. Ao pausar a simulação (`PAUSED`), as ferramentas de construção ficavam desabilitadas sem caminho evidente para retomar a edição, e navegar para o menu durante uma pausa podia manter o editor bloqueado.
 3. Na Fase `L02`, o orçamento `CONVEYOR: 0` impedia o uso de esteiras.

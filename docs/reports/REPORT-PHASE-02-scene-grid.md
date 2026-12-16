@@ -40,26 +40,26 @@
 
 ## 3. Evidências técnicas
 
-| Comando/verificação | Executado? | Resultado real | Observações |
-|---|---:|---|---|
-| `node --check` em todos os 12 arquivos `src/**/*.ts` | Sim | PASS | Sintaxe apenas; não resolve imports nem faz typecheck. |
-| Asserções Node sobre `gridToWorld`/`worldToGrid` em 64 células, limite externo, clamps de zoom e frustum em aspect 2 | Sim | PASS | Importou diretamente os módulos TypeScript puros com Node 24; não é execução do Vitest. |
-| Asserção Node sobre picking via import de `grid-picking.ts` | Tentada | NOT_RUN | Node não resolve o import relativo sem extensão TS fora do bundler/Vitest; o caso existe em `grid-picking.test.ts`. |
-| `npm run test` | Não nesta fase | NOT_RUN | Vitest segue ausente; Fase 01 registrou o comando falhando porque o binário não foi instalado. |
-| `npm run lint` / `npm run typecheck` / `npm run build` | Não nesta fase | NOT_RUN | Dependências não instaladas; resultados anteriores estão no relatório da Fase 01. |
-| `npm run dev -- --host 127.0.0.1 --port 3000` | Não nesta fase | NOT_RUN | Nenhum app foi iniciado; tentativa anterior falhou porque Vite não está instalado. |
-| Resize/picking/zoom em browser e screenshot 1280×720 | Não | NOT_RUN | Exigiria executar a aplicação e renderer WebGL; não há screenshot. |
+| Comando/verificação                                                                                                  |     Executado? | Resultado real | Observações                                                                                                         |
+| -------------------------------------------------------------------------------------------------------------------- | -------------: | -------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `node --check` em todos os 12 arquivos `src/**/*.ts`                                                                 |            Sim | PASS           | Sintaxe apenas; não resolve imports nem faz typecheck.                                                              |
+| Asserções Node sobre `gridToWorld`/`worldToGrid` em 64 células, limite externo, clamps de zoom e frustum em aspect 2 |            Sim | PASS           | Importou diretamente os módulos TypeScript puros com Node 24; não é execução do Vitest.                             |
+| Asserção Node sobre picking via import de `grid-picking.ts`                                                          |        Tentada | NOT_RUN        | Node não resolve o import relativo sem extensão TS fora do bundler/Vitest; o caso existe em `grid-picking.test.ts`. |
+| `npm run test`                                                                                                       | Não nesta fase | NOT_RUN        | Vitest segue ausente; Fase 01 registrou o comando falhando porque o binário não foi instalado.                      |
+| `npm run lint` / `npm run typecheck` / `npm run build`                                                               | Não nesta fase | NOT_RUN        | Dependências não instaladas; resultados anteriores estão no relatório da Fase 01.                                   |
+| `npm run dev -- --host 127.0.0.1 --port 3000`                                                                        | Não nesta fase | NOT_RUN        | Nenhum app foi iniciado; tentativa anterior falhou porque Vite não está instalado.                                  |
+| Resize/picking/zoom em browser e screenshot 1280×720                                                                 |            Não | NOT_RUN        | Exigiria executar a aplicação e renderer WebGL; não há screenshot.                                                  |
 
 ## 4. Critérios de aceite
 
-| Critério | PASS/FAIL/NOT_RUN | Evidência |
-|---|---|---|
-| Grade lógica 8×8 com transformações centro/ mundo | PARTIAL | Modelo e testes escritos; 64 round-trips executados via Node, sem runner Vitest. |
-| Grid 8×8 e amostras visuais em cena Three.js | PARTIAL | Cena e dados implementados; renderização não iniciada/inspecionada. |
-| Raycast seleciona célula e ignora decorativos | PARTIAL | Alvos de colisão isolados e teste escrito; browser não executado. |
-| Câmera ortográfica, resize e zoom com clamp | PARTIAL | Implementação e testes puros escritos; resize visual não comprovado. |
-| Interação estável em 1280×720 com evidência visual | NOT_RUN | Sem navegador/screenshot. |
-| Cleanup do renderer, geometria, material e listeners | PARTIAL | `dispose()` implementado; sem runtime para observar ciclo de criação/descarte. |
+| Critério                                             | PASS/FAIL/NOT_RUN | Evidência                                                                        |
+| ---------------------------------------------------- | ----------------- | -------------------------------------------------------------------------------- |
+| Grade lógica 8×8 com transformações centro/ mundo    | PARTIAL           | Modelo e testes escritos; 64 round-trips executados via Node, sem runner Vitest. |
+| Grid 8×8 e amostras visuais em cena Three.js         | PARTIAL           | Cena e dados implementados; renderização não iniciada/inspecionada.              |
+| Raycast seleciona célula e ignora decorativos        | PARTIAL           | Alvos de colisão isolados e teste escrito; browser não executado.                |
+| Câmera ortográfica, resize e zoom com clamp          | PARTIAL           | Implementação e testes puros escritos; resize visual não comprovado.             |
+| Interação estável em 1280×720 com evidência visual   | NOT_RUN           | Sem navegador/screenshot.                                                        |
+| Cleanup do renderer, geometria, material e listeners | PARTIAL           | `dispose()` implementado; sem runtime para observar ciclo de criação/descarte.   |
 
 ## 5. Problemas, dívidas e riscos
 

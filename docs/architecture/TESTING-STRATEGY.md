@@ -1,5 +1,7 @@
 # ARC-005 — Estratégia de testes e validação
 
+Para testar o artefato de produção no Playwright, execute `npm run build` e depois `$env:PLAYWRIGHT_SERVE_BUILD='1'; npm run test:e2e` no PowerShell. A configuração serve `dist/` via `vite preview`, sem usar o servidor dev.
+
 ## Pirâmide
 
 1. **Unitários (Vitest):** regras puras, ports, receitas, tick, prioridade, constraints e estado de sessão.
@@ -26,6 +28,9 @@
 - Para manipulação de grade 3D, expor coordenadas de picking estáveis apenas em modo de teste (não shortcuts secretos no release).
 - Testar 1280×720 e 1920×1080. Evidência de renderização e UX deve ter screenshots reais após build.
 - WebGL sem suporte deve mostrar fallback honesto, não tela branca.
+- Para campanha expandida, scripts de referência podem fornecer dados de layout, mas construção, configuração, Start, vitória, desbloqueio e persistência devem ocorrer por controles reais no navegador; não injetar estado/save para concluir fases.
+- Registrar separadamente Playwright por viewport, catálogos/modelos visuais, fixtures do motor e testes manuais. Uma fixture verde não promove jogabilidade de UI.
+- Vitest pode usar `isolate: false` após a suíte inteira passar em ordem normal e embaralhada; se houver falha cruzada, restaurar isolamento e registrar o seed reprodutível.
 
 ## CI
 

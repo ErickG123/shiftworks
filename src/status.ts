@@ -21,7 +21,9 @@ export function mountStatusPage(root: HTMLElement, webglAvailable: boolean): voi
     return;
   }
 
-  engineStatus.textContent = webglAvailable ? 'Factory editor and simulation ready' : 'Factory editor unavailable';
+  engineStatus.textContent = webglAvailable
+    ? 'Factory editor and simulation ready'
+    : 'Factory editor unavailable';
   engineStatus.dataset.status = webglAvailable ? 'ready' : 'unavailable';
 
   webglStatus.textContent = webglAvailable ? 'Available' : 'Unavailable';

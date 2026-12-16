@@ -19,15 +19,15 @@
 
 ## Catálogo mínimo obrigatório (PT-BR / EN)
 
-| ID estável | PT-BR: título e resumo | EN: title and summary | Demonstração |
-|---|---|---|---|
-| SOURCE | Fonte — gera materiais em intervalos definidos | Source — emits materials at configured intervals | Bloco surgindo e aguardando saída |
-| CONVEYOR | Esteira — move um item na direção escolhida por tick | Conveyor — moves one item per tick in its configured direction | Item deslocando entre segmentos |
-| PROCESSOR | Processador SHIFT — muda entre cortar e compactar | SHIFT Processor — switches between cutting and pressing | CUT azul/ PRESS âmbar com troca visível |
-| DIVERTER | Desviador — escolhe saída segundo regra do produto | Diverter — routes an item based on a product rule | Dois materiais seguindo destinos distintos |
-| OUTPUT | Doca — recebe e contabiliza itens permitidos | Dock — accepts and counts allowed items | Entrega válida e rejeição demonstradas |
-| SENSOR (expansão) | Sensor — observa itens e emite sinais de controle | Sensor — observes items and emits control signals | Detecta bloco e troca indicador |
-| BUFFER (expansão) | Buffer — armazena materiais temporariamente | Buffer — temporarily stores materials | FIFO, item entra e sai após liberação |
+| ID estável        | PT-BR: título e resumo                               | EN: title and summary                                          | Demonstração                               |
+| ----------------- | ---------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------ |
+| SOURCE            | Fonte — gera materiais em intervalos definidos       | Source — emits materials at configured intervals               | Bloco surgindo e aguardando saída          |
+| CONVEYOR          | Esteira — move um item na direção escolhida por tick | Conveyor — moves one item per tick in its configured direction | Item deslocando entre segmentos            |
+| PROCESSOR         | Processador SHIFT — muda entre cortar e compactar    | SHIFT Processor — switches between cutting and pressing        | CUT azul/ PRESS âmbar com troca visível    |
+| DIVERTER          | Desviador — escolhe saída segundo regra do produto   | Diverter — routes an item based on a product rule              | Dois materiais seguindo destinos distintos |
+| OUTPUT            | Doca — recebe e contabiliza itens permitidos         | Dock — accepts and counts allowed items                        | Entrega válida e rejeição demonstradas     |
+| SENSOR (expansão) | Sensor — observa itens e emite sinais de controle    | Sensor — observes items and emits control signals              | Detecta bloco e troca indicador            |
+| BUFFER (expansão) | Buffer — armazena materiais temporariamente          | Buffer — temporarily stores materials                          | FIFO, item entra e sai após liberação      |
 
 ## Estado real x vitrine
 

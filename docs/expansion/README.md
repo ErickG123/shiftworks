@@ -12,23 +12,23 @@
 
 ## As 15 ideias abrangidas
 
-| # | Melhoria | Prompt |
-|---:|---|---|
-| 1 | Construir esteiras por arrasto + Undo/Redo | 02 |
-| 2 | Overlay de fluxo | 03 |
-| 3 | Inspetor contextual | 04 |
-| 4 | Sensores programáveis | 14 |
-| 5 | Múltiplas receitas | 15 |
-| 6 | Pedidos dinâmicos | 17 |
-| 7 | Buffers intermediários | 16 |
-| 8 | Passo a passo por tick | 05 |
-| 9 | Diagnóstico de gargalos | 06 |
-| 10 | Painel de eficiência | 07 |
-| 11 | Campanha por setores | 12 |
-| 12 | Desafios opcionais | 13 |
-| 13 | Blueprints | 18 |
-| 14 | Sandbox expandido | 19 |
-| 15 | Desafios de eficiência | 20 |
+|   # | Melhoria                                   | Prompt |
+| --: | ------------------------------------------ | ------ |
+|   1 | Construir esteiras por arrasto + Undo/Redo | 02     |
+|   2 | Overlay de fluxo                           | 03     |
+|   3 | Inspetor contextual                        | 04     |
+|   4 | Sensores programáveis                      | 14     |
+|   5 | Múltiplas receitas                         | 15     |
+|   6 | Pedidos dinâmicos                          | 17     |
+|   7 | Buffers intermediários                     | 16     |
+|   8 | Passo a passo por tick                     | 05     |
+|   9 | Diagnóstico de gargalos                    | 06     |
+|  10 | Painel de eficiência                       | 07     |
+|  11 | Campanha por setores                       | 12     |
+|  12 | Desafios opcionais                         | 13     |
+|  13 | Blueprints                                 | 18     |
+|  14 | Sandbox expandido                          | 19     |
+|  15 | Desafios de eficiência                     | 20     |
 
 ## Melhorias extras solicitadas
 

@@ -30,14 +30,8 @@ for (const viewport of [
     // 2. Navigate to Level Select screen (20 campaign levels across 5 sectors)
     await page.locator('#menu-levels').click();
     await expect(page.locator('.level-card')).toHaveCount(20);
-    await expect(page.locator('.level-card').nth(0)).toHaveAttribute(
-      'data-status',
-      'UNLOCKED',
-    );
-    await expect(page.locator('.level-card').nth(1)).toHaveAttribute(
-      'data-status',
-      'LOCKED',
-    );
+    await expect(page.locator('.level-card').nth(0)).toHaveAttribute('data-status', 'UNLOCKED');
+    await expect(page.locator('.level-card').nth(1)).toHaveAttribute('data-status', 'LOCKED');
     await expect(page.locator('.level-card').nth(1)).toContainText('Conclua a Fase L01');
 
     if (viewport.width === 1280) {
@@ -63,9 +57,9 @@ for (const viewport of [
     await expect(page.locator('#connections')).toContainText('As portas conectam-se');
     await expect(page.locator('#machine-status')).toContainText('Processador: Ocioso');
 
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth),
-    ).toBeLessThanOrEqual(viewport.width);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      viewport.width,
+    );
     await page.screenshot({
       path: `artifacts/ux-${viewport.width}x${viewport.height}.png`,
       fullPage: true,
@@ -93,6 +87,9 @@ test('switches PT-BR and EN dynamically and navigates menu <-> gameplay repeated
 
   await page.locator('#menu-continue').click();
   await expect(page.locator('#goal-status')).toContainText('Bloco azul na Doca: 0/3');
+  await expect(page.locator('#hud-language-select option[value="pt-BR"]')).toHaveText(
+    'Português (Brasil)',
+  );
 
   // Switch to EN in gameplay HUD
   await page.locator('#hud-language-select').selectOption('en');

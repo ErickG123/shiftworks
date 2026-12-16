@@ -2,16 +2,16 @@
 
 ## Oito equipamentos construíveis
 
-| ID conceitual | Papel | Input / Output | UI e Three.js | Introdução |
-|---|---|---|---|---|
-| CONVEYOR | Transportar 1 item por célula/tick conforme motor atual | 1/1 | seta de direção, roletes animados, fluxo | L01 |
-| PROCESSOR | Transformar 1 item via CUT/PRESS; shift custa ciclos | 1/1 | cabeçote comutável, status | L02 |
-| DIVERTER | Enviar item por propriedade/regra a A ou B | 1/2 | pivô em Y, realce de rota | L03 |
-| BUFFER | Fila FIFO, capacidade finita, backpressure | 1/1 | ocupação n/N e animação de saída | L05 |
-| SENSOR | Observar propriedade de item e emitir ação no tick lógico | 1 leitura / sinais tipados | feixe e indicador; sem teleporte | L09 |
-| SPLITTER | Distribuir fluxo em duas saídas pela política declarada | 1/2 | rotação/indicador de alternância | L10 |
-| MERGER | Unificar duas entradas com arbitragem determinística | 2/1 | prioridades visíveis, limites claros | L11 |
-| ASSEMBLER | Unir dois insumos de receita em 1 produto | 2/1 | slots e braços ou cabeçotes animados | L14 |
+| ID conceitual | Papel                                                     | Input / Output             | UI e Three.js                            | Introdução |
+| ------------- | --------------------------------------------------------- | -------------------------- | ---------------------------------------- | ---------- |
+| CONVEYOR      | Transportar 1 item por célula/tick conforme motor atual   | 1/1                        | seta de direção, roletes animados, fluxo | L01        |
+| PROCESSOR     | Transformar 1 item via CUT/PRESS; shift custa ciclos      | 1/1                        | cabeçote comutável, status               | L02        |
+| DIVERTER      | Enviar item por propriedade/regra a A ou B                | 1/2                        | pivô em Y, realce de rota                | L03        |
+| BUFFER        | Fila FIFO, capacidade finita, backpressure                | 1/1                        | ocupação n/N e animação de saída         | L05        |
+| SENSOR        | Observar propriedade de item e emitir ação no tick lógico | 1 leitura / sinais tipados | feixe e indicador; sem teleporte         | L09        |
+| SPLITTER      | Distribuir fluxo em duas saídas pela política declarada   | 1/2                        | rotação/indicador de alternância         | L10        |
+| MERGER        | Unificar duas entradas com arbitragem determinística      | 2/1                        | prioridades visíveis, limites claros     | L11        |
+| ASSEMBLER     | Unir dois insumos de receita em 1 produto                 | 2/1                        | slots e braços ou cabeçotes animados     | L14        |
 
 **Source e Output**: entidades de fase/sandbox, normalmente fixas; não contam nos oito equipamentos construíveis. Verificar tipos e IDs existentes no código antes de renomear.
 

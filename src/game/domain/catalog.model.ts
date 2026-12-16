@@ -160,16 +160,10 @@ export function buildCatalogEntries(
       (level) =>
         completedSet.has(level.id) &&
         (level.goals.some((g) => g.itemType === item) ||
-          level.fixedComponents.some(
-            (c) => c.type === 'SOURCE' && c.sequence.includes(item),
-          )),
+          level.fixedComponents.some((c) => c.type === 'SOURCE' && c.sequence.includes(item))),
     );
     const status: CatalogItemStatus =
-      collectedCount > 0 || seenInCompleted
-        ? 'DISCOVERED'
-        : unlocked
-          ? 'UNLOCKED'
-          : 'LOCKED';
+      collectedCount > 0 || seenInCompleted ? 'DISCOVERED' : unlocked ? 'UNLOCKED' : 'LOCKED';
 
     entries.push(
       Object.freeze({

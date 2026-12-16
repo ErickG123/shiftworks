@@ -8,7 +8,8 @@
 
 ## 1. Problema Identificado na Definição Anterior da L02
 
-Na versão anterior de `src/game/domain/level-catalog.model.ts`, a Fase `L02` (*One Machine, Two Jobs*) possuía:
+Na versão anterior de `src/game/domain/level-catalog.model.ts`, a Fase `L02` (_One Machine, Two Jobs_) possuía:
+
 - `source-1` fixa em `(0, 3)` (`direction: 'E'`)
 - `dock` fixo em `(2, 3)` (`direction: 'E'`)
 - `inventory: { CONVEYOR: 0, PROCESSOR: 1, DIVERTER: 0 }`
@@ -19,17 +20,17 @@ Isso deixava apenas uma única célula `(1, 3)` entre a fonte e a doca, desabili
 
 ## 2. Nova Especificação da Fase L02
 
-| Propriedade | Valor Especificado | Justificativa |
-|---|---|---|
-| `id` | `L02` | Identificador estável de campanha |
-| `width × height` | `8 × 8` | Tabuleiro padrão |
-| `source-1` (fixa) | `(0, 3)`, direção `E`, sequência `['BLUE_BLANK', 'AMBER_BLANK']`, `intervalTicks: 10` | Emite blocos azuis e âmbar alternadamente |
-| `dock` (fixa) | `(5, 3)`, direção `E`, `acceptedTypes: ['CUT_PLATE', 'PRESSED_BLOCK']` | Espaçamento de 4 células livres `(1, 3)..(4, 3)` entre fonte e doca |
-| `inventory` | `{ CONVEYOR: 10, PROCESSOR: 1, DIVERTER: 0 }` | Permite conectar o Processador com esteiras e testar diferentes posicionamentos |
-| `goals` | `3 CUT_PLATE` em `dock` + `3 PRESSED_BLOCK` em `dock` | Valida a comutação automática `CUT ↔ PRESS` no mesmo Processador |
-| `twoStarMaxTicks` | `76` | Margem calibrada sobre a solução de referência (`68` ciclos) |
-| `threeStarMaxTicks` | `70` | Exige fluxo contínuo sem atrasos (`68 < 70`) |
-| `threeStarMaxPieces` | `4` | `1 Processador + 3 Esteiras` |
+| Propriedade          | Valor Especificado                                                                    | Justificativa                                                                   |
+| -------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `id`                 | `L02`                                                                                 | Identificador estável de campanha                                               |
+| `width × height`     | `8 × 8`                                                                               | Tabuleiro padrão                                                                |
+| `source-1` (fixa)    | `(0, 3)`, direção `E`, sequência `['BLUE_BLANK', 'AMBER_BLANK']`, `intervalTicks: 10` | Emite blocos azuis e âmbar alternadamente                                       |
+| `dock` (fixa)        | `(5, 3)`, direção `E`, `acceptedTypes: ['CUT_PLATE', 'PRESSED_BLOCK']`                | Espaçamento de 4 células livres `(1, 3)..(4, 3)` entre fonte e doca             |
+| `inventory`          | `{ CONVEYOR: 10, PROCESSOR: 1, DIVERTER: 0 }`                                         | Permite conectar o Processador com esteiras e testar diferentes posicionamentos |
+| `goals`              | `3 CUT_PLATE` em `dock` + `3 PRESSED_BLOCK` em `dock`                                 | Valida a comutação automática `CUT ↔ PRESS` no mesmo Processador                |
+| `twoStarMaxTicks`    | `76`                                                                                  | Margem calibrada sobre a solução de referência (`68` ciclos)                    |
+| `threeStarMaxTicks`  | `70`                                                                                  | Exige fluxo contínuo sem atrasos (`68 < 70`)                                    |
+| `threeStarMaxPieces` | `4`                                                                                   | `1 Processador + 3 Esteiras`                                                    |
 
 ---
 

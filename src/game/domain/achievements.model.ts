@@ -1,6 +1,7 @@
 import type { AchievementDefinition, AchievementId } from './expansion-contracts.model';
 import type { StarRating } from './level-scoring.model';
 import type { SimulationState } from './simulation.model';
+import { CAMPAIGN_SECTORS_V2 } from './campaign-levels.model';
 
 export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = Object.freeze([
   Object.freeze({
@@ -43,6 +44,13 @@ export const ACHIEVEMENT_CATALOG: readonly AchievementDefinition[] = Object.free
     titleKey: 'achievements.TUTORIAL_GRADUATE.title',
     descriptionKey: 'achievements.TUTORIAL_GRADUATE.desc',
   }),
+  ...CAMPAIGN_SECTORS_V2.map((_, index) =>
+    Object.freeze({
+      id: `SECTOR_0${index + 1}_COMPLETE` as AchievementId,
+      titleKey: `achievements.SECTOR_0${index + 1}_COMPLETE.title`,
+      descriptionKey: `achievements.SECTOR_0${index + 1}_COMPLETE.desc`,
+    }),
+  ),
 ]);
 
 export const KNOWN_ACHIEVEMENT_IDS: ReadonlySet<string> = new Set(
@@ -62,6 +70,7 @@ export function evaluateSimulationAchievements(
   levelId: string,
   stars: StarRating,
   alreadyUnlocked: readonly AchievementId[],
+  completedLevelIds: readonly string[] = [],
 ): readonly AchievementId[] {
   const unlocked = new Set<AchievementId>(alreadyUnlocked);
   const newlyEarned: AchievementId[] = [];
@@ -84,6 +93,13 @@ export function evaluateSimulationAchievements(
   if (state.mode !== 'RESULT') {
     return Object.freeze(newlyEarned);
   }
+
+  const verifiedCompletions = new Set([...completedLevelIds, levelId]);
+  CAMPAIGN_SECTORS_V2.forEach((sector, index) => {
+    if (sector.levelIds.every((id) => verifiedCompletions.has(id))) {
+      award(`SECTOR_0${index + 1}_COMPLETE` as AchievementId);
+    }
+  });
 
   if (levelId === 'L01') award('LEVEL_01_COMPLETE');
   if (levelId === 'L02') award('LEVEL_02_COMPLETE');

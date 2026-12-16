@@ -27,7 +27,12 @@ try {
     };
   });
   stdout.write(`${JSON.stringify(summary, null, 2)}\n`);
-  if (summary.some((result) => result.result !== 'RESULT' || result.rejected !== 0 || result.stars !== 3)) process.exitCode = 1;
+  if (
+    summary.some(
+      (result) => result.result !== 'RESULT' || result.rejected !== 0 || result.stars !== 3,
+    )
+  )
+    process.exitCode = 1;
 } finally {
   await server.close();
 }

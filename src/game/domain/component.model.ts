@@ -49,21 +49,10 @@ export type DiverterRule = Readonly<{
   then: 'A' | 'B';
 }>;
 
-export type AssemblerRecipeId =
-  | 'CIRCUIT'
-  | 'FRAME'
-  | 'CONTROL_MODULE'
-  | 'AUTOMATION_UNIT';
+export type AssemblerRecipeId = 'CIRCUIT' | 'FRAME' | 'CONTROL_MODULE' | 'AUTOMATION_UNIT';
 
 export type EditableComponentType =
-  | 'CONVEYOR'
-  | 'PROCESSOR'
-  | 'DIVERTER'
-  | 'BUFFER'
-  | 'SENSOR'
-  | 'SPLITTER'
-  | 'MERGER'
-  | 'ASSEMBLER';
+  'CONVEYOR' | 'PROCESSOR' | 'DIVERTER' | 'BUFFER' | 'SENSOR' | 'SPLITTER' | 'MERGER' | 'ASSEMBLER';
 
 export type ComponentType = 'SOURCE' | 'OUTPUT' | EditableComponentType;
 

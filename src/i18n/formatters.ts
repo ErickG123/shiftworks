@@ -1,4 +1,9 @@
-import type { ComponentType, Direction, ItemType, MachineMode } from '../game/domain/component.model';
+import type {
+  ComponentType,
+  Direction,
+  ItemType,
+  MachineMode,
+} from '../game/domain/component.model';
 import type { SupportedLocale } from './i18n.model';
 import { i18n } from './i18n.service';
 

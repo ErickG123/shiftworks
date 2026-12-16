@@ -31,31 +31,31 @@
 
 ## 3. Technical evidence
 
-| Command/check | Executed? | Actual result | Notes |
-|---|---:|---|---|
-| `npm run lint` | Yes | PASS | Exit code 0. |
-| `npm run typecheck` | Yes | PASS | Strict application typecheck, exit code 0. |
-| `npm run test` | Yes | PASS | 18 files, 76 tests passed, including storage, clean Sandbox reset, unlimited inventory, separate Output counts and goal-free rejection. |
-| `npm run build` | Yes | PASS | Production build succeeds. JS bundle is 596.68 kB and triggers Vite's >500 kB advisory. |
-| Playwright TypeScript check | Yes | PASS | Both `e2e/l03-victory.spec.ts` and `e2e/sandbox.spec.ts` compile under strict TypeScript. |
-| `npx playwright test --list` | Yes | PASS | Discovers both the L01→L02→L03 and Sandbox journeys; this does not execute them. |
-| `npm run test:e2e -- --reporter=list` | Yes | BLOCKED | Playwright fails before test startup while spawning workers: `Error: spawn EPERM`. |
-| Vite smoke check | Yes | PASS | Vite 8.3.8; index, Sandbox module and storage adapter return HTTP 200 from `127.0.0.1:3000`. |
-| `git diff --check` | Yes | PASS | No whitespace errors reported. |
-| Manual browser check / screenshot | No | NOT_RUN | Browser launch remains unavailable; no screenshot was produced. |
+| Command/check                         | Executed? | Actual result | Notes                                                                                                                                   |
+| ------------------------------------- | --------: | ------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run lint`                        |       Yes | PASS          | Exit code 0.                                                                                                                            |
+| `npm run typecheck`                   |       Yes | PASS          | Strict application typecheck, exit code 0.                                                                                              |
+| `npm run test`                        |       Yes | PASS          | 18 files, 76 tests passed, including storage, clean Sandbox reset, unlimited inventory, separate Output counts and goal-free rejection. |
+| `npm run build`                       |       Yes | PASS          | Production build succeeds. JS bundle is 596.68 kB and triggers Vite's >500 kB advisory.                                                 |
+| Playwright TypeScript check           |       Yes | PASS          | Both `e2e/l03-victory.spec.ts` and `e2e/sandbox.spec.ts` compile under strict TypeScript.                                               |
+| `npx playwright test --list`          |       Yes | PASS          | Discovers both the L01→L02→L03 and Sandbox journeys; this does not execute them.                                                        |
+| `npm run test:e2e -- --reporter=list` |       Yes | BLOCKED       | Playwright fails before test startup while spawning workers: `Error: spawn EPERM`.                                                      |
+| Vite smoke check                      |       Yes | PASS          | Vite 8.3.8; index, Sandbox module and storage adapter return HTTP 200 from `127.0.0.1:3000`.                                            |
+| `git diff --check`                    |       Yes | PASS          | No whitespace errors reported.                                                                                                          |
+| Manual browser check / screenshot     |        No | NOT_RUN       | Browser launch remains unavailable; no screenshot was produced.                                                                         |
 
 ## 4. Acceptance criteria
 
-| Criterion | Status | Evidence |
-|---|---|---|
-| Sandbox uses the same editor, renderer and simulation core | PASS in code/tests | Shared `EditorController`, `SceneManager`, and `simulation-engine.ts`; `sandbox.test.ts` runs the actual `step` engine. |
-| No required goals; configurable BLUE/AMBER/alternating source; unlimited pieces | PASS in unit tests | `sandbox-level.model.ts`, `editor-reducer.test.ts`, and `sandbox.test.ts`. |
-| Accepted Output counters work without goals; invalid types still reject | PASS in engine tests | `sandbox.test.ts`; counters use `itemsDeliveredByOutput` by output ID. |
-| Blocked/corrupt/quota storage does not prevent session state | PASS in adapter tests; E2E NOT_RUN | `storage-adapter.test.ts` covers storage denial, corrupt/unsupported payloads, quota errors and fallback; browser scenario remains unexecuted. |
-| Clear preserves Campaign progression | Implemented; browser NOT_RUN | Clear only resets current Sandbox editor state; confirmation message explicitly states Campaign progress is retained. |
-| Versioned Sandbox layout persistence | DEFERRED | P2 item is not implemented because G08/G13 safety is not proven. |
-| Browser Sandbox journey and visual usability | NOT_RUN | E2E worker fails with `spawn EPERM`; no screenshot. |
-| G10 | PARTIAL | Local checks and pure engine/storage evidence pass; browser E2E/manual visual evidence is unavailable. |
+| Criterion                                                                       | Status                             | Evidence                                                                                                                                       |
+| ------------------------------------------------------------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sandbox uses the same editor, renderer and simulation core                      | PASS in code/tests                 | Shared `EditorController`, `SceneManager`, and `simulation-engine.ts`; `sandbox.test.ts` runs the actual `step` engine.                        |
+| No required goals; configurable BLUE/AMBER/alternating source; unlimited pieces | PASS in unit tests                 | `sandbox-level.model.ts`, `editor-reducer.test.ts`, and `sandbox.test.ts`.                                                                     |
+| Accepted Output counters work without goals; invalid types still reject         | PASS in engine tests               | `sandbox.test.ts`; counters use `itemsDeliveredByOutput` by output ID.                                                                         |
+| Blocked/corrupt/quota storage does not prevent session state                    | PASS in adapter tests; E2E NOT_RUN | `storage-adapter.test.ts` covers storage denial, corrupt/unsupported payloads, quota errors and fallback; browser scenario remains unexecuted. |
+| Clear preserves Campaign progression                                            | Implemented; browser NOT_RUN       | Clear only resets current Sandbox editor state; confirmation message explicitly states Campaign progress is retained.                          |
+| Versioned Sandbox layout persistence                                            | DEFERRED                           | P2 item is not implemented because G08/G13 safety is not proven.                                                                               |
+| Browser Sandbox journey and visual usability                                    | NOT_RUN                            | E2E worker fails with `spawn EPERM`; no screenshot.                                                                                            |
+| G10                                                                             | PARTIAL                            | Local checks and pure engine/storage evidence pass; browser E2E/manual visual evidence is unavailable.                                         |
 
 ## 5. Problems, questions and risks
 

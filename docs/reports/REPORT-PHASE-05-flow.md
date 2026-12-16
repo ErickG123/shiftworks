@@ -29,27 +29,27 @@
 
 ## 3. Technical evidence
 
-| Command/check | Executed? | Actual result | Notes |
-|---|---:|---|---|
-| `npm run lint` | Yes | PASS | ESLint completed with exit code 0. |
-| `npm run typecheck` | Yes | PASS | Strict TypeScript completed with exit code 0. |
-| `npm run test` | Yes | PASS | 10 files, 41 tests passed. Includes source, congestion, transfer, session and projection tests. |
-| `npm run build` | Yes | PASS | Vite production build passed. Bundle is ~569 kB minified and still triggers the >500 kB advisory. |
-| Static review of domain/simulation imports | Yes | PASS | Engine logic continues to import no DOM, Three.js, timer or frame-clock APIs. Timer is isolated in `simulation-controller.ts`. |
-| Vite server on `127.0.0.1:3000` | Yes | PASS | Server remains running; app shell and edited modules returned HTTP 200. |
-| Browser control of Start→item movement / screenshot | No | NOT_RUN | A local UI automation skill was unavailable as an executable tool in this session; HTTP transform does not prove canvas behavior. |
-| `npm run test:e2e` | No | NOT_RUN | No E2E script is defined. |
+| Command/check                                       | Executed? | Actual result | Notes                                                                                                                             |
+| --------------------------------------------------- | --------: | ------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run lint`                                      |       Yes | PASS          | ESLint completed with exit code 0.                                                                                                |
+| `npm run typecheck`                                 |       Yes | PASS          | Strict TypeScript completed with exit code 0.                                                                                     |
+| `npm run test`                                      |       Yes | PASS          | 10 files, 41 tests passed. Includes source, congestion, transfer, session and projection tests.                                   |
+| `npm run build`                                     |       Yes | PASS          | Vite production build passed. Bundle is ~569 kB minified and still triggers the >500 kB advisory.                                 |
+| Static review of domain/simulation imports          |       Yes | PASS          | Engine logic continues to import no DOM, Three.js, timer or frame-clock APIs. Timer is isolated in `simulation-controller.ts`.    |
+| Vite server on `127.0.0.1:3000`                     |       Yes | PASS          | Server remains running; app shell and edited modules returned HTTP 200.                                                           |
+| Browser control of Start→item movement / screenshot |        No | NOT_RUN       | A local UI automation skill was unavailable as an executable tool in this session; HTTP transform does not prove canvas behavior. |
+| `npm run test:e2e`                                  |        No | NOT_RUN       | No E2E script is defined.                                                                                                         |
 
 ## 4. Acceptance criteria
 
-| Criterion | Status | Evidence |
-|---|---|---|
-| Source emits every 5 ticks with alternating sequence and stable IDs | PASS | Simulation tests confirm tick-5 emission, BLUE/AMBER/BLUE order and IDs `source-1:0..2`. |
-| A blocked source retains its ordinal and emits that item after space opens | PASS | Congested seeded queue blocks at tick 5; the same `source-1:0` is emitted at tick 6 after a slot is freed. |
-| Conveyor movement respects ports, capacity and no-cascade snapshots | PASS | Tests verify one-cell-per-tick movement, a single reserved destination, and blocked contents retained for 10 ticks. |
-| BLOCKED events are legible and do not spam while the condition is unchanged | PASS | Diagnostics retain reason and tests verify one event across repeated blocked ticks. |
-| Item snapshot projects to the correct grid cell without mutating engine state | PASS | TC-041 passed. |
-| Material visibly walks through conveyors in the browser | NOT_RUN | Item meshes and controls are implemented; no browser screenshot/manual interaction was available. |
+| Criterion                                                                     | Status  | Evidence                                                                                                            |
+| ----------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
+| Source emits every 5 ticks with alternating sequence and stable IDs           | PASS    | Simulation tests confirm tick-5 emission, BLUE/AMBER/BLUE order and IDs `source-1:0..2`.                            |
+| A blocked source retains its ordinal and emits that item after space opens    | PASS    | Congested seeded queue blocks at tick 5; the same `source-1:0` is emitted at tick 6 after a slot is freed.          |
+| Conveyor movement respects ports, capacity and no-cascade snapshots           | PASS    | Tests verify one-cell-per-tick movement, a single reserved destination, and blocked contents retained for 10 ticks. |
+| BLOCKED events are legible and do not spam while the condition is unchanged   | PASS    | Diagnostics retain reason and tests verify one event across repeated blocked ticks.                                 |
+| Item snapshot projects to the correct grid cell without mutating engine state | PASS    | TC-041 passed.                                                                                                      |
+| Material visibly walks through conveyors in the browser                       | NOT_RUN | Item meshes and controls are implemented; no browser screenshot/manual interaction was available.                   |
 
 ## 5. Problems, debts and risks
 

@@ -36,32 +36,32 @@
 
 ## 3. Evidências técnicas
 
-| Comando/verificação | Executado? | Resultado real | Observações |
-|---|---:|---|---|
-| `git status --short --branch` | Sim | Falhou: `fatal: not a git repository` | Sem metadados Git nesta pasta. |
-| `git log -1` / `git branch --show-current` | Sim | Falharam pela mesma razão | Não há hash ou branch a reportar. |
-| `node --version` | Sim | `v24.16.0` | Ferramenta disponível; não é teste do app. |
-| `npm --version` | Sim | `11.13.0` | Ferramenta disponível; não há manifesto npm. |
-| `git --version` | Sim | `2.54.0.windows.1` | CLI disponível, repositório ausente. |
-| `npm run lint` | Não | NOT_RUN — script indisponível | Não há `package.json`; o pacote prevê scripts a criar na Fase 01. |
-| `npm run typecheck` | Não | NOT_RUN — script indisponível | Mesma razão. |
-| `npm run test` | Não | NOT_RUN — script indisponível | Não existem testes implementados. Casos do plano QA são planejados. |
-| `npm run build` | Não | NOT_RUN — script indisponível | Não existe aplicação/configuração Vite. |
-| `npm run test:e2e` | Não | NOT_RUN — script indisponível | Não há script definido nem aplicação navegável. |
-| Verificação visual/manual | Não aplicável | NOT_RUN | Nenhuma UI foi alterada ou existe no baseline. |
+| Comando/verificação                        |    Executado? | Resultado real                        | Observações                                                         |
+| ------------------------------------------ | ------------: | ------------------------------------- | ------------------------------------------------------------------- |
+| `git status --short --branch`              |           Sim | Falhou: `fatal: not a git repository` | Sem metadados Git nesta pasta.                                      |
+| `git log -1` / `git branch --show-current` |           Sim | Falharam pela mesma razão             | Não há hash ou branch a reportar.                                   |
+| `node --version`                           |           Sim | `v24.16.0`                            | Ferramenta disponível; não é teste do app.                          |
+| `npm --version`                            |           Sim | `11.13.0`                             | Ferramenta disponível; não há manifesto npm.                        |
+| `git --version`                            |           Sim | `2.54.0.windows.1`                    | CLI disponível, repositório ausente.                                |
+| `npm run lint`                             |           Não | NOT_RUN — script indisponível         | Não há `package.json`; o pacote prevê scripts a criar na Fase 01.   |
+| `npm run typecheck`                        |           Não | NOT_RUN — script indisponível         | Mesma razão.                                                        |
+| `npm run test`                             |           Não | NOT_RUN — script indisponível         | Não existem testes implementados. Casos do plano QA são planejados. |
+| `npm run build`                            |           Não | NOT_RUN — script indisponível         | Não existe aplicação/configuração Vite.                             |
+| `npm run test:e2e`                         |           Não | NOT_RUN — script indisponível         | Não há script definido nem aplicação navegável.                     |
+| Verificação visual/manual                  | Não aplicável | NOT_RUN                               | Nenhuma UI foi alterada ou existe no baseline.                      |
 
 Os scripts não foram chamados porque não estão configurados; a instrução da Fase 00 reserva a criação dos scripts ausentes à Fase 01. Nenhum resultado de teste/build é declarado como sucesso.
 
 ## 4. Critérios de aceite
 
-| Critério | PASS/FAIL/NOT_RUN | Evidência |
-|---|---|---|
-| Auditar estado real, árvore e estado Git | PASS | Inventário acima; comandos Git falharam explicitamente por ausência de `.git`. |
-| Distinguir documentação existente de código implementado | PASS | Pacote e requisitos declaram baseline planejada; sem `src/`, `tests/`, `package.json` ou configuração de build. |
-| Registrar ferramentas disponíveis sem inventar dependências | PASS | Versões reais de Node/npm/Git registradas; nenhuma dependência npm instalada ou presumida. |
-| Identificar riscos/divergências e próximos passos | PASS | Seção 2 e pendências abaixo. |
-| Gerar relatório conforme template e decisão explícita G00 | PASS | Este arquivo. |
-| Executar checks npm | NOT_RUN | Scripts ausentes; devem ser criados e executados na Fase 01. |
+| Critério                                                    | PASS/FAIL/NOT_RUN | Evidência                                                                                                       |
+| ----------------------------------------------------------- | ----------------- | --------------------------------------------------------------------------------------------------------------- |
+| Auditar estado real, árvore e estado Git                    | PASS              | Inventário acima; comandos Git falharam explicitamente por ausência de `.git`.                                  |
+| Distinguir documentação existente de código implementado    | PASS              | Pacote e requisitos declaram baseline planejada; sem `src/`, `tests/`, `package.json` ou configuração de build. |
+| Registrar ferramentas disponíveis sem inventar dependências | PASS              | Versões reais de Node/npm/Git registradas; nenhuma dependência npm instalada ou presumida.                      |
+| Identificar riscos/divergências e próximos passos           | PASS              | Seção 2 e pendências abaixo.                                                                                    |
+| Gerar relatório conforme template e decisão explícita G00   | PASS              | Este arquivo.                                                                                                   |
+| Executar checks npm                                         | NOT_RUN           | Scripts ausentes; devem ser criados e executados na Fase 01.                                                    |
 
 ## 5. Problemas, dívidas e riscos
 

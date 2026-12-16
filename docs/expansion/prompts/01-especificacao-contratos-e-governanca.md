@@ -9,7 +9,6 @@
 
 Você é o agente responsável pela **implementação real** da fase EXP-01. Não responda somente com plano. Audite o código real, implemente, integre, valide e documente; evite mexer no que já está correto.
 
-
 ## Regras transversais — não negociar
 
 1. Leia **antes de codificar**: `AGENTS.md`, regras/skills válidas de `.agents/`, GDD/SPECs/ADRs/roadmap, auditorias e relatórios da fase anterior. Leia `shiftworks-expansion-prompts/docs/00-PRINCIPIOS-E-REGRAS-EXECUCAO.md` e os documentos aplicáveis neste pacote. Se diretórios forem diferentes no repositório, descubra-os, não invente caminhos.
@@ -21,18 +20,22 @@ Você é o agente responsável pela **implementação real** da fase EXP-01. Nã
 7. Atualizar documentação SDD e regras `.agents/` se mudarem as convenções, sem duplicações. Criar relatório da fase com gate explícito e resumo de dependências para próxima execução.
 8. Se algum requisito importante não for validado, status PARCIAL. Se uma mudança ameaça a estabilidade da build jogável, interromper a expansão e preservar a versão funcional.
 
-
 ## Escopo específico e instruções de implementação
 
 ### Contratos e SDD
+
 - Criar/adaptar SPECs individuais para construção, simulação/debug, catálogo 3D, tutorial, progressão, sensores/receitas/buffers/pedidos e Sandbox, com requisitos, invariantes e critérios de aceite SMART.
 - Atualizar GDD/roadmap preservando escolhas existentes, diferenciando P0 jogável de P2 pós-jam, com matriz do `docs/01-MAPA-DE-REQUISITOS.md`.
 - Identificar e consolidar types/interfaces constantes discriminadas já existentes, sem refatoração de massa desnecessária; definir contratos para BuildTransaction, EquipmentInfo, PreviewLifecycle, TickEvent, UnlockRule, AchievementRule, LevelScore e SaveVersion, alinhando aos tipos reais do projeto.
 - Decidir ADR sobre DOM templates e 3D preview isolated, engine events vs UI, persistência/migração, progressão baseada em sucesso real e escopo dos modos.
+
 ### Governança dos agentes
+
 - Auditar as regras reais de `.agents/rules` e `.agents/skills`/`AGENTS.md`, checar reconhecimento real por Codex. Consolidar padrões em vez de criar duplicatas: SDD sequencial; leitura do relatório da fase anterior; sem overengineering; serviços Three.js isolados; i18n PT-BR default + EN; `.model.ts`/`.types.ts`/`.constants.ts`/`.config.ts`; `.html/.css/.ts` quando fizer sentido; testes e evidências.
 - Criar/atualizar skill curta para auditoria e execução faseada APENAS se a convenção do repositório suportar. Linkar do `AGENTS.md` sem tornar toda a documentação repetitiva.
+
 ### Plano de dados
+
 - Definir versões de save com migração incremental e testes para save antigo L01–L03, progresso de tutorial, stars, achievements e blueprints.
 - Desenhar IDs estáveis (independentes de tradução), compatibilidade dos dados existentes e desativação segura de features ainda não prontas.
 

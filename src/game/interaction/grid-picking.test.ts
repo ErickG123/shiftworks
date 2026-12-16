@@ -12,7 +12,10 @@ describe('grid raycast result selection', () => {
     const decorative = hit({ decoration: true });
     const cellCollider = hit({ gridCell: { x: 4, y: 6 } });
 
-    expect(pickGridCell([decorative, cellCollider], DEFAULT_GRID_DIMENSIONS)).toEqual({ x: 4, y: 6 });
+    expect(pickGridCell([decorative, cellCollider], DEFAULT_GRID_DIMENSIONS)).toEqual({
+      x: 4,
+      y: 6,
+    });
   });
 
   it('rejects malformed and out-of-bounds collider metadata', () => {

@@ -51,14 +51,55 @@ describe('best-effort local game storage', () => {
     });
   });
 
+  it('preserves achievements, tutorial completion, and discovered resources across reloads', () => {
+    const storage = new MemoryStorage();
+    const adapter = new GameStorageAdapter(() => storage);
+    adapter.save({
+      ...DEFAULT_GAME_DATA,
+      completedLevelIds: ['L01', 'L02'],
+      unlockedAchievements: ['FIRST_DELIVERY', 'SECTOR_01_COMPLETE'],
+      tutorialCompletedIds: ['T00'],
+      collectedItemsByType: { BLUE_BLANK: 4, CUT_PLATE: 3 },
+    });
+
+    expect(new GameStorageAdapter(() => storage).load()).toMatchObject({
+      completedLevelIds: ['L01', 'L02'],
+      unlockedAchievements: ['FIRST_DELIVERY', 'SECTOR_01_COMPLETE'],
+      tutorialCompletedIds: ['T00'],
+      collectedItemsByType: { BLUE_BLANK: 4, CUT_PLATE: 3 },
+    });
+  });
+
+  it('loads the legacy minimal v1 save without dropping completed levels', () => {
+    const storage = new MemoryStorage();
+    storage.seed(
+      GAME_STORAGE_KEY,
+      JSON.stringify({
+        version: 1,
+        completedLevelIds: ['L01', 'L02', 'L03'],
+        preferences: {
+          gameMode: 'CAMPAIGN',
+          levelId: 'L03',
+        },
+      }),
+    );
+
+    expect(new GameStorageAdapter(() => storage).load()).toEqual({
+      version: 1,
+      completedLevelIds: ['L01', 'L02', 'L03'],
+      preferences: {
+        gameMode: 'CAMPAIGN',
+        levelId: 'L03',
+        sourceSequenceMode: 'ALTERNATING',
+      },
+    });
+  });
+
   it('falls back to defaults for corrupt or unsupported data', () => {
     const storage = new MemoryStorage();
     storage.seed(GAME_STORAGE_KEY, '{broken');
     expect(new GameStorageAdapter(() => storage).load()).toEqual(DEFAULT_GAME_DATA);
-    storage.seed(
-      GAME_STORAGE_KEY,
-      JSON.stringify({ ...DEFAULT_GAME_DATA, version: 9 }),
-    );
+    storage.seed(GAME_STORAGE_KEY, JSON.stringify({ ...DEFAULT_GAME_DATA, version: 9 }));
     expect(new GameStorageAdapter(() => storage).load()).toEqual(DEFAULT_GAME_DATA);
   });
 

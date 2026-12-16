@@ -1,7 +1,7 @@
 # Regra — renderização, interação e UX
 
 - `renderer` observa snapshots/eventos e não escolhe resultados da produção.
-- `requestAnimationFrame` só interpola/monta meshes e atualiza o `CameraController` visual; usar dispose de geometrias, materiais e listeners.
+- O `SceneManager` possui o loop principal de `requestAnimationFrame`; animações/interpolações da cena principal avançam no callback desse loop. O preview de catálogo usa renderer/loop isolados somente enquanto aberto, conforme ADR-0009. Sempre cancelar loops e liberar listeners, geometrias, materiais e renderers em `dispose()`.
 - `CameraController` controla apenas a visualização (`WASD` pan relativo à câmera, `Q/E` rotação orbital em passos de 90°, `Scroll`/`+`/`-` zoom e `100%`/`Home` centralizar). A tecla `R` jamais altera a câmera — é exclusiva do `EditorController` para girar a peça selecionada ou a prévia (`ghost`).
 - Atalhos globais de teclado (`R`, `WASD`, `Q/E`, `Espaço`, `Esc`) passam por `isGlobalShortcutAllowed`, sendo bloqueados quando `input`, `select`, `textarea`, `combobox` ou modal (`[role="dialog"]`, configurações, vitória) detêm o foco.
 - Raycast sobre grid/equipamentos com camada de colisão interativa explícita, recalculando matrizes da câmera após pan, rotação `Q/E`, zoom e resize.

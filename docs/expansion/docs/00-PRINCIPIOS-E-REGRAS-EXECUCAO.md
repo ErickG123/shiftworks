@@ -14,7 +14,7 @@
 8. Organização: módulos por funcionalidade; `.ts` comportamento; `.html` templates quando fizer sentido; `.css` apresentação; `.model.ts` contratos; `.types.ts` aliases/unions; `.constants.ts` constantes reutilizáveis; `.config.ts` configurações; testes `.test.ts`. Sem criar arquivo para cada tipo local insignificante. Sem HTML extenso em strings TS.
 9. UI sem emojis, com ícones vetoriais, estados hover/focus/disabled, teclado funcional, contraste, tooltips; evitar aparência de dashboard empresarial. Nunca depender só de cor.
 10. Após cada lote, executar lint, typecheck, Vitest, E2E/Playwright e build conforme scripts reais; registrar exatos comandos, aprovação/falha e motivo de qualquer teste não executado. Testar via navegador quando disponível, sem alegar evidência inexistente.
-11. Atualizar specs, GDD/ADR se afetados, docs/reports/REPORT-EXP-XX-*.md e docs/audits/AUDIT-EXP-XX-*.md; regras `.agents/` e AGENTS.md somente se necessário, sem criar duplicações. O relatório deve cobrir baseline, mudanças, comportamento, testes, capturas, riscos, pendências, próximos passos e gate de aceite.
+11. Atualizar specs, GDD/ADR se afetados, docs/reports/REPORT-EXP-XX-_.md e docs/audits/AUDIT-EXP-XX-_.md; regras `.agents/` e AGENTS.md somente se necessário, sem criar duplicações. O relatório deve cobrir baseline, mudanças, comportamento, testes, capturas, riscos, pendências, próximos passos e gate de aceite.
 12. Se um pré-requisito não está atendido, registrar bloqueio e corrigir o necessário com escopo mínimo. Nunca marcar CONCLUÍDO por compilação isolada; usar PARCIAL com checklist claro quando faltarem testes ou critérios.
 
 ## Regras de produto

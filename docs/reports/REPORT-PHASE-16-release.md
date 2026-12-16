@@ -24,29 +24,29 @@ Arquivos alterados nesta fase: `docs/specifications/SPEC-008.md`, `docs/requirem
 
 ## 3. Evidências técnicas
 
-| Comando/teste | Executado? | Resultado real | Observações |
-|---|---:|---|---|
-| `npm run lint` | Sim | PASS | Exit code 0. |
-| `npm run typecheck` | Sim | PASS | `tsc --noEmit`, exit code 0. |
-| `npm test` | Sim | PASS | 21 arquivos, 86 testes aprovados; execução ~46 s. |
-| `npm run build` | Sim | PASS | Vite 8.3.8; HTML/CSS/JS gerados. JS minificado 606.54 kB, aviso informativo acima de 500 kB. |
-| `npm run test:fixtures` | Sim | PASS | L01: RESULT/30 ticks/6 peças/3 emitidos/0 rejeições/3 estrelas; L02: RESULT/65/1/6/0/3; L03: RESULT/70/6/6/0/3. |
-| `npm run manifest:update` | Sim | PASS | Renovados tamanhos/SHA-256 das 68 entradas declaradas no manifesto. |
-| `npm run test:e2e -- --workers=1 --reporter=list` | Sim | BLOCKED | Playwright listou 7 testes, mas `spawn EPERM` impediu criar o worker antes de executar qualquer caso. |
-| Browser visual, URL pública, itch iframe | Não | NOT_RUN | Não foi iniciada a aplicação; sem URL pública e sem captura real. |
-| GitHub public push / itch upload / submissão da jam | Não | BLOCKED | Repositório remoto ainda não existe; `gh auth status` informa tokens GitHub inválidos; `butler` não está instalado. Não há confirmação externa para registrar. |
+| Comando/teste                                       | Executado? | Resultado real | Observações                                                                                                                                                    |
+| --------------------------------------------------- | ---------: | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run lint`                                      |        Sim | PASS           | Exit code 0.                                                                                                                                                   |
+| `npm run typecheck`                                 |        Sim | PASS           | `tsc --noEmit`, exit code 0.                                                                                                                                   |
+| `npm test`                                          |        Sim | PASS           | 21 arquivos, 86 testes aprovados; execução ~46 s.                                                                                                              |
+| `npm run build`                                     |        Sim | PASS           | Vite 8.3.8; HTML/CSS/JS gerados. JS minificado 606.54 kB, aviso informativo acima de 500 kB.                                                                   |
+| `npm run test:fixtures`                             |        Sim | PASS           | L01: RESULT/30 ticks/6 peças/3 emitidos/0 rejeições/3 estrelas; L02: RESULT/65/1/6/0/3; L03: RESULT/70/6/6/0/3.                                                |
+| `npm run manifest:update`                           |        Sim | PASS           | Renovados tamanhos/SHA-256 das 68 entradas declaradas no manifesto.                                                                                            |
+| `npm run test:e2e -- --workers=1 --reporter=list`   |        Sim | BLOCKED        | Playwright listou 7 testes, mas `spawn EPERM` impediu criar o worker antes de executar qualquer caso.                                                          |
+| Browser visual, URL pública, itch iframe            |        Não | NOT_RUN        | Não foi iniciada a aplicação; sem URL pública e sem captura real.                                                                                              |
+| GitHub public push / itch upload / submissão da jam |        Não | BLOCKED        | Repositório remoto ainda não existe; `gh auth status` informa tokens GitHub inválidos; `butler` não está instalado. Não há confirmação externa para registrar. |
 
 ## 4. Critérios de aceite
 
-| Critério | Status | Evidência |
-|---|---|---|
-| Regras/prazo oficiais conferidos | PASS documental | Página oficial e FAQ consultados em 2026-11-18; URLs acima. |
-| Build HTML5 reproduzível e checks locais | PASS parcial | Lint, typecheck, 86 unit tests, build e fixtures passaram. |
-| Repositório de código público no GitHub | NOT_RUN | Remote ainda não criado; tokens GitHub inválidos e branch sem commits. |
-| Upload público HTML5 e player validado | NOT_RUN | Nenhuma URL pública, upload ou validação de iframe. |
-| Screenshots reais e jornada completa no browser | NOT_RUN | Não há screenshots; execução E2E bloqueada antes dos casos. |
-| Submissão à página do Game Off confirmada | NOT_RUN | Não submetida; código no GitHub, por si só, não substitui a submissão itch.io. |
-| G16 | BLOCKED | Falta URL pública jogável e confirmação da submissão — ambos exigidos pelo gate. |
+| Critério                                        | Status          | Evidência                                                                        |
+| ----------------------------------------------- | --------------- | -------------------------------------------------------------------------------- |
+| Regras/prazo oficiais conferidos                | PASS documental | Página oficial e FAQ consultados em 2026-11-18; URLs acima.                      |
+| Build HTML5 reproduzível e checks locais        | PASS parcial    | Lint, typecheck, 86 unit tests, build e fixtures passaram.                       |
+| Repositório de código público no GitHub         | NOT_RUN         | Remote ainda não criado; tokens GitHub inválidos e branch sem commits.           |
+| Upload público HTML5 e player validado          | NOT_RUN         | Nenhuma URL pública, upload ou validação de iframe.                              |
+| Screenshots reais e jornada completa no browser | NOT_RUN         | Não há screenshots; execução E2E bloqueada antes dos casos.                      |
+| Submissão à página do Game Off confirmada       | NOT_RUN         | Não submetida; código no GitHub, por si só, não substitui a submissão itch.io.   |
+| G16                                             | BLOCKED         | Falta URL pública jogável e confirmação da submissão — ambos exigidos pelo gate. |
 
 ## 5. Problemas, dúvidas e riscos
 

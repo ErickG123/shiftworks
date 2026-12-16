@@ -31,15 +31,15 @@ Home → Sandbox Editor → Run ↔ Pause → Edit/Reset
 
 ## Controle e foco
 
-| Entrada | Ação | Restrição |
-|---|---|---|
-| Clique esquerdo | Colocar/selecionar | Canvas/editor |
-| Clique direito | Remover | Só EDITING, preventDefault no canvas |
-| R | Rotacionar | Só com canvas/ferramenta ativa e sem input textual |
-| Espaço | Start/Pause/Resume | Não interferir em inputs e seletores |
-| Esc | Cancelar ferramenta/modal | Respeitar foco |
-| Wheel | Zoom ortográfico | Apenas quando pointer sobre viewport; clamp |
-| Mouse médio | Pan (P1) | Sem eixos invertidos; opcional |
+| Entrada         | Ação                      | Restrição                                          |
+| --------------- | ------------------------- | -------------------------------------------------- |
+| Clique esquerdo | Colocar/selecionar        | Canvas/editor                                      |
+| Clique direito  | Remover                   | Só EDITING, preventDefault no canvas               |
+| R               | Rotacionar                | Só com canvas/ferramenta ativa e sem input textual |
+| Espaço          | Start/Pause/Resume        | Não interferir em inputs e seletores               |
+| Esc             | Cancelar ferramenta/modal | Respeitar foco                                     |
+| Wheel           | Zoom ortográfico          | Apenas quando pointer sobre viewport; clamp        |
+| Mouse médio     | Pan (P1)                  | Sem eixos invertidos; opcional                     |
 
 ## Acessibilidade
 

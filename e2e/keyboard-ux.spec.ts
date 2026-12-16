@@ -1,11 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-async function clickGridCellAtYaw(
-  page: Page,
-  x: number,
-  y: number,
-  yawIndex = 0,
-): Promise<void> {
+async function clickGridCellAtYaw(page: Page, x: number, y: number, yawIndex = 0): Promise<void> {
   const canvas = page.locator('#factory-canvas');
   const bounds = await canvas.boundingBox();
   if (!bounds) throw new Error('Factory canvas is not visible.');
@@ -62,6 +57,9 @@ test('completes Tutorial T00 with R rotation and navigates camera with WASD/Q/E 
   // Step 4/4: Press Start to finish tutorial T00
   await page.locator('#start-simulation').click();
   await expect(page.locator('#tutorial-banner')).toBeHidden();
+  await expect(page.locator('#achievement-announcement')).toContainText(
+    'Conquista desbloqueada: Operador Certificado',
+  );
 
   // Return to EDITING via Edit Factory button
   await page.locator('#edit-simulation').click();
@@ -102,10 +100,7 @@ test('keyboard shortcuts respect focused inputs/selects/modals and keep native b
   await page.locator('[data-tool="CONVEYOR"]').click();
   await canvas.focus();
   await page.keyboard.press('Escape');
-  await expect(page.locator('[data-tool="SELECT"]')).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
+  await expect(page.locator('[data-tool="SELECT"]')).toHaveAttribute('aria-pressed', 'true');
 
   // Focusing a select control blocks Space, R, Q, E, WASD
   await page.locator('#placement-direction').focus();

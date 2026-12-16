@@ -17,19 +17,19 @@
 
 ## 3. Evidências técnicas
 
-| Comando/teste | Executado? | Resultado real | Observações |
-|---|---|---|---|
-| npm run lint | | | |
-| npm run typecheck | | | |
-| npm run test | | | |
-| npm run build | | | |
-| npm run test:e2e | | | |
-| Verificação visual/manual | | | |
+| Comando/teste             | Executado? | Resultado real | Observações |
+| ------------------------- | ---------- | -------------- | ----------- |
+| npm run lint              |            |                |             |
+| npm run typecheck         |            |                |             |
+| npm run test              |            |                |             |
+| npm run build             |            |                |             |
+| npm run test:e2e          |            |                |             |
+| Verificação visual/manual |            |                |             |
 
 ## 4. Critérios de aceite
 
 | Critério | PASS/FAIL/NOT_RUN | Evidência |
-|---|---|---|
+| -------- | ----------------- | --------- |
 
 ## 5. Problemas, dívidas e riscos
 

@@ -103,11 +103,11 @@ export class MenuDiorama {
       m0.position.set(-3.5 + t0 * 1.0, 0.52, -0.5);
     }
     if (m1) {
-      const t1 = ((time * 0.0007) + 0.33) % 1;
+      const t1 = (time * 0.0007 + 0.33) % 1;
       m1.position.set(-2.5 + t1 * 4.5, 0.43, -0.5);
     }
     if (m2) {
-      const t2 = ((time * 0.0007) + 0.66) % 1;
+      const t2 = (time * 0.0007 + 0.66) % 1;
       m2.position.set(1.5, 0.52, -0.5 + t2 * 2.0);
     }
   }

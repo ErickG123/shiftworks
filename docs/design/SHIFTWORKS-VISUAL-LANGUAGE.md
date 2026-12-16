@@ -4,6 +4,7 @@
 > Identity: Miniature Industrial Automation Factory (Dark Navy / Slate / Cobalt & Amber Accents).
 
 ## Semantic Tokens (`src/styles/main.css`)
+
 - `--bg-canvas`: `#0b1120`
 - `--bg-surface`: `#0f172a`
 - `--bg-elevated`: `#111827`

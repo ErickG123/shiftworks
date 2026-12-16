@@ -15,20 +15,20 @@ Usar release candidate no navegador com gravação de observações; explicar ap
 
 ## Formulário de registro
 
-| Campo | Preencher após sessão |
-|---|---|
-| Tester anônimo | P1/P2 |
-| Data/build/browser | |
-| L01 concluiu sozinho? | SIM/NÃO |
-| L02 concluiu sozinho? | SIM/NÃO |
-| L03 concluiu sozinho? | SIM/NÃO |
-| Tempo até primeira entrega correta | |
-| Entendeu por que processador mudou? | |
-| Pontos de confusão (com reprodução) | |
-| Maior frustração | |
-| O que foi divertido? | |
-| Bugs e severidade | |
-| Alterações propostas | |
+| Campo                               | Preencher após sessão |
+| ----------------------------------- | --------------------- |
+| Tester anônimo                      | P1/P2                 |
+| Data/build/browser                  |                       |
+| L01 concluiu sozinho?               | SIM/NÃO               |
+| L02 concluiu sozinho?               | SIM/NÃO               |
+| L03 concluiu sozinho?               | SIM/NÃO               |
+| Tempo até primeira entrega correta  |                       |
+| Entendeu por que processador mudou? |                       |
+| Pontos de confusão (com reprodução) |                       |
+| Maior frustração                    |                       |
+| O que foi divertido?                |                       |
+| Bugs e severidade                   |                       |
+| Alterações propostas                |                       |
 
 ## Decisão de balanceamento
 

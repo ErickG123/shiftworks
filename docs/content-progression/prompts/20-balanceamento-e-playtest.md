@@ -9,11 +9,10 @@
 
 Executar de ponta a ponta a fase **Balanceamento real, diversidade e experiência de jogo**, integrando os recursos à experiência jogável, sem criar sistemas paralelos ou quebrar o jogo existente.
 
-
 ## Contrato obrigatório desta execução (não omitir)
 
 1. **Ler o repositório antes de modificar**: `AGENTS.md`, `.agents/**`, GDD atual, SPECs, ADRs, auditorias e relatórios anteriores, sobretudo `REPORT-EXP-23-documentacao-release-e-consolidacao.md` e o relatório **CNT** imediatamente anterior. Se o caminho não existir, localizar o equivalente e registrar; não fingir leitura.
-2. **Mapear estado real** com evidência (`arquivo:linha`/testes/prints). O usuário relatou EXP-00..EXP-23 concluídas, 125 testes Vitest, fixtures L01–L03 e 11 E2E. Isso é uma *baseline relatada*, **não prova** que equipamentos avançados estejam acessíveis e utilizáveis no jogo. Reutilizar o que já existe antes de adicionar código.
+2. **Mapear estado real** com evidência (`arquivo:linha`/testes/prints). O usuário relatou EXP-00..EXP-23 concluídas, 125 testes Vitest, fixtures L01–L03 e 11 E2E. Isso é uma _baseline relatada_, **não prova** que equipamentos avançados estejam acessíveis e utilizáveis no jogo. Reutilizar o que já existe antes de adicionar código.
 3. **Implementar, não só analisar**, salvo bloqueador real. Não substituir o motor determinístico, não acoplar lógica a Three.js/DOM/FPS e não criar backend, engine de física ou framework UI novo sem ADR aprovado.
 4. **Governança**: seguir estrutura de `.agents/`; `.model.ts` contratos, `.types.ts` aliases/unions, `.constants.ts` constantes, `.config.ts` configs, templates `.html`, estilo `.css`, implementação `.ts`; aplicar apenas onde há benefício concreto. Atualizar regras existentes sem duplicar normas ou destruir histórico.
 5. **Compatibilidade**: PT-BR padrão + EN completo (catálogos sem texto solto), saves versionados e migráveis, campaign L01–L03 e progressão histórica preservadas. Não apagar progresso/recordes; testes de migração para dados antigos.
@@ -21,17 +20,16 @@ Executar de ponta a ponta a fase **Balanceamento real, diversidade e experiênci
 7. **Rastreabilidade**: atualizar SPECs/ADRs/GDD/roadmap e escrever relatório `docs/reports/REPORT-CNT-XX-<slug>.md` com status `CONCLUÍDO | PARCIAL | BLOQUEADO`, evidência por critério, riscos e próximo passo. Antes de avançar, validar o gate do prompt corrente.
 8. **Entrega**: manter build utilizável a cada etapa. Não declarar `CONCLUÍDO` só porque tipos, stubs ou testes de unidade passaram; demonstrar fluxo real pelo jogador quando a fase exigir UI.
 
-
 ## Fonte do pacote / contrato
 
-Leia também: `shiftworks-content-progression-prompts/docs/00-GOVERNANCA-E-GATES.md`, `01-CAMPANHA-20-FASES.md`, `02-EQUIPAMENTOS-RECEITAS.md`, `03-PROGRESSAO-CONQUISTAS-E-PONTUACAO.md`, `04-TESTES-ACEITE-E-FIXTURES.md` e `05-ARQUITETURA-E-MIGRACAO.md`. Caminhos desse pacote são *referências de implementação*, não substituem GDD/ADRs atualizados do repo. Leia o relatório `docs/reports/REPORT-CNT-19-*.md` e valide se a fase anterior foi concluída.
+Leia também: `shiftworks-content-progression-prompts/docs/00-GOVERNANCA-E-GATES.md`, `01-CAMPANHA-20-FASES.md`, `02-EQUIPAMENTOS-RECEITAS.md`, `03-PROGRESSAO-CONQUISTAS-E-PONTUACAO.md`, `04-TESTES-ACEITE-E-FIXTURES.md` e `05-ARQUITETURA-E-MIGRACAO.md`. Caminhos desse pacote são _referências de implementação_, não substituem GDD/ADRs atualizados do repo. Leia o relatório `docs/reports/REPORT-CNT-19-*.md` e valide se a fase anterior foi concluída.
 
 ## Implementação obrigatória (específica da fase)
 
 - Executar todas as 20 fixtures disponíveis e consolidar métricas: ticks, peças, custo, rej, shift count, bloqueios, tempo humano estimado e soluções alternativas.
 - Definir thresholds 1★/2★/3★ **derivados de soluções de referência**, documentando fórmula e evitando excluir soluções viáveis mais lentas.
 - Revisar se L05–L20 realmente introduzem novas decisões; remover repetição mecânica cosmeticamente diferente; propor ajustes sem quebrar IDs.
-- Fazer playtests com pelo menos duas pessoas *quando possível*, registrando observações sem alegar playtest realizado se não houver acesso. Alternativamente preparar roteiro e classificar pendência.
+- Fazer playtests com pelo menos duas pessoas _quando possível_, registrando observações sem alegar playtest realizado se não houver acesso. Alternativamente preparar roteiro e classificar pendência.
 - Verificar curva de onboarding, legibilidade do tabuleiro, descrições de receitas, tooltips, card 3D, pausa/edição, câmera, tela de vitória.
 - Elaborar `docs/reports/REPORT-CNT-20-BALANCE.md` com alterações e decisões de escopo final.
 - Separar release jam 8–10 fases estáveis de release pós-jam com 20, dependendo do tempo restante; nunca esconder fases incompletas como concluídas.

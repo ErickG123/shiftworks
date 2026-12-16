@@ -4,64 +4,64 @@
 
 ## Unidade e integração — engine e editor
 
-| ID | Área | Caso | Saída esperada |
-|---|---|---|---|
-| TC-000 | Fundação | Renderizar status da engine e fallback quando WebGL não está disponível | Estado de scaffold explícito; falha WebGL não deixa a página em branco |
-| TC-001 | Grid | Coordenadas fora dos limites | Rejeita placement, estado intacto |
-| TC-002 | Grid | Colocar em célula ocupada | CELL_OCCUPIED |
-| TC-003 | Editor | Remover fixed Source | FIXED_COMPONENT |
-| TC-004 | Editor | Rotacionar 4 vezes | Orientação original, ports compatíveis |
-| TC-005 | Portas | Porta sem vizinho compatível | Item aguarda; diagnóstico, sem teleport |
-| TC-006 | Tick | Mesma fixture N steps em 2 runs | Snapshots e eventos equivalentes |
-| TC-007 | Fluxo | Dois itens no mesmo destino | Reserva única, deterministic tie-break |
-| TC-008 | Fluxo | Destino bloqueado por 10 ticks | Item persiste e não se duplica |
-| TC-009 | Source | Bloqueio de emissão | Sequence não avança; emite mais tarde |
-| TC-010 | Source | Emissões intercaladas | BLUE/AMBER estáveis, IDs determinísticos |
-| TC-011 | Processor | BLUE com default CUT | 3 ticks process, produz CUT_PLATE |
-| TC-012 | Processor | BLUE com default PRESS | 2 ticks shift + 3 process, CUT_PLATE |
-| TC-013 | Processor | AMBER após BLUE | Nova comutação, PRESSED_BLOCK |
-| TC-014 | Processor | Saída bloqueada após process | Mantém produto pronto sem reprocessar |
-| TC-015 | Rules | Condições duplicadas | Erro de configuração; Start bloqueado |
-| TC-016 | Rules | Sem match para insumo | ITEM held, RULE_MISSING |
-| TC-017 | Diverter | A=frente, B=direita após rotação | Ports corretos, sem destino mágico |
-| TC-018 | Outputs | Tipo incorreto | Reject+1, meta não avança |
-| TC-019 | Goals | Entrega parcial | Não vence prematuramente |
-| TC-020 | Goals | Todas as metas concluídas | Uma transição para RESULT |
-| TC-021 | Session | RUNNING→PAUSED→RUNNING | Tick só aumenta em RUNNING |
-| TC-022 | Session | Edit após running | Layout/regras preservados, itens resetados |
-| TC-023 | Level | L01 referência | Goal completo dentro do limite teste |
-| TC-024 | Level | L02 referência | Goal completo com modo alternado |
-| TC-025 | Level | L03 referência | 3 CUT_PLATE A + 3 PRESSED_BLOCK B |
-| TC-026 | Storage | Bloqueio/quota/corrupção | fallback sem crash |
-| TC-027 | Inventory | Limite atingido | Não coloca peça; contagem correta |
-| TC-028 | Runtime | FPS baixo / pausa tab | No duplicate steps; engine continua determinística |
-| TC-029 | Grid/world | Centros e limites de todas as células | Transformação reversível; coordenadas externas retornam fora do grid |
-| TC-030 | Picking | Raycast com objetos decorativos próximos | Seleciona apenas collider de célula com coordenada válida |
-| TC-031 | Camera | Wheel em limites de zoom e viewport resize | Zoom fica no clamp; frustum acompanha a proporção do canvas |
-| TC-032 | Editor | Place válido, rotação N→E→S→W→N e remove | Estado muda de forma imutável; inventário decrementa e retorna ao remover |
-| TC-033 | Editor | CellOccupied, OutOfBounds, FixedComponent, InventoryExceeded e RUNNING | Cada comando é recusado com código estável e mensagem clara na UI |
-| TC-034 | Ports | Source/conveyor/output e saídas laterais do diverter | Ports adjacentes só conectam quando posição e orientação coincidem; sem cabos |
-| TC-035 | Editor UI | Toolbar por mouse, direção, ghost válido/inválido e inventário | Ferramentas e preview visíveis; portas identificadas; layout usável a 1280×720 |
-| TC-036 | Simulation | Mesmo layout e 12 ticks em duas sessões | Snapshots e eventos serializados são idênticos |
-| TC-037 | Session | Start→Pause→Resume→Edit→Reset | Modos válidos; Edit/Reset zeram runtime e preservam layout |
-| TC-038 | Events | Dois eventos criados no mesmo tick | Sequence inicia em zero e cresce pela ordem produzida |
-| TC-039 | Reservation | Propostas invertidas competem pelo mesmo destino | Mesmo vencedor por prioridade canônica; capacidade não excede um |
-| TC-040 | Level/session | Goal incompatível, coordenada duplicada e regra repetida | Layout rejeitado com erros tipados antes de iniciar a sessão |
-| TC-041 | Rendering projection | Item em slot de componente | Snapshot projeta item para célula correta sem mutar o estado do motor |
-| TC-042 | Visual | Interpolar movimentos entre snapshots | Transformação visual suavizada sem mutar snapshots nem avançar ticks |
+| ID     | Área                 | Caso                                                                    | Saída esperada                                                                 |
+| ------ | -------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| TC-000 | Fundação             | Renderizar status da engine e fallback quando WebGL não está disponível | Estado de scaffold explícito; falha WebGL não deixa a página em branco         |
+| TC-001 | Grid                 | Coordenadas fora dos limites                                            | Rejeita placement, estado intacto                                              |
+| TC-002 | Grid                 | Colocar em célula ocupada                                               | CELL_OCCUPIED                                                                  |
+| TC-003 | Editor               | Remover fixed Source                                                    | FIXED_COMPONENT                                                                |
+| TC-004 | Editor               | Rotacionar 4 vezes                                                      | Orientação original, ports compatíveis                                         |
+| TC-005 | Portas               | Porta sem vizinho compatível                                            | Item aguarda; diagnóstico, sem teleport                                        |
+| TC-006 | Tick                 | Mesma fixture N steps em 2 runs                                         | Snapshots e eventos equivalentes                                               |
+| TC-007 | Fluxo                | Dois itens no mesmo destino                                             | Reserva única, deterministic tie-break                                         |
+| TC-008 | Fluxo                | Destino bloqueado por 10 ticks                                          | Item persiste e não se duplica                                                 |
+| TC-009 | Source               | Bloqueio de emissão                                                     | Sequence não avança; emite mais tarde                                          |
+| TC-010 | Source               | Emissões intercaladas                                                   | BLUE/AMBER estáveis, IDs determinísticos                                       |
+| TC-011 | Processor            | BLUE com default CUT                                                    | 3 ticks process, produz CUT_PLATE                                              |
+| TC-012 | Processor            | BLUE com default PRESS                                                  | 2 ticks shift + 3 process, CUT_PLATE                                           |
+| TC-013 | Processor            | AMBER após BLUE                                                         | Nova comutação, PRESSED_BLOCK                                                  |
+| TC-014 | Processor            | Saída bloqueada após process                                            | Mantém produto pronto sem reprocessar                                          |
+| TC-015 | Rules                | Condições duplicadas                                                    | Erro de configuração; Start bloqueado                                          |
+| TC-016 | Rules                | Sem match para insumo                                                   | ITEM held, RULE_MISSING                                                        |
+| TC-017 | Diverter             | A=frente, B=direita após rotação                                        | Ports corretos, sem destino mágico                                             |
+| TC-018 | Outputs              | Tipo incorreto                                                          | Reject+1, meta não avança                                                      |
+| TC-019 | Goals                | Entrega parcial                                                         | Não vence prematuramente                                                       |
+| TC-020 | Goals                | Todas as metas concluídas                                               | Uma transição para RESULT                                                      |
+| TC-021 | Session              | RUNNING→PAUSED→RUNNING                                                  | Tick só aumenta em RUNNING                                                     |
+| TC-022 | Session              | Edit após running                                                       | Layout/regras preservados, itens resetados                                     |
+| TC-023 | Level                | L01 referência                                                          | Goal completo dentro do limite teste                                           |
+| TC-024 | Level                | L02 referência                                                          | Goal completo com modo alternado                                               |
+| TC-025 | Level                | L03 referência                                                          | 3 CUT_PLATE A + 3 PRESSED_BLOCK B                                              |
+| TC-026 | Storage              | Bloqueio/quota/corrupção                                                | fallback sem crash                                                             |
+| TC-027 | Inventory            | Limite atingido                                                         | Não coloca peça; contagem correta                                              |
+| TC-028 | Runtime              | FPS baixo / pausa tab                                                   | No duplicate steps; engine continua determinística                             |
+| TC-029 | Grid/world           | Centros e limites de todas as células                                   | Transformação reversível; coordenadas externas retornam fora do grid           |
+| TC-030 | Picking              | Raycast com objetos decorativos próximos                                | Seleciona apenas collider de célula com coordenada válida                      |
+| TC-031 | Camera               | Wheel em limites de zoom e viewport resize                              | Zoom fica no clamp; frustum acompanha a proporção do canvas                    |
+| TC-032 | Editor               | Place válido, rotação N→E→S→W→N e remove                                | Estado muda de forma imutável; inventário decrementa e retorna ao remover      |
+| TC-033 | Editor               | CellOccupied, OutOfBounds, FixedComponent, InventoryExceeded e RUNNING  | Cada comando é recusado com código estável e mensagem clara na UI              |
+| TC-034 | Ports                | Source/conveyor/output e saídas laterais do diverter                    | Ports adjacentes só conectam quando posição e orientação coincidem; sem cabos  |
+| TC-035 | Editor UI            | Toolbar por mouse, direção, ghost válido/inválido e inventário          | Ferramentas e preview visíveis; portas identificadas; layout usável a 1280×720 |
+| TC-036 | Simulation           | Mesmo layout e 12 ticks em duas sessões                                 | Snapshots e eventos serializados são idênticos                                 |
+| TC-037 | Session              | Start→Pause→Resume→Edit→Reset                                           | Modos válidos; Edit/Reset zeram runtime e preservam layout                     |
+| TC-038 | Events               | Dois eventos criados no mesmo tick                                      | Sequence inicia em zero e cresce pela ordem produzida                          |
+| TC-039 | Reservation          | Propostas invertidas competem pelo mesmo destino                        | Mesmo vencedor por prioridade canônica; capacidade não excede um               |
+| TC-040 | Level/session        | Goal incompatível, coordenada duplicada e regra repetida                | Layout rejeitado com erros tipados antes de iniciar a sessão                   |
+| TC-041 | Rendering projection | Item em slot de componente                                              | Snapshot projeta item para célula correta sem mutar o estado do motor          |
+| TC-042 | Visual               | Interpolar movimentos entre snapshots                                   | Transformação visual suavizada sem mutar snapshots nem avançar ticks           |
 
 ## E2E navegador
 
-| ID | Jornada | Aceite |
-|---|---|---|
-| E2E-001 | Home → L01 → placement → Start → Result | Tutorial e controle consistentes |
-| E2E-002 | L03 → regras → Start → goal | Mesma vertical slice P0 end-to-end |
-| E2E-003 | RUNNING → Pause → Edit → Reset | Sem contagem residual e UI íntegra |
-| E2E-004 | 1280×720 e 1920×1080 | HUD, toolbar e inspector visíveis |
-| E2E-005 | Navegar somente com teclado pelos painéis | Foco e labels corretos, sem Space involuntário |
-| E2E-006 | Reload com localStorage indisponível | Jogo segue funcional |
-| E2E-007 | Abrir `dist/` por servidor estático | Sem dependência do dev server |
-| E2E-008 | Clicar dentro do iframe público itch.io | Input, audio activation e resize corretos |
+| ID      | Jornada                                     | Aceite                                             |
+| ------- | ------------------------------------------- | -------------------------------------------------- |
+| E2E-001 | Home → L01 → placement → Start → Result     | Tutorial e controle consistentes                   |
+| E2E-002 | L03 → regras → Start → goal                 | Mesma vertical slice P0 end-to-end                 |
+| E2E-003 | RUNNING → Pause → Edit → Reset              | Sem contagem residual e UI íntegra                 |
+| E2E-004 | 1280×720 e 1920×1080                        | HUD, toolbar e inspector visíveis                  |
+| E2E-005 | Navegar somente com teclado pelos painéis   | Foco e labels corretos, sem Space involuntário     |
+| E2E-006 | Reload com localStorage indisponível        | Jogo segue funcional                               |
+| E2E-007 | Abrir `dist/` por servidor estático         | Sem dependência do dev server                      |
+| E2E-008 | Clicar dentro do iframe público itch.io     | Input, audio activation e resize corretos          |
 | E2E-009 | Sound starts muted → explicit enable → mute | Sem áudio antes do gesto; volume e mute acessíveis |
 
 ### Implementação E2E adicionada na Fase 08

@@ -12,46 +12,81 @@ export type GridPosition = Readonly<{ x: number; y: number }>;
 export type Item = Readonly<{ id: string; type: ItemType; sequence: number }>;
 
 type ComponentBase = Readonly<{ id: string; position: GridPosition; direction: Direction }>;
-export type SourceComponent = ComponentBase & Readonly<{
-  type: 'SOURCE'; sequence: readonly ('BLUE_BLANK' | 'AMBER_BLANK')[]; intervalTicks: number;
-}>;
+export type SourceComponent = ComponentBase &
+  Readonly<{
+    type: 'SOURCE';
+    sequence: readonly ('BLUE_BLANK' | 'AMBER_BLANK')[];
+    intervalTicks: number;
+  }>;
 export type ConveyorComponent = ComponentBase & Readonly<{ type: 'CONVEYOR' }>;
-export type ProcessorComponent = ComponentBase & Readonly<{
-  type: 'PROCESSOR'; rules: readonly ProcessorRule[]; defaultMode: MachineMode;
-}>;
-export type DiverterComponent = ComponentBase & Readonly<{
-  type: 'DIVERTER'; rules: readonly DiverterRule[];
-}>;
-export type OutputComponent = ComponentBase & Readonly<{
-  type: 'OUTPUT'; acceptedTypes: readonly ItemType[]; label: 'DOCK' | 'A' | 'B';
-}>;
-export type Component = SourceComponent | ConveyorComponent | ProcessorComponent | DiverterComponent | OutputComponent;
+export type ProcessorComponent = ComponentBase &
+  Readonly<{
+    type: 'PROCESSOR';
+    rules: readonly ProcessorRule[];
+    defaultMode: MachineMode;
+  }>;
+export type DiverterComponent = ComponentBase &
+  Readonly<{
+    type: 'DIVERTER';
+    rules: readonly DiverterRule[];
+  }>;
+export type OutputComponent = ComponentBase &
+  Readonly<{
+    type: 'OUTPUT';
+    acceptedTypes: readonly ItemType[];
+    label: 'DOCK' | 'A' | 'B';
+  }>;
+export type Component =
+  SourceComponent | ConveyorComponent | ProcessorComponent | DiverterComponent | OutputComponent;
 
 export type ProcessorRule = Readonly<{
-  when: 'BLUE_BLANK' | 'AMBER_BLANK'; then: MachineMode;
+  when: 'BLUE_BLANK' | 'AMBER_BLANK';
+  then: MachineMode;
 }>;
 export type DiverterRule = Readonly<{
-  when: 'CUT_PLATE' | 'PRESSED_BLOCK'; then: 'A' | 'B';
+  when: 'CUT_PLATE' | 'PRESSED_BLOCK';
+  then: 'A' | 'B';
 }>;
 export type Goal = Readonly<{
-  outputId: string; itemType: ItemType; quantity: number;
+  outputId: string;
+  itemType: ItemType;
+  quantity: number;
 }>;
 export type LevelDefinition = Readonly<{
-  id: string; width: number; height: number;
+  id: string;
+  width: number;
+  height: number;
   fixedComponents: readonly Component[];
   inventory: Readonly<Partial<Record<'CONVEYOR' | 'PROCESSOR' | 'DIVERTER', number>>>;
   goals: readonly Goal[];
   obstacles: readonly GridPosition[];
   referenceLayoutId: string;
-  starThresholds?: Readonly<{ twoStarMaxTicks: number; threeStarMaxTicks: number; threeStarMaxPieces: number }>;
+  starThresholds?: Readonly<{
+    twoStarMaxTicks: number;
+    threeStarMaxTicks: number;
+    threeStarMaxPieces: number;
+  }>;
 }>;
 
 export type SimulationEvent = Readonly<{
-  tick: number; sequence: number;
-  kind: 'ITEM_EMITTED' | 'ITEM_MOVED' | 'MODE_SHIFT_STARTED' | 'MODE_SHIFT_COMPLETED' |
-        'PROCESS_STARTED' | 'PROCESS_COMPLETED' | 'ROUTE_CHOSEN' | 'ITEM_DELIVERED' |
-        'ITEM_REJECTED' | 'BLOCKED' | 'RULE_MISSING' | 'GOAL_COMPLETED';
-  componentId?: string; itemId?: string; detail?: string;
+  tick: number;
+  sequence: number;
+  kind:
+    | 'ITEM_EMITTED'
+    | 'ITEM_MOVED'
+    | 'MODE_SHIFT_STARTED'
+    | 'MODE_SHIFT_COMPLETED'
+    | 'PROCESS_STARTED'
+    | 'PROCESS_COMPLETED'
+    | 'ROUTE_CHOSEN'
+    | 'ITEM_DELIVERED'
+    | 'ITEM_REJECTED'
+    | 'BLOCKED'
+    | 'RULE_MISSING'
+    | 'GOAL_COMPLETED';
+  componentId?: string;
+  itemId?: string;
+  detail?: string;
 }>;
 export type StepResult = Readonly<{ state: SimulationState; events: readonly SimulationEvent[] }>;
 export declare function step(state: SimulationState): StepResult;
@@ -63,11 +98,11 @@ export declare function step(state: SimulationState): StepResult;
 
 ```ts
 export type EditorCommand =
- | Readonly<{ kind: 'PLACE'; component: Component }>
- | Readonly<{ kind: 'REMOVE'; componentId: string }>
- | Readonly<{ kind: 'ROTATE'; componentId: string; direction: Direction }>
- | Readonly<{ kind: 'SET_PROCESSOR_RULES'; componentId: string; rules: readonly ProcessorRule[] }>
- | Readonly<{ kind: 'SET_DIVERTER_RULES'; componentId: string; rules: readonly DiverterRule[] }>;
+  | Readonly<{ kind: 'PLACE'; component: Component }>
+  | Readonly<{ kind: 'REMOVE'; componentId: string }>
+  | Readonly<{ kind: 'ROTATE'; componentId: string; direction: Direction }>
+  | Readonly<{ kind: 'SET_PROCESSOR_RULES'; componentId: string; rules: readonly ProcessorRule[] }>
+  | Readonly<{ kind: 'SET_DIVERTER_RULES'; componentId: string; rules: readonly DiverterRule[] }>;
 ```
 
 - Remover/mover fixedComponent é inválido.

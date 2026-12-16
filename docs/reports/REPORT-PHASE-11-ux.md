@@ -24,28 +24,28 @@
 
 ## 3. Evidências técnicas
 
-| Comando/teste | Executado? | Resultado real | Observações |
-|---|---:|---|---|
-| `npm run lint` | Sim | PASS | Exit code 0 após as alterações. |
-| `npm run typecheck` | Sim | PASS | Exit code 0 após as alterações. |
-| `npm test` | Sim | PASS | 19 arquivos, 82 testes aprovados. |
-| `npm run build` | Sim | PASS | Vite 8.3.8; bundle JS 599.49 kB minificado e aviso de chunk acima de 500 kB. |
-| `npx playwright test --list` | Sim | PASS | Descobriu 6 testes em 4 arquivos, incluindo E2E-004/005. Só discovery, não execução. |
-| `npm run test:e2e -- --reporter=list` | Sim | BLOQUEADO | Playwright falhou antes de iniciar testes ao criar worker: `Error: spawn EPERM`. |
-| `npm ls vite three --depth=0` | Sim | PASS | `vite@8.3.8` e `three@0.187.0` resolvidos no projeto. |
-| `npm run dev -- --version` | Sim | PASS | O script local encontrou o executável Vite e imprimiu `vite/8.3.8`. |
-| GET `http://127.0.0.1:3000/` | Sim | PASS | HTTP 200 no smoke check local; não substitui inspeção de browser. |
-| Inspeção manual / screenshots | Não | NOT_RUN | Nenhuma captura produzida; browser E2E indisponível por `spawn EPERM`. |
+| Comando/teste                         | Executado? | Resultado real | Observações                                                                          |
+| ------------------------------------- | ---------: | -------------- | ------------------------------------------------------------------------------------ |
+| `npm run lint`                        |        Sim | PASS           | Exit code 0 após as alterações.                                                      |
+| `npm run typecheck`                   |        Sim | PASS           | Exit code 0 após as alterações.                                                      |
+| `npm test`                            |        Sim | PASS           | 19 arquivos, 82 testes aprovados.                                                    |
+| `npm run build`                       |        Sim | PASS           | Vite 8.3.8; bundle JS 599.49 kB minificado e aviso de chunk acima de 500 kB.         |
+| `npx playwright test --list`          |        Sim | PASS           | Descobriu 6 testes em 4 arquivos, incluindo E2E-004/005. Só discovery, não execução. |
+| `npm run test:e2e -- --reporter=list` |        Sim | BLOQUEADO      | Playwright falhou antes de iniciar testes ao criar worker: `Error: spawn EPERM`.     |
+| `npm ls vite three --depth=0`         |        Sim | PASS           | `vite@8.3.8` e `three@0.187.0` resolvidos no projeto.                                |
+| `npm run dev -- --version`            |        Sim | PASS           | O script local encontrou o executável Vite e imprimiu `vite/8.3.8`.                  |
+| GET `http://127.0.0.1:3000/`          |        Sim | PASS           | HTTP 200 no smoke check local; não substitui inspeção de browser.                    |
+| Inspeção manual / screenshots         |        Não | NOT_RUN        | Nenhuma captura produzida; browser E2E indisponível por `spawn EPERM`.               |
 
 ## 4. Critérios de aceite
 
-| Critério | Status | Evidência |
-|---|---|---|
-| E2E-004 em 1280×720 e 1920×1080 | NOT_RUN | Implementado em `e2e/responsive-ux.spec.ts`; não foi executado. |
-| E2E-005 navegação por teclado e foco | NOT_RUN | Implementado em `e2e/keyboard-ux.spec.ts`; proteção de atalhos tem 6 testes unitários aprovados em `keyboard-shortcuts.test.ts`. |
-| Screenshots nas duas resoluções | NOT_RUN | O teste define destinos em `artifacts/ux-1280x720.png` e `artifacts/ux-1920x1080.png`; nenhum arquivo foi gerado. |
-| Hover/foco/disabled e zoom acessível | Implementado, visual NOT_RUN | CSS e controles adicionados; falta inspeção em browser real. |
-| G11 | PARTIAL | Ver decisão abaixo. |
+| Critério                             | Status                       | Evidência                                                                                                                        |
+| ------------------------------------ | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| E2E-004 em 1280×720 e 1920×1080      | NOT_RUN                      | Implementado em `e2e/responsive-ux.spec.ts`; não foi executado.                                                                  |
+| E2E-005 navegação por teclado e foco | NOT_RUN                      | Implementado em `e2e/keyboard-ux.spec.ts`; proteção de atalhos tem 6 testes unitários aprovados em `keyboard-shortcuts.test.ts`. |
+| Screenshots nas duas resoluções      | NOT_RUN                      | O teste define destinos em `artifacts/ux-1280x720.png` e `artifacts/ux-1920x1080.png`; nenhum arquivo foi gerado.                |
+| Hover/foco/disabled e zoom acessível | Implementado, visual NOT_RUN | CSS e controles adicionados; falta inspeção em browser real.                                                                     |
+| G11                                  | PARTIAL                      | Ver decisão abaixo.                                                                                                              |
 
 ## 5. Problemas, dívidas e riscos
 

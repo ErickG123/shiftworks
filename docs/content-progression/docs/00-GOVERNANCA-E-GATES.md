@@ -1,6 +1,6 @@
 # Regras de execução — SHIFTWORKS Conteúdo e Progressão 2.0
 
-**Status do pacote**: especificação e prompts para implementação futura, não código pronto. 
+**Status do pacote**: especificação e prompts para implementação futura, não código pronto.
 **Referências**: GDD atual no repo; EXP-00..EXP-23 já relatadas como concluídas pelo usuário. Preservar o histórico de `docs/`, `AGENTS.md` e `.agents/`.
 
 ## Gates mandatórios

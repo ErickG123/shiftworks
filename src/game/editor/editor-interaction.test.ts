@@ -47,9 +47,7 @@ describe('EditorController, SimulationController & Tutorial T00 integration', ()
   });
 
   it('rotates ghost orientation N->E->S->W->N with R when Conveyor tool is active and applies it to the next placement', () => {
-    const conveyorBtn = document.querySelector<HTMLButtonElement>(
-      '[data-tool="CONVEYOR"]',
-    )!;
+    const conveyorBtn = document.querySelector<HTMLButtonElement>('[data-tool="CONVEYOR"]')!;
     conveyorBtn.click();
     expect(editor.getTool()).toBe('CONVEYOR');
     expect(editor.getPlacementDirection()).toBe('E');
@@ -82,9 +80,7 @@ describe('EditorController, SimulationController & Tutorial T00 integration', ()
     expect(editor.getPlacementDirection()).toBe('S');
 
     editor.onClick({ x: 2, y: 3 });
-    const placed = editor
-      .getComponents()
-      .find((c) => c.position.x === 2 && c.position.y === 3);
+    const placed = editor.getComponents().find((c) => c.position.x === 2 && c.position.y === 3);
     expect(placed).toBeDefined();
     expect(placed?.direction).toBe('S');
   });
@@ -141,9 +137,7 @@ describe('EditorController, SimulationController & Tutorial T00 integration', ()
     const pauseBtn = document.querySelector<HTMLButtonElement>('#pause-simulation')!;
     const resumeBtn = document.querySelector<HTMLButtonElement>('#resume-simulation')!;
     const editBtn = document.querySelector<HTMLButtonElement>('#edit-simulation')!;
-    const conveyorBtn = document.querySelector<HTMLButtonElement>(
-      '[data-tool="CONVEYOR"]',
-    )!;
+    const conveyorBtn = document.querySelector<HTMLButtonElement>('[data-tool="CONVEYOR"]')!;
 
     startBtn.click();
     expect(simulation.getMode()).toBe('RUNNING');
@@ -152,17 +146,13 @@ describe('EditorController, SimulationController & Tutorial T00 integration', ()
     // Pause simulation
     pauseBtn.click();
     expect(simulation.getMode()).toBe('PAUSED');
-    expect(
-      document.querySelector<HTMLElement>('#paused-callout-banner')?.hidden,
-    ).toBe(false);
+    expect(document.querySelector<HTMLElement>('#paused-callout-banner')?.hidden).toBe(false);
     expect(conveyorBtn.disabled).toBe(true);
 
     // In PAUSED, clicking a placed component inspects it in read-only mode
     editor.onClick({ x: 1, y: 3 });
     expect(editor.getSelectedComponentId()).toBe('piece-1');
-    expect(document.querySelector('#editor-feedback')?.textContent).toContain(
-      'Editar fábrica',
-    );
+    expect(document.querySelector('#editor-feedback')?.textContent).toContain('Editar fábrica');
 
     // In PAUSED, pressing R does not rotate the piece
     document.dispatchEvent(
@@ -188,9 +178,7 @@ describe('EditorController, SimulationController & Tutorial T00 integration', ()
     expect(editor.getComponents().filter((c) => !c.isFixed)).toHaveLength(2);
     expect(editor.getState().inventory.CONVEYOR).toBe(10);
     expect(conveyorBtn.disabled).toBe(false);
-    expect(
-      document.querySelector<HTMLElement>('#paused-callout-banner')?.hidden,
-    ).toBe(true);
+    expect(document.querySelector<HTMLElement>('#paused-callout-banner')?.hidden).toBe(true);
 
     // Can immediately select Conveyor tool and place a 3rd conveyor
     conveyorBtn.click();

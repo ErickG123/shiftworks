@@ -49,9 +49,7 @@ export class I18nServiceImpl implements I18nService {
   t(key: TranslationKey | string, params?: Record<string, string | number>): string {
     const dict = DICTIONARIES[this.locale];
     const template =
-      (dict as Record<string, string>)[key] ??
-      (ptBR as Record<string, string>)[key] ??
-      key;
+      (dict as Record<string, string>)[key] ?? (ptBR as Record<string, string>)[key] ?? key;
 
     if (!params) return template;
     return template.replace(/\{(\w+)\}/g, (_, name: string) =>

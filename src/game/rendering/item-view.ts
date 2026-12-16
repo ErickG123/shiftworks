@@ -65,7 +65,12 @@ export function createItemGeometry(type: ItemType): BufferGeometry {
   }
 }
 
-type ItemMotion = { from: Readonly<{ x: number; y: number; z: number }>; to: Readonly<{ x: number; y: number; z: number }>; startedAt: number; progress: number };
+type ItemMotion = {
+  from: Readonly<{ x: number; y: number; z: number }>;
+  to: Readonly<{ x: number; y: number; z: number }>;
+  startedAt: number;
+  progress: number;
+};
 
 export type ItemProjection = Readonly<{ item: ItemInstance; position: GridCell }>;
 
@@ -73,10 +78,12 @@ export class ItemView {
   private group = new Group();
   private readonly meshes = new Map<string, Mesh>();
   private readonly motions = new Map<string, ItemMotion>();
-  private animationFrame: number | null = null;
   private paused = false;
 
-  constructor(private readonly scene: Scene, private readonly dimensions: GridDimensions) {
+  constructor(
+    private readonly scene: Scene,
+    private readonly dimensions: GridDimensions,
+  ) {
     this.group.name = 'simulation-items';
     this.scene.add(this.group);
   }
@@ -114,30 +121,46 @@ export class ItemView {
           mesh.position.set(target.x, target.y, target.z);
           this.motions.delete(item.id);
         } else {
-          this.motions.set(item.id, { from, to: target, startedAt: performance.now(), progress: 0 });
+          this.motions.set(item.id, {
+            from,
+            to: target,
+            startedAt: performance.now(),
+            progress: 0,
+          });
         }
       }
     }
     if (!this.scene.children.includes(this.group)) this.scene.add(this.group);
-    if (!animate) this.stopAnimation();
-    else this.scheduleAnimation();
+    if (!animate) this.motions.clear();
+  }
+
+  animate(now: number): void {
+    if (this.paused) return;
+    for (const [id, motion] of this.motions) {
+      const mesh = this.meshes.get(id);
+      if (!mesh) {
+        this.motions.delete(id);
+        continue;
+      }
+      motion.progress = Math.min(1, (now - motion.startedAt) / ITEM_TRAVEL_MS);
+      const position = interpolatePosition(motion.from, motion.to, motion.progress);
+      mesh.position.set(position.x, position.y, position.z);
+      if (motion.progress >= 1) this.motions.delete(id);
+    }
   }
 
   pause(): void {
     this.paused = true;
-    if (this.animationFrame !== null) cancelAnimationFrame(this.animationFrame);
-    this.animationFrame = null;
   }
 
   resume(): void {
     this.paused = false;
     const now = performance.now();
-    for (const motion of this.motions.values()) motion.startedAt = now - motion.progress * ITEM_TRAVEL_MS;
-    this.scheduleAnimation();
+    for (const motion of this.motions.values())
+      motion.startedAt = now - motion.progress * ITEM_TRAVEL_MS;
   }
 
   dispose(): void {
-    this.stopAnimation();
     for (const mesh of this.meshes.values()) this.disposeMesh(mesh);
     this.meshes.clear();
     this.motions.clear();
@@ -147,36 +170,19 @@ export class ItemView {
   private createMesh(item: ItemInstance): Mesh {
     const color = ITEM_COLORS[item.type];
     const geometry = createItemGeometry(item.type);
-    const material = new MeshStandardMaterial({ color, roughness: 0.36, metalness: 0.08, emissive: color, emissiveIntensity: 0.08 });
+    const material = new MeshStandardMaterial({
+      color,
+      roughness: 0.36,
+      metalness: 0.08,
+      emissive: color,
+      emissiveIntensity: 0.08,
+    });
     const mesh = new Mesh(geometry, material);
     mesh.name = `item-${item.id}`;
     mesh.castShadow = true;
     mesh.userData['itemId'] = item.id;
     mesh.userData['itemType'] = item.type;
     return mesh;
-  }
-
-  private scheduleAnimation(): void {
-    if (this.paused || this.animationFrame !== null || this.motions.size === 0) return;
-    const animate = (now: number): void => {
-      this.animationFrame = null;
-      for (const [id, motion] of this.motions) {
-        const mesh = this.meshes.get(id);
-        if (!mesh) { this.motions.delete(id); continue; }
-        motion.progress = Math.min(1, (now - motion.startedAt) / ITEM_TRAVEL_MS);
-        const position = interpolatePosition(motion.from, motion.to, motion.progress);
-        mesh.position.set(position.x, position.y, position.z);
-        if (motion.progress >= 1) this.motions.delete(id);
-      }
-      if (this.motions.size > 0 && !this.paused) this.animationFrame = requestAnimationFrame(animate);
-    };
-    this.animationFrame = requestAnimationFrame(animate);
-  }
-
-  private stopAnimation(): void {
-    if (this.animationFrame !== null) cancelAnimationFrame(this.animationFrame);
-    this.animationFrame = null;
-    this.motions.clear();
   }
 
   private disposeMesh(mesh: Mesh): void {

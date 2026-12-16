@@ -14,10 +14,7 @@ export interface CatalogViewCallbacks {
   readonly getCompletedLevels: () => readonly string[];
   readonly getCollectedItems: () => Readonly<Record<string, number>>;
   readonly onBack: () => void;
-  readonly onOpen3DPreview: (
-    type: EditableComponentType,
-    invoker?: HTMLElement | null,
-  ) => void;
+  readonly onOpen3DPreview: (type: EditableComponentType, invoker?: HTMLElement | null) => void;
   readonly mountHtml: (container: HTMLElement, rawHtml: string) => void;
   readonly applyDataI18n: (root: HTMLElement) => void;
 }

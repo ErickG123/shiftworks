@@ -5,12 +5,7 @@ import type { LevelBestResult } from './level-scoring.model';
 import type { SourceSequenceMode } from './sandbox-level.model';
 
 export type BuildTransactionKind =
-  | 'PLACE_SINGLE'
-  | 'PLACE_DRAG_PATH'
-  | 'REMOVE'
-  | 'ROTATE'
-  | 'SET_RULES'
-  | 'APPLY_BLUEPRINT';
+  'PLACE_SINGLE' | 'PLACE_DRAG_PATH' | 'REMOVE' | 'ROTATE' | 'SET_RULES' | 'APPLY_BLUEPRINT';
 
 export type BuildTransaction = Readonly<{
   id: string;
@@ -80,7 +75,12 @@ export type AchievementId =
   | 'ZERO_REJECTIONS_WIN'
   | 'THREE_STAR_MASTER'
   | 'SHIFT_AUTOMATION'
-  | 'TUTORIAL_GRADUATE';
+  | 'TUTORIAL_GRADUATE'
+  | 'SECTOR_01_COMPLETE'
+  | 'SECTOR_02_COMPLETE'
+  | 'SECTOR_03_COMPLETE'
+  | 'SECTOR_04_COMPLETE'
+  | 'SECTOR_05_COMPLETE';
 
 export type AchievementDefinition = Readonly<{
   id: AchievementId;
@@ -177,9 +177,7 @@ export function extractBlueprintFromComponents(
   name: string,
   components: readonly Component[],
 ): FactoryBlueprint {
-  const editable = components.filter(
-    (c): c is Exclude<Component, { isFixed: true }> => !c.isFixed,
-  );
+  const editable = components.filter((c): c is Exclude<Component, { isFixed: true }> => !c.isFixed);
   if (editable.length === 0) {
     return Object.freeze({ id, name, version: 1, components: Object.freeze([]) });
   }

@@ -26,10 +26,7 @@ const BLOCKED_CONTAINER_SELECTOR = [
 
 function isButtonActivationKey(event: KeyboardEvent): boolean {
   return (
-    event.code === 'Space' ||
-    event.key === ' ' ||
-    event.code === 'Enter' ||
-    event.key === 'Enter'
+    event.code === 'Space' || event.key === ' ' || event.code === 'Enter' || event.key === 'Enter'
   );
 }
 

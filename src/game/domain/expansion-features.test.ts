@@ -4,29 +4,39 @@ import {
   evaluateSimulationAchievements,
   mergeAchievements,
 } from './achievements.model';
-import {
-  computeEfficiencySnapshot,
-  detectBottlenecks,
-} from './diagnostics-efficiency.model';
-import {
-  EQUIPMENT_CATALOG,
-  getEquipmentCatalogEntry,
-} from './equipment-catalog.model';
+import { computeEfficiencySnapshot, detectBottlenecks } from './diagnostics-efficiency.model';
+import { EQUIPMENT_CATALOG, getEquipmentCatalogEntry } from './equipment-catalog.model';
 import { getLevel } from './level-catalog.model';
 import { createSimulationState, startSession } from './session.model';
 import { runLevelReference } from '../simulation/reference-runner';
+import { CAMPAIGN_SECTORS_V2 } from './campaign-levels.model';
 
 describe('Equipment Catalog, Achievements & Efficiency Models (EXP-06/07/08/11)', () => {
-  it('exposes complete metadata for all 5 core equipment types', () => {
+  it('exposes complete metadata for all 8 editable equipment and both fixed types', () => {
     expect(EQUIPMENT_CATALOG.map((e) => e.id)).toEqual([
       'SOURCE',
       'CONVEYOR',
       'PROCESSOR',
       'DIVERTER',
       'OUTPUT',
+      'BUFFER',
+      'SENSOR',
+      'SPLITTER',
+      'MERGER',
+      'ASSEMBLER',
     ]);
     expect(getEquipmentCatalogEntry('PROCESSOR')?.unlockLevelId).toBe('L02');
     expect(getEquipmentCatalogEntry('DIVERTER')?.unlockLevelId).toBe('L03');
+    expect(getEquipmentCatalogEntry('BUFFER')?.unlockLevelId).toBe('L05');
+    expect(getEquipmentCatalogEntry('SENSOR')?.unlockLevelId).toBe('L09');
+    expect(getEquipmentCatalogEntry('SPLITTER')?.unlockLevelId).toBe('L10');
+    expect(getEquipmentCatalogEntry('MERGER')?.unlockLevelId).toBe('L11');
+    expect(getEquipmentCatalogEntry('ASSEMBLER')?.unlockLevelId).toBe('L14');
+    expect(
+      EQUIPMENT_CATALOG.every(
+        (entry) => entry.summaryKey && entry.usageKey && entry.portsSummaryKey,
+      ),
+    ).toBe(true);
   });
 
   it('awards achievements strictly on verified simulation completion and stays idempotent', () => {
@@ -50,6 +60,29 @@ describe('Equipment Catalog, Achievements & Efficiency Models (EXP-06/07/08/11)'
     expect(running.ok).toBe(true);
     if (running.ok) {
       expect(evaluateSimulationAchievements(running.state, 'L02', 0, [])).toEqual([]);
+    }
+  });
+
+  it('awards sector achievements only after the final verified result in each sector', () => {
+    for (const [index, sector] of CAMPAIGN_SECTORS_V2.entries()) {
+      const finalLevelId = sector.levelIds.at(-1)!;
+      const finalLevel = getLevel(finalLevelId)!;
+      const result = runLevelReference(finalLevel);
+      const completedBeforeFinal = sector.levelIds.slice(0, -1);
+      const earned = evaluateSimulationAchievements(
+        result,
+        finalLevelId,
+        3,
+        [],
+        completedBeforeFinal,
+      );
+
+      expect(earned).toContain(`SECTOR_0${index + 1}_COMPLETE`);
+      expect(
+        evaluateSimulationAchievements(result, finalLevelId, 3, [], []).some((id) =>
+          id.startsWith('SECTOR_'),
+        ),
+      ).toBe(false);
     }
   });
 

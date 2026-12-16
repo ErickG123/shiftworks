@@ -35,6 +35,23 @@
 7. Salvar `docs/reports/REPORT-PHASE-XX-*.md`, seguindo `docs/templates/PHASE-REPORT-TEMPLATE.md`.
 8. Abrir pendências com IDs e severidade; não ocultar regressões; se gate falhar, **não avançar**.
 
+## Evidência de jogabilidade E2E
+
+- Fixtures determinísticas validam o motor, mas não substituem uma jornada de jogador no navegador.
+- Para auditar campanha, execute referências por cliques, teclado, inspetores e controles visíveis, respeitando desbloqueios reais. Nunca injete estado do motor ou saves para forçar progresso.
+- Uma fase/equipamento só conta como integrado ao jogador quando disponibilidade/inventário, posicionamento, orientação, configuração visual, operação e renderização estiverem cobertos por evidência de UI/E2E.
+- Registrar screenshots/traces reais e distinguir testes de DOM, fixtures puras, execução no navegador e inspeção visual.
+- Antes do gate de RC, executar a suíte Playwright contra o artefato compilado (`npm run build` e `PLAYWRIGHT_SERVE_BUILD=1 npm run test:e2e`; em PowerShell: `$env:PLAYWRIGHT_SERVE_BUILD='1'; npm run test:e2e`) e registrar separadamente o resultado do servidor de desenvolvimento.
+- Manter formatação global em lote separado de mudanças funcionais; rodar `npm run format:check` após documentação ou código e revisar o diff do lote.
+
+## Auditoria de stack e desempenho
+
+- Atualizar dependências dentro das faixas declaradas somente após verificar compatibilidade e repetir os gates; nunca usar atualização forçada sem ADR e diagnóstico específico.
+- Avaliar bundles pelo tamanho bruto **e** comprimido e pela função do código antes de adicionar divisão dinâmica ou limites para ocultar avisos.
+- O `SceneManager` é dono do loop principal de renderização; interpolações da cena principal devem usar seu callback. O preview 3D isolado pode manter renderer e loop próprios enquanto estiver aberto, conforme ADR-0009, e deve liberar recursos em `dispose()`.
+- Registrar medições do navegador separadas dos resultados do motor determinístico; FPS/GPU não são evidência de semântica da simulação.
+- Refatorar controladores extensos por fronteiras observáveis de responsabilidade, mantendo os módulos de domínio puros e sem alterar determinismo ou saves.
+
 ## Ordem de trabalho
 
 `prompts/00-baseline.md` até `prompts/16-release.md`, respeitando dependências. `prompts/17-postjam.md` é opcional **após** publicação. Um prompt completo por execução; o próximo relê o anterior.

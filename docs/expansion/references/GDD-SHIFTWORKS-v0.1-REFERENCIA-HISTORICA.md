@@ -17,23 +17,23 @@ O jogador monta esteiras e equipamentos, define regras simples do tipo **SE cond
 
 **Promessa da primeira versão:** construir uma linha produtiva para dois produtos usando a mesma máquina, configurar suas regras e vê-la funcionar autonomamente até completar um pedido.
 
-**Princípio de escopo:** o jogo precisa ser *divertido e publicável* em 13 dias, não um simulador industrial abrangente. Não existe backend, multiplayer, economia complexa, física realista nem modelos externos obrigatórios.
+**Princípio de escopo:** o jogo precisa ser _divertido e publicável_ em 13 dias, não um simulador industrial abrangente. Não existe backend, multiplayer, economia complexa, física realista nem modelos externos obrigatórios.
 
 ## 2. Ficha do projeto
 
-| Item | Definição |
-|---|---|
-| Gênero | Automation puzzle / miniature factory builder |
-| Público | Jogadores que gostam de lógica, construção e otimização |
-| Plataforma | Navegador desktop; build HTML5 para itch.io |
-| Câmera | Ortográfica, isométrica, rotação da câmera bloqueada no MVP |
-| Mundo | Grades pequenas (base: 8×8); grade variável por fase se necessário |
-| Sessões | 3–8 minutos por fase; Sandbox sem limite |
-| Input | Mouse + teclado |
-| Stack | Vite, TypeScript, Three.js, CSS e Web Audio API; GSAP opcional |
-| Rede | Offline após carregamento, sem servidor de gameplay |
-| Arte | Geometria procedural, materiais planos, sombras leves, emissivos e animações |
-| Idiomas | Inglês como idioma de publicação; PT-BR opcional se não comprometer prazo |
+| Item       | Definição                                                                    |
+| ---------- | ---------------------------------------------------------------------------- |
+| Gênero     | Automation puzzle / miniature factory builder                                |
+| Público    | Jogadores que gostam de lógica, construção e otimização                      |
+| Plataforma | Navegador desktop; build HTML5 para itch.io                                  |
+| Câmera     | Ortográfica, isométrica, rotação da câmera bloqueada no MVP                  |
+| Mundo      | Grades pequenas (base: 8×8); grade variável por fase se necessário           |
+| Sessões    | 3–8 minutos por fase; Sandbox sem limite                                     |
+| Input      | Mouse + teclado                                                              |
+| Stack      | Vite, TypeScript, Three.js, CSS e Web Audio API; GSAP opcional               |
+| Rede       | Offline após carregamento, sem servidor de gameplay                          |
+| Arte       | Geometria procedural, materiais planos, sombras leves, emissivos e animações |
+| Idiomas    | Inglês como idioma de publicação; PT-BR opcional se não comprometer prazo    |
 
 ## 3. Conexão com o tema SHIFT
 
@@ -77,14 +77,14 @@ Mesmo motor de simulação e editor, mas sem pedido obrigatório, inventário de
 
 ## 6. Componentes da fábrica
 
-| Componente | Papel | Configuração MVP | Regra de ocupação |
-|---|---|---|---|
-| Source | Emite material bruto, conforme sequência predefinida da fase | Não editável no desafio; duas opções no Sandbox | 1 célula, fixa |
-| Conveyor | Move itens para a célula seguinte | Orientação N/E/S/W | 1 célula |
-| SHIFT Processor | Transforma matéria-prima em produto conforme modo | `blue → CUT`; `amber → PRESS` configurável em duas linhas visuais | 1 célula |
-| Smart Diverter | Encaminha produtos a duas saídas possíveis | `plate → A`; `block → B` | 1 célula |
-| Output A/B | Conta entregas de produto correto | Destino da fase, não editável | 1 célula, fixo |
-| Inspector / Sensor | No MVP é um indicador integrado à entrada da máquina; sensor independente é pós-jam | Mostra leitura e causa da decisão | Não ocupa célula independente |
+| Componente         | Papel                                                                               | Configuração MVP                                                  | Regra de ocupação             |
+| ------------------ | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------- |
+| Source             | Emite material bruto, conforme sequência predefinida da fase                        | Não editável no desafio; duas opções no Sandbox                   | 1 célula, fixa                |
+| Conveyor           | Move itens para a célula seguinte                                                   | Orientação N/E/S/W                                                | 1 célula                      |
+| SHIFT Processor    | Transforma matéria-prima em produto conforme modo                                   | `blue → CUT`; `amber → PRESS` configurável em duas linhas visuais | 1 célula                      |
+| Smart Diverter     | Encaminha produtos a duas saídas possíveis                                          | `plate → A`; `block → B`                                          | 1 célula                      |
+| Output A/B         | Conta entregas de produto correto                                                   | Destino da fase, não editável                                     | 1 célula, fixo                |
+| Inspector / Sensor | No MVP é um indicador integrado à entrada da máquina; sensor independente é pós-jam | Mostra leitura e causa da decisão                                 | Não ocupa célula independente |
 
 **Observação de escopo:** sensor remoto, cabos de sinal, braços robóticos, splitters com buffers complexos e múltiplas receitas em cadeia ficam fora da versão da jam. O visual da máquina terá sensores, mas a lógica inicialmente se baseia no item que está entrando nela, eliminando disputas por sinais.
 
@@ -99,10 +99,10 @@ Mesmo motor de simulação e editor, mas sem pedido obrigatório, inventário de
 
 ## 7. Itens e receitas do MVP
 
-| Entrada | Operação | Saída | Duração base de processamento |
-|---|---|---|---|
-| Blue Blank (bloco azul) | CUT | Cut Plate (placa) | 3 ticks |
-| Amber Blank (bloco âmbar) | PRESS | Pressed Block (bloco compacto) | 3 ticks |
+| Entrada                   | Operação | Saída                          | Duração base de processamento |
+| ------------------------- | -------- | ------------------------------ | ----------------------------- |
+| Blue Blank (bloco azul)   | CUT      | Cut Plate (placa)              | 3 ticks                       |
+| Amber Blank (bloco âmbar) | PRESS    | Pressed Block (bloco compacto) | 3 ticks                       |
 
 - **Troca de modo:** 2 ticks, apenas quando o modo necessário difere do modo atual.
 - **Tick de lógica:** 250 ms em velocidade 1×.
@@ -155,7 +155,7 @@ A ação **Edit** durante ou após a execução interrompe e reinicia a simulaç
 
 ### Bloqueios e diagnóstico
 
-Se não houver movimentação, processamento nem emissão possível por um número configurável de ticks e o objetivo estiver incompleto, mostrar aviso de *possível deadlock*. Não terminar a fase automaticamente: jogador pode pausar e editar.
+Se não houver movimentação, processamento nem emissão possível por um número configurável de ticks e o objetivo estiver incompleto, mostrar aviso de _possível deadlock_. Não terminar a fase automaticamente: jogador pode pausar e editar.
 
 ## 9. Construção e controles
 
@@ -172,16 +172,16 @@ Se não houver movimentação, processamento nem emissão possível por um núme
 
 ### Comandos desktop
 
-| Ação | Entrada |
-|---|---|
-| Colocar / selecionar | Clique esquerdo |
-| Remover | Clique direito no modo de edição |
-| Rotacionar peça selecionada | R |
-| Iniciar / pausar | Espaço, quando foco não estiver em input |
-| Cancelar ferramenta | Esc |
-| Zoom | Roda do mouse |
-| Alternar ferramenta | Clique na toolbar |
-| Reiniciar tentativa | Botão Reiniciar |
+| Ação                        | Entrada                                  |
+| --------------------------- | ---------------------------------------- |
+| Colocar / selecionar        | Clique esquerdo                          |
+| Remover                     | Clique direito no modo de edição         |
+| Rotacionar peça selecionada | R                                        |
+| Iniciar / pausar            | Espaço, quando foco não estiver em input |
+| Cancelar ferramenta         | Esc                                      |
+| Zoom                        | Roda do mouse                            |
+| Alternar ferramenta         | Clique na toolbar                        |
+| Reiniciar tentativa         | Botão Reiniciar                          |
 
 Câmera ortográfica em 45° de azimute e inclinação aproximada de 35°; pan opcional por botão do meio, com direções intuitivas e sem inversão; clamp de zoom. Rotação livre da câmera não é essencial e fica fora do MVP.
 
@@ -197,13 +197,13 @@ Câmera ortográfica em 45° de azimute e inclinação aproximada de 35°; pan o
 
 Três fases fechadas são obrigatórias; quarta e quinta apenas se houver tempo.
 
-| Fase | Nome | Lição | Pedido / restrição |
-|---|---|---|---|
-| 01 | First Line | Posicionamento e direção de esteiras | Levar 3 Blue Blanks ao destino por rota simples; sem processador (tutorial de transporte) |
-| 02 | One Machine, Two Jobs | Programar o SHIFT Processor | Transformar 3 Blue Blanks em Cut Plates e 3 Amber Blanks em Pressed Blocks; fonte alterna tipos; saídas próximas, pré-conectadas para focar na lógica |
-| 03 | Smart Routing | Integrar processamento e desviador | Entregar 3 plates em A e 3 blocks em B; terreno 8×8, limite de esteiras e um único processador |
-| 04 (extra) | Tight Space | Otimização espacial | Mesmo pedido, obstáculos e orçamento reduzido |
-| 05 (extra) | Rush Order | Mudança de demanda | Quantidades desiguais e objetivo adicional de ciclos |
+| Fase       | Nome                  | Lição                                | Pedido / restrição                                                                                                                                    |
+| ---------- | --------------------- | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 01         | First Line            | Posicionamento e direção de esteiras | Levar 3 Blue Blanks ao destino por rota simples; sem processador (tutorial de transporte)                                                             |
+| 02         | One Machine, Two Jobs | Programar o SHIFT Processor          | Transformar 3 Blue Blanks em Cut Plates e 3 Amber Blanks em Pressed Blocks; fonte alterna tipos; saídas próximas, pré-conectadas para focar na lógica |
+| 03         | Smart Routing         | Integrar processamento e desviador   | Entregar 3 plates em A e 3 blocks em B; terreno 8×8, limite de esteiras e um único processador                                                        |
+| 04 (extra) | Tight Space           | Otimização espacial                  | Mesmo pedido, obstáculos e orçamento reduzido                                                                                                         |
+| 05 (extra) | Rush Order            | Mudança de demanda                   | Quantidades desiguais e objetivo adicional de ciclos                                                                                                  |
 
 **Atenção de consistência:** a Fase 01 usa um `Receiving Dock` que aceita matéria-prima bruta. As Fases 02–05 usam outputs para produtos processados. O motor trata ambos como `Output` configurado por tipo permitido.
 
@@ -305,8 +305,14 @@ type MachineMode = 'CUT' | 'PRESS';
 type Direction = 'N' | 'E' | 'S' | 'W';
 type GameMode = 'EDITING' | 'RUNNING' | 'PAUSED' | 'RESULT';
 
-interface GridPosition { x: number; y: number; }
-interface ItemModel { id: string; type: ItemType; }
+interface GridPosition {
+  x: number;
+  y: number;
+}
+interface ItemModel {
+  id: string;
+  type: ItemType;
+}
 interface ComponentModel {
   id: string;
   type: 'SOURCE' | 'CONVEYOR' | 'PROCESSOR' | 'DIVERTER' | 'OUTPUT';
@@ -395,27 +401,27 @@ Protótipo aprovado quando um jogador sem instrução verbal consegue:
 
 ## 17. Riscos e mitigação
 
-| Risco | Impacto | Mitigação |
-|---|---|---|
-| Simulação com bugs de colisão e duplicação | Crítico | Motor separado, ticks determinísticos, testes automatizados |
-| Visual bonito, mas mecânica não divertida | Alto | Primeira fase jogável antes de polimento |
-| Editor de regras complexo demais | Alto | Somente duas regras e seletores pré-definidos |
-| 3D difícil de selecionar | Alto | Câmera fixa, raycasting por célula, ghost e highlights |
-| Escopo de Sandbox crescendo | Alto | Reusar motor e cenário, nenhuma ferramenta exclusiva |
-| Efeitos consumindo FPS | Médio | Instancing se necessário, poucas luzes e sombras controladas |
-| Publicação atrasada | Crítico | Build testado no itch.io antes do último dia |
-| Uso de conteúdo externo com licença inadequada | Médio | Geometria procedural e áudio original; registrar licenças |
+| Risco                                          | Impacto | Mitigação                                                    |
+| ---------------------------------------------- | ------- | ------------------------------------------------------------ |
+| Simulação com bugs de colisão e duplicação     | Crítico | Motor separado, ticks determinísticos, testes automatizados  |
+| Visual bonito, mas mecânica não divertida      | Alto    | Primeira fase jogável antes de polimento                     |
+| Editor de regras complexo demais               | Alto    | Somente duas regras e seletores pré-definidos                |
+| 3D difícil de selecionar                       | Alto    | Câmera fixa, raycasting por célula, ghost e highlights       |
+| Escopo de Sandbox crescendo                    | Alto    | Reusar motor e cenário, nenhuma ferramenta exclusiva         |
+| Efeitos consumindo FPS                         | Médio   | Instancing se necessário, poucas luzes e sombras controladas |
+| Publicação atrasada                            | Crítico | Build testado no itch.io antes do último dia                 |
+| Uso de conteúdo externo com licença inadequada | Médio   | Geometria procedural e áudio original; registrar licenças    |
 
 ## 18. Cronograma de 18 a 30 de novembro
 
-| Datas | Entregável | Gate de saída |
-|---|---|---|
-| 18–19/11 | Projeto, grid, câmera, seleção e posicionamento | Construir e rotacionar esteiras é possível |
-| 20–22/11 | Movimento determinístico, processor, receita, shift de modo | Produzir plate e block sem intervenção manual |
-| 23–25/11 | Diverter, regras, HUD, condições de vitória, 3 fases | Uma pessoa externa consegue completar fase 03 |
-| 26–27/11 | Sandbox simples, tutoriais, mensagens e animações | Os dois modos usam o mesmo motor |
-| 28–29/11 | Polimento, áudio, equilíbrio e testes de regressão | Jogo estável no navegador e em build de produção |
-| 30/11 | Publicação, README, screenshots, playtest e envio | Submissão concluída com margem antes do prazo |
+| Datas    | Entregável                                                  | Gate de saída                                    |
+| -------- | ----------------------------------------------------------- | ------------------------------------------------ |
+| 18–19/11 | Projeto, grid, câmera, seleção e posicionamento             | Construir e rotacionar esteiras é possível       |
+| 20–22/11 | Movimento determinístico, processor, receita, shift de modo | Produzir plate e block sem intervenção manual    |
+| 23–25/11 | Diverter, regras, HUD, condições de vitória, 3 fases        | Uma pessoa externa consegue completar fase 03    |
+| 26–27/11 | Sandbox simples, tutoriais, mensagens e animações           | Os dois modos usam o mesmo motor                 |
+| 28–29/11 | Polimento, áudio, equilíbrio e testes de regressão          | Jogo estável no navegador e em build de produção |
+| 30/11    | Publicação, README, screenshots, playtest e envio           | Submissão concluída com margem antes do prazo    |
 
 **Cut rule:** se a fase 03 e a publicação estiverem em risco em 26/11, congelar features, eliminar Sandbox se preciso e concentrar no jogo de três níveis. Se o prazo apertar muito, manter fase única completa e pulir fluxo/UX.
 

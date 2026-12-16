@@ -6,48 +6,48 @@
 
 ## Requisitos funcionais
 
-| ID | Prioridade | Requisito verificável | SPEC |
-|---|---|---|---|
-| RF-001 | P0 | Exibir grid 8×8 com câmera isométrica, seleção de célula e zoom limitado | 001 |
-| RF-002 | P0 | Colocar/remover/rotacionar peças apenas em edição e células válidas | 001 |
-| RF-003 | P0 | Conectar automaticamente portas direcionais adjacentes válidas | 001 |
-| RF-004 | P0 | Executar simulação em ticks independentes de FPS | 002 |
-| RF-005 | P0 | Transportar itens com capacidade 1 por componente e backpressure | 002 |
-| RF-006 | P0 | Source emitir sequência e aguardar quando bloqueado | 002 |
-| RF-007 | P0 | Processor alternar CUT/PRESS com custo e receita correta | 003 |
-| RF-008 | P0 | Configurar até duas regras tipadas por Processor/Diverter, com validação | 003 |
-| RF-009 | P0 | Diverter rotear para portas A/B por tipo e Output aceitar/rejeitar | 003 |
-| RF-010 | P0 | Mostrar objetivos, ciclos, diagnósticos e vitória automática | 004,005 |
-| RF-011 | P0 | Start, Pause, Reset e Edit com transições de estados definidas | 002,005 |
-| RF-012 | P0 | Completar vertical slice `3 plates + 3 blocks` sem intervenção | 004 |
-| RF-013 | P1 | Oferecer três fases com onboarding incremental e seleção | 004 |
-| RF-014 | P1 | Exibir resultados e estrelas calibradas com soluções referência | 004 |
-| RF-015 | P1 | Apresentar feedback procedural de modo, transporte, erro e entrega | 006 |
-| RF-016 | P1 | Oferecer interface legível e controles de teclado, volume e ajuda | 005,006 |
-| RF-017 | P1 | Oferecer Sandbox com componentes ilimitados e exemplos | 007 |
-| RF-018 | P1 | Salvar progresso e preferências localmente sem bloquear gameplay | 007 |
-| RF-019 | P1 | Publicar build web estática e documentação de jogo/licenças | 008 |
-| RF-020 | P2 | Salvar/carregar layout versionado do Sandbox e 2× speed | 007 |
-| RF-021 | POST | Ampliar receitas, editor de regras e sistemas produtivos | 009 |
+| ID     | Prioridade | Requisito verificável                                                    | SPEC    |
+| ------ | ---------- | ------------------------------------------------------------------------ | ------- |
+| RF-001 | P0         | Exibir grid 8×8 com câmera isométrica, seleção de célula e zoom limitado | 001     |
+| RF-002 | P0         | Colocar/remover/rotacionar peças apenas em edição e células válidas      | 001     |
+| RF-003 | P0         | Conectar automaticamente portas direcionais adjacentes válidas           | 001     |
+| RF-004 | P0         | Executar simulação em ticks independentes de FPS                         | 002     |
+| RF-005 | P0         | Transportar itens com capacidade 1 por componente e backpressure         | 002     |
+| RF-006 | P0         | Source emitir sequência e aguardar quando bloqueado                      | 002     |
+| RF-007 | P0         | Processor alternar CUT/PRESS com custo e receita correta                 | 003     |
+| RF-008 | P0         | Configurar até duas regras tipadas por Processor/Diverter, com validação | 003     |
+| RF-009 | P0         | Diverter rotear para portas A/B por tipo e Output aceitar/rejeitar       | 003     |
+| RF-010 | P0         | Mostrar objetivos, ciclos, diagnósticos e vitória automática             | 004,005 |
+| RF-011 | P0         | Start, Pause, Reset e Edit com transições de estados definidas           | 002,005 |
+| RF-012 | P0         | Completar vertical slice `3 plates + 3 blocks` sem intervenção           | 004     |
+| RF-013 | P1         | Oferecer três fases com onboarding incremental e seleção                 | 004     |
+| RF-014 | P1         | Exibir resultados e estrelas calibradas com soluções referência          | 004     |
+| RF-015 | P1         | Apresentar feedback procedural de modo, transporte, erro e entrega       | 006     |
+| RF-016 | P1         | Oferecer interface legível e controles de teclado, volume e ajuda        | 005,006 |
+| RF-017 | P1         | Oferecer Sandbox com componentes ilimitados e exemplos                   | 007     |
+| RF-018 | P1         | Salvar progresso e preferências localmente sem bloquear gameplay         | 007     |
+| RF-019 | P1         | Publicar build web estática e documentação de jogo/licenças              | 008     |
+| RF-020 | P2         | Salvar/carregar layout versionado do Sandbox e 2× speed                  | 007     |
+| RF-021 | POST       | Ampliar receitas, editor de regras e sistemas produtivos                 | 009     |
 
 ## Requisitos não funcionais
 
-| ID | Prioridade | Requisito verificável |
-|---|---|---|
-| RNF-001 | P0 | Determinismo por snapshot + comandos + ticks, evento reproduzível |
-| RNF-002 | P0 | Domínio/simulação sem import de Three.js, DOM, timers ou APIs de rede |
-| RNF-003 | P0 | TypeScript `strict`, sem `any` no domínio e models tipados |
-| RNF-004 | P0 | Lint, typecheck, tests e build executáveis local e CI |
-| RNF-005 | P0 | Sem item duplicado/perdido e capacidade sempre respeitada |
-| RNF-006 | P0 | Fluxo central operável em Chrome/Edge desktop modernos |
-| RNF-007 | P1 | Interface legível a 1280×720 e 1920×1080, sem overlays truncados |
-| RNF-008 | P1 | Estado não comunicado só por cor; navegação por teclado em painéis |
-| RNF-009 | P1 | 60 FPS como meta (não gate absoluto); simulação estável sob FPS baixo |
-| RNF-010 | P1 | Preferências/progresso sem servidor, falha de storage não quebra sessão |
-| RNF-011 | P1 | Assets/licenças rastreados; uso de IA declarado conforme regras da jam |
-| RNF-012 | P1 | Publicação auditada na URL pública do itch.io, sem erros críticos |
-| RNF-013 | P0 | Testes de regras cobrindo cenários negativos, limites e determinismo |
-| RNF-014 | P1 | Logs de diagnóstico em dev sem expor informações sensíveis e sem flood |
+| ID      | Prioridade | Requisito verificável                                                   |
+| ------- | ---------- | ----------------------------------------------------------------------- |
+| RNF-001 | P0         | Determinismo por snapshot + comandos + ticks, evento reproduzível       |
+| RNF-002 | P0         | Domínio/simulação sem import de Three.js, DOM, timers ou APIs de rede   |
+| RNF-003 | P0         | TypeScript `strict`, sem `any` no domínio e models tipados              |
+| RNF-004 | P0         | Lint, typecheck, tests e build executáveis local e CI                   |
+| RNF-005 | P0         | Sem item duplicado/perdido e capacidade sempre respeitada               |
+| RNF-006 | P0         | Fluxo central operável em Chrome/Edge desktop modernos                  |
+| RNF-007 | P1         | Interface legível a 1280×720 e 1920×1080, sem overlays truncados        |
+| RNF-008 | P1         | Estado não comunicado só por cor; navegação por teclado em painéis      |
+| RNF-009 | P1         | 60 FPS como meta (não gate absoluto); simulação estável sob FPS baixo   |
+| RNF-010 | P1         | Preferências/progresso sem servidor, falha de storage não quebra sessão |
+| RNF-011 | P1         | Assets/licenças rastreados; uso de IA declarado conforme regras da jam  |
+| RNF-012 | P1         | Publicação auditada na URL pública do itch.io, sem erros críticos       |
+| RNF-013 | P0         | Testes de regras cobrindo cenários negativos, limites e determinismo    |
+| RNF-014 | P1         | Logs de diagnóstico em dev sem expor informações sensíveis e sem flood  |
 
 ## Aceitação transversal
 

@@ -8,18 +8,18 @@
 
 ## 1. Mapa de Atalhos e Ownership de Eventos
 
-| Tecla (`code` / `key`) | Ação Canônica | Owner | Comportamento |
-|---|---|---|---|
-| `KeyR` / `r` | `ROTATE_PIECE` | `EditorController` | Gira em 90° sentido horário (`N → E → S → W → N`) a peça selecionada ou a prévia (`ghost`) da ferramenta ativa em `EDITING`. **Nunca rotaciona a câmera.** |
-| `KeyW` / `w` | `CAMERA_PAN_FORWARD` | `SceneManager` / `CameraController` | Move o ponto-alvo da câmera para a frente/cima da visão atual sobre o plano `XZ`. |
-| `KeyS` / `s` | `CAMERA_PAN_BACKWARD` | `SceneManager` / `CameraController` | Move o ponto-alvo da câmera para trás/baixo da visão atual sobre o plano `XZ`. |
-| `KeyA` / `a` | `CAMERA_PAN_LEFT` | `SceneManager` / `CameraController` | Move o ponto-alvo da câmera para a esquerda da visão atual sobre o plano `XZ`. |
-| `KeyD` / `d` | `CAMERA_PAN_RIGHT` | `SceneManager` / `CameraController` | Move o ponto-alvo da câmera para a direita da visão atual sobre o plano `XZ`. |
-| `KeyQ` / `q` | `CAMERA_ROTATE_LEFT` | `SceneManager` / `CameraController` | Gira a câmera 90° em sentido anti-horário ao redor do ponto-alvo (`45° → 315° → 225° → 135° → 45°`). |
-| `KeyE` / `e` | `CAMERA_ROTATE_RIGHT` | `SceneManager` / `CameraController` | Gira a câmera 90° em sentido horário ao redor do ponto-alvo (`45° → 135° → 225° → 315° → 45°`). |
-| `Home` | `CAMERA_CENTER` | `SceneManager` / `CameraController` | Centraliza o tabuleiro (`target = (0, 0)`, `yawIndex = 0`, `zoom = 1`). |
-| `Escape` | `CANCEL_TOOL` | `EditorController` / `NavigationController` / `SimulationController` | Fecha modal ativo (Configurações / Vitória) ou cancela a ferramenta de construção ativa retornando a `SELECT`. |
-| `Space` | `TOGGLE_SIMULATION` | `SimulationController` | Alterna `EDITING → RUNNING ↔ PAUSED`. Não interfere quando um `<button>` possui foco (preservando ativação nativa do botão). |
+| Tecla (`code` / `key`) | Ação Canônica         | Owner                                                                | Comportamento                                                                                                                                              |
+| ---------------------- | --------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `KeyR` / `r`           | `ROTATE_PIECE`        | `EditorController`                                                   | Gira em 90° sentido horário (`N → E → S → W → N`) a peça selecionada ou a prévia (`ghost`) da ferramenta ativa em `EDITING`. **Nunca rotaciona a câmera.** |
+| `KeyW` / `w`           | `CAMERA_PAN_FORWARD`  | `SceneManager` / `CameraController`                                  | Move o ponto-alvo da câmera para a frente/cima da visão atual sobre o plano `XZ`.                                                                          |
+| `KeyS` / `s`           | `CAMERA_PAN_BACKWARD` | `SceneManager` / `CameraController`                                  | Move o ponto-alvo da câmera para trás/baixo da visão atual sobre o plano `XZ`.                                                                             |
+| `KeyA` / `a`           | `CAMERA_PAN_LEFT`     | `SceneManager` / `CameraController`                                  | Move o ponto-alvo da câmera para a esquerda da visão atual sobre o plano `XZ`.                                                                             |
+| `KeyD` / `d`           | `CAMERA_PAN_RIGHT`    | `SceneManager` / `CameraController`                                  | Move o ponto-alvo da câmera para a direita da visão atual sobre o plano `XZ`.                                                                              |
+| `KeyQ` / `q`           | `CAMERA_ROTATE_LEFT`  | `SceneManager` / `CameraController`                                  | Gira a câmera 90° em sentido anti-horário ao redor do ponto-alvo (`45° → 315° → 225° → 135° → 45°`).                                                       |
+| `KeyE` / `e`           | `CAMERA_ROTATE_RIGHT` | `SceneManager` / `CameraController`                                  | Gira a câmera 90° em sentido horário ao redor do ponto-alvo (`45° → 135° → 225° → 315° → 45°`).                                                            |
+| `Home`                 | `CAMERA_CENTER`       | `SceneManager` / `CameraController`                                  | Centraliza o tabuleiro (`target = (0, 0)`, `yawIndex = 0`, `zoom = 1`).                                                                                    |
+| `Escape`               | `CANCEL_TOOL`         | `EditorController` / `NavigationController` / `SimulationController` | Fecha modal ativo (Configurações / Vitória) ou cancela a ferramenta de construção ativa retornando a `SELECT`.                                             |
+| `Space`                | `TOGGLE_SIMULATION`   | `SimulationController`                                               | Alterna `EDITING → RUNNING ↔ PAUSED`. Não interfere quando um `<button>` possui foco (preservando ativação nativa do botão).                               |
 
 ---
 

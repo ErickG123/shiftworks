@@ -26,27 +26,27 @@
 
 ## 3. Evidências técnicas
 
-| Comando/teste | Executado? | Resultado real | Observações |
-|---|---:|---|---|
-| `npm run lint` | Sim | PASS | Exit code 0 após as alterações. |
-| `npm run typecheck` | Sim | PASS | Exit code 0 após as alterações. |
-| `npm test` | Sim | PASS | 21 arquivos, 86 testes aprovados; inclui interpolation e sound cue tests. |
-| `npm run build` | Sim | PASS | Vite 8.3.8; bundle JS 606.54 kB minificado e aviso de chunk acima de 500 kB. |
-| `npx playwright test --list` | Sim | PASS | Descobriu 7 testes em 5 arquivos, incluindo E2E-009; discovery não executa browser. |
-| `npm run test:e2e -- --reporter=list` | Sim | BLOQUEADO | Antes de iniciar teste, Playwright falhou criando worker com `Error: spawn EPERM`. |
-| Smoke HTTP em `127.0.0.1:3000` | Sim | PASS | HTTP 200 da página servida. Não foi inspeção visual nem benchmark. |
-| Perfil de performance real | Não | NOT_RUN | Nenhuma medição no browser; a cena com sombras precisa de perfil em desktop. |
-| Inspeção de pause/reset/leaks e screenshots | Não | NOT_RUN | Browser E2E não iniciou; nenhuma captura produzida. |
+| Comando/teste                               | Executado? | Resultado real | Observações                                                                         |
+| ------------------------------------------- | ---------: | -------------- | ----------------------------------------------------------------------------------- |
+| `npm run lint`                              |        Sim | PASS           | Exit code 0 após as alterações.                                                     |
+| `npm run typecheck`                         |        Sim | PASS           | Exit code 0 após as alterações.                                                     |
+| `npm test`                                  |        Sim | PASS           | 21 arquivos, 86 testes aprovados; inclui interpolation e sound cue tests.           |
+| `npm run build`                             |        Sim | PASS           | Vite 8.3.8; bundle JS 606.54 kB minificado e aviso de chunk acima de 500 kB.        |
+| `npx playwright test --list`                |        Sim | PASS           | Descobriu 7 testes em 5 arquivos, incluindo E2E-009; discovery não executa browser. |
+| `npm run test:e2e -- --reporter=list`       |        Sim | BLOQUEADO      | Antes de iniciar teste, Playwright falhou criando worker com `Error: spawn EPERM`.  |
+| Smoke HTTP em `127.0.0.1:3000`              |        Sim | PASS           | HTTP 200 da página servida. Não foi inspeção visual nem benchmark.                  |
+| Perfil de performance real                  |        Não | NOT_RUN        | Nenhuma medição no browser; a cena com sombras precisa de perfil em desktop.        |
+| Inspeção de pause/reset/leaks e screenshots |        Não | NOT_RUN        | Browser E2E não iniciou; nenhuma captura produzida.                                 |
 
 ## 4. Critérios de aceite
 
-| Critério | Status | Evidência |
-|---|---|---|
-| Visuais originais e estados legíveis sem áudio | Implementado, inspeção NOT_RUN | Procedural `ComponentView` e mensagens/status existentes; faltam screenshots e inspeção real. |
+| Critério                                                 | Status                         | Evidência                                                                                                                                                        |
+| -------------------------------------------------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Visuais originais e estados legíveis sem áudio           | Implementado, inspeção NOT_RUN | Procedural `ComponentView` e mensagens/status existentes; faltam screenshots e inspeção real.                                                                    |
 | Animações não alteram ticks e refletem snapshots/eventos | PASS em teste unitário parcial | `interpolation.test.ts` garante easing, clamp e imutabilidade; controller alimenta estados derivados dos snapshots/eventos. E2E de Pause/Reset continua NOT_RUN. |
-| Som opcional, mudo por padrão e após gesto | Implementado; E2E NOT_RUN | `SoundEffects` só cria contexto em `setEnabled(true)` chamado pelo clique; mapping coberto por testes unitários. `E2E-009` não executou. |
-| Dispose e performance medidos no browser | NOT_RUN | Caminhos de dispose foram mantidos/estendidos; sem profiling/reentrada em browser não há evidência de ausência de leaks ou gargalos. |
-| G12 | PARTIAL | Ver decisão abaixo. |
+| Som opcional, mudo por padrão e após gesto               | Implementado; E2E NOT_RUN      | `SoundEffects` só cria contexto em `setEnabled(true)` chamado pelo clique; mapping coberto por testes unitários. `E2E-009` não executou.                         |
+| Dispose e performance medidos no browser                 | NOT_RUN                        | Caminhos de dispose foram mantidos/estendidos; sem profiling/reentrada em browser não há evidência de ausência de leaks ou gargalos.                             |
+| G12                                                      | PARTIAL                        | Ver decisão abaixo.                                                                                                                                              |
 
 ## 5. Problemas, dívidas e riscos
 

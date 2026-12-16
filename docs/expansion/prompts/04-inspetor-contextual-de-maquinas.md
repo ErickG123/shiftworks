@@ -9,7 +9,6 @@
 
 Você é o agente responsável pela **implementação real** da fase EXP-04. Não responda somente com plano. Audite o código real, implemente, integre, valide e documente; evite mexer no que já está correto.
 
-
 ## Regras transversais — não negociar
 
 1. Leia **antes de codificar**: `AGENTS.md`, regras/skills válidas de `.agents/`, GDD/SPECs/ADRs/roadmap, auditorias e relatórios da fase anterior. Leia `shiftworks-expansion-prompts/docs/00-PRINCIPIOS-E-REGRAS-EXECUCAO.md` e os documentos aplicáveis neste pacote. Se diretórios forem diferentes no repositório, descubra-os, não invente caminhos.
@@ -20,7 +19,6 @@ Você é o agente responsável pela **implementação real** da fase EXP-04. Nã
 6. Executar os comandos realmente disponíveis (`lint`, `typecheck`, `test`/Vitest, E2E/Playwright, build), informar falhas e limitações honestamente. Fazer screenshots/playtest em browser real quando houver suporte.
 7. Atualizar documentação SDD e regras `.agents/` se mudarem as convenções, sem duplicações. Criar relatório da fase com gate explícito e resumo de dependências para próxima execução.
 8. Se algum requisito importante não for validado, status PARCIAL. Se uma mudança ameaça a estabilidade da build jogável, interromper a expansão e preservar a versão funcional.
-
 
 ## Escopo específico e instruções de implementação
 

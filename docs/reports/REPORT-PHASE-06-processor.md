@@ -28,29 +28,29 @@
 
 ## 3. Technical evidence
 
-| Command/check | Executed? | Actual result | Notes |
-|---|---:|---|---|
-| `npm run lint` | Yes | PASS | ESLint exit code 0. |
-| `npm run typecheck` | Yes | PASS | Strict TypeScript exit code 0. |
-| `npm run test` | Yes | PASS | 11 test files, 48 tests passed. |
-| `npm run build` | Yes | PASS | Vite 8.3.8 production build passed; JS chunk 574.42 kB triggers the >500 kB advisory. |
-| `npm run test:e2e` | No | NOT_RUN | No E2E script is defined. |
-| `npm run dev -- --version` | Yes | PASS | npm recognizes the local Vite executable and reports 8.3.8. |
-| `GET http://127.0.0.1:3000/` | Yes | PASS | Existing Vite server returned HTTP 200; this is not visual validation. |
-| Manual browser/screenshot at 1280×720 | No | NOT_RUN | No browser screenshot or interaction evidence was captured. |
+| Command/check                         | Executed? | Actual result | Notes                                                                                 |
+| ------------------------------------- | --------: | ------------- | ------------------------------------------------------------------------------------- |
+| `npm run lint`                        |       Yes | PASS          | ESLint exit code 0.                                                                   |
+| `npm run typecheck`                   |       Yes | PASS          | Strict TypeScript exit code 0.                                                        |
+| `npm run test`                        |       Yes | PASS          | 11 test files, 48 tests passed.                                                       |
+| `npm run build`                       |       Yes | PASS          | Vite 8.3.8 production build passed; JS chunk 574.42 kB triggers the >500 kB advisory. |
+| `npm run test:e2e`                    |        No | NOT_RUN       | No E2E script is defined.                                                             |
+| `npm run dev -- --version`            |       Yes | PASS          | npm recognizes the local Vite executable and reports 8.3.8.                           |
+| `GET http://127.0.0.1:3000/`          |       Yes | PASS          | Existing Vite server returned HTTP 200; this is not visual validation.                |
+| Manual browser/screenshot at 1280×720 |        No | NOT_RUN       | No browser screenshot or interaction evidence was captured.                           |
 
 ## 4. Acceptance criteria
 
-| Criterion | Status | Evidence |
-|---|---|---|
-| TC-011: BLUE in CUT mode produces CUT_PLATE after three processing ticks | PASS | `processor.test.ts`; processing admission tick is excluded from countdown. |
-| TC-012: BLUE in PRESS mode shifts for two ticks and processes for three | PASS | `processor.test.ts`; event order and timer values asserted. |
+| Criterion                                                                        | Status  | Evidence                                                                                                                                                    |
+| -------------------------------------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TC-011: BLUE in CUT mode produces CUT_PLATE after three processing ticks         | PASS    | `processor.test.ts`; processing admission tick is excluded from countdown.                                                                                  |
+| TC-012: BLUE in PRESS mode shifts for two ticks and processes for three          | PASS    | `processor.test.ts`; event order and timer values asserted.                                                                                                 |
 | TC-013: Alternating BLUE/AMBER selects the correct persistent modes and products | PARTIAL | Runtime test re-admits the second item after simulating the previous output leaving. Full factory transport through a consumed Output is not available yet. |
-| TC-014: Completed product remains held when output is unavailable | PASS | Product remains in the processor slot as READY; produced metric stays at one. |
-| TC-015: Duplicate rules block invalid editor/layout configuration | PASS | Reducer and layout validator tests exercise duplicate rejection. |
-| TC-016: Missing rule holds item and reports RULE_MISSING | PASS | Runtime test confirms retained input, diagnostic, and single event. |
-| Shift/process status is coherent in the UI | PARTIAL | HUD projects deterministic runtime phase and countdown; visual/browser inspection was not performed. |
-| G06 complete with visual evidence | NOT_RUN | No screenshot/manual browser evidence; full alternating output path is awaiting downstream Output behavior. |
+| TC-014: Completed product remains held when output is unavailable                | PASS    | Product remains in the processor slot as READY; produced metric stays at one.                                                                               |
+| TC-015: Duplicate rules block invalid editor/layout configuration                | PASS    | Reducer and layout validator tests exercise duplicate rejection.                                                                                            |
+| TC-016: Missing rule holds item and reports RULE_MISSING                         | PASS    | Runtime test confirms retained input, diagnostic, and single event.                                                                                         |
+| Shift/process status is coherent in the UI                                       | PARTIAL | HUD projects deterministic runtime phase and countdown; visual/browser inspection was not performed.                                                        |
+| G06 complete with visual evidence                                                | NOT_RUN | No screenshot/manual browser evidence; full alternating output path is awaiting downstream Output behavior.                                                 |
 
 ## 5. Problems, debts and risks
 

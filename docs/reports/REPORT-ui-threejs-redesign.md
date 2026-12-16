@@ -22,13 +22,13 @@
 
 ## 2. Validation Results
 
-| Check | Command | Result | Notes |
-|---|---|---|---|
-| ESLint | `npm run lint` | PASS | Exit code 0 |
-| Typecheck | `npm run typecheck` | PASS | `tsc --noEmit`, exit code 0 |
-| Unit/Integration | `npm test` | PASS | 21 files, 86 tests passed |
-| Production Build | `npm run build` | PASS | `dist/assets/index-C3cbtJ1V.js` (607.51 kB) |
-| E2E (Playwright) | `npm run test:e2e` | 5/7 PASS | `responsive-ux` (1280x720, 1920x1080), `keyboard-ux` (2), `visual-audio` passed. Pre-existing failures: `l03-victory.spec.ts` (now hits cell `0, 4` instead of `none`, projection offset in test helper) and `sandbox.spec.ts` (`#storage-status` text). |
+| Check            | Command             | Result   | Notes                                                                                                                                                                                                                                                    |
+| ---------------- | ------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ESLint           | `npm run lint`      | PASS     | Exit code 0                                                                                                                                                                                                                                              |
+| Typecheck        | `npm run typecheck` | PASS     | `tsc --noEmit`, exit code 0                                                                                                                                                                                                                              |
+| Unit/Integration | `npm test`          | PASS     | 21 files, 86 tests passed                                                                                                                                                                                                                                |
+| Production Build | `npm run build`     | PASS     | `dist/assets/index-C3cbtJ1V.js` (607.51 kB)                                                                                                                                                                                                              |
+| E2E (Playwright) | `npm run test:e2e`  | 5/7 PASS | `responsive-ux` (1280x720, 1920x1080), `keyboard-ux` (2), `visual-audio` passed. Pre-existing failures: `l03-victory.spec.ts` (now hits cell `0, 4` instead of `none`, projection offset in test helper) and `sandbox.spec.ts` (`#storage-status` text). |
 
 ## 3. Remaining Risks & Next Steps
 

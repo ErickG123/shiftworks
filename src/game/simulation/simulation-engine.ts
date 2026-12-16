@@ -19,10 +19,7 @@ import type {
   StepResult,
 } from '../domain/simulation.model';
 import { EventSequencer } from './event-sequencer';
-import {
-  resolveTransferReservations,
-  type TransferProposal,
-} from './transfer-resolver';
+import { resolveTransferReservations, type TransferProposal } from './transfer-resolver';
 
 function componentOrder(a: Component, b: Component): number {
   return a.position.y - b.position.y || a.position.x - b.position.x || compareId(a.id, b.id);
@@ -30,9 +27,7 @@ function componentOrder(a: Component, b: Component): number {
 function compareId(a: string, b: string): number {
   return a < b ? -1 : a > b ? 1 : 0;
 }
-function itemBlockKey(
-  diagnostic: Pick<SimulationDiagnostic, 'componentId' | 'itemId'>,
-): string {
+function itemBlockKey(diagnostic: Pick<SimulationDiagnostic, 'componentId' | 'itemId'>): string {
   return `${diagnostic.componentId}:${diagnostic.itemId ?? ''}`;
 }
 
@@ -63,9 +58,7 @@ export function step(state: SimulationState): StepResult {
   const componentById = new Map(
     state.layout.components.map((component) => [component.id, component]),
   );
-  const slotByComponent = new Map(
-    state.slots.map((slot) => [slot.componentId, slot]),
-  );
+  const slotByComponent = new Map(state.slots.map((slot) => [slot.componentId, slot]));
   const connections = findPortConnections(state.layout.components);
   const previousDiagnostics = new Map(
     state.diagnostics.map((diagnostic) => [itemBlockKey(diagnostic), diagnostic]),
@@ -76,15 +69,9 @@ export function step(state: SimulationState): StepResult {
       diagnostics.set(itemBlockKey(diagnostic), diagnostic);
     }
   }
-  const workingSlots = new Map(
-    state.slots.map((slot) => [slot.componentId, slot.item]),
-  );
-  const processors = new Map(
-    state.processors.map((runtime) => [runtime.componentId, runtime]),
-  );
-  const diverters = new Map(
-    state.diverters.map((runtime) => [runtime.componentId, runtime]),
-  );
+  const workingSlots = new Map(state.slots.map((slot) => [slot.componentId, slot.item]));
+  const processors = new Map(state.processors.map((runtime) => [runtime.componentId, runtime]));
+  const diverters = new Map(state.diverters.map((runtime) => [runtime.componentId, runtime]));
   const buffers = new Map<string, BufferRuntime>(
     state.buffers.map((runtime) => [runtime.componentId, runtime]),
   );
@@ -181,10 +168,7 @@ export function step(state: SimulationState): StepResult {
     }
     const remaining = runtime.ticksRemaining - 1;
     if (remaining > 0) {
-      processors.set(
-        runtime.componentId,
-        Object.freeze({ ...runtime, ticksRemaining: remaining }),
-      );
+      processors.set(runtime.componentId, Object.freeze({ ...runtime, ticksRemaining: remaining }));
       continue;
     }
     const item = workingSlots.get(runtime.componentId);
@@ -210,10 +194,7 @@ export function step(state: SimulationState): StepResult {
       });
     } else if (runtime.phase === 'PROCESSING' && item && runtime.itemId) {
       const product = resolveProcessorOutput(item.type, runtime.mode);
-      workingSlots.set(
-        runtime.componentId,
-        Object.freeze({ ...item, type: product }),
-      );
+      workingSlots.set(runtime.componentId, Object.freeze({ ...item, type: product }));
       processors.set(
         runtime.componentId,
         Object.freeze({
@@ -236,10 +217,7 @@ export function step(state: SimulationState): StepResult {
     if (runtime.phase !== 'PROCESSING' || runtime.ticksRemaining < 1) continue;
     const remaining = runtime.ticksRemaining - 1;
     if (remaining > 0) {
-      assemblers.set(
-        runtime.componentId,
-        Object.freeze({ ...runtime, ticksRemaining: remaining }),
-      );
+      assemblers.set(runtime.componentId, Object.freeze({ ...runtime, ticksRemaining: remaining }));
       continue;
     }
     const comp = componentById.get(runtime.componentId);
@@ -288,10 +266,8 @@ export function step(state: SimulationState): StepResult {
         component.type === 'SENSOR' ||
         component.type === 'SPLITTER' ||
         component.type === 'MERGER' ||
-        (component.type === 'BUFFER' &&
-          (buffers.get(component.id)?.queue.length ?? 0) > 0) ||
-        (component.type === 'PROCESSOR' &&
-          processors.get(component.id)?.phase === 'READY') ||
+        (component.type === 'BUFFER' && (buffers.get(component.id)?.queue.length ?? 0) > 0) ||
+        (component.type === 'PROCESSOR' && processors.get(component.id)?.phase === 'READY') ||
         (component.type === 'DIVERTER' &&
           diverters.get(component.id)?.route !== null &&
           Boolean(diverters.get(component.id)?.itemId)) ||
@@ -312,8 +288,7 @@ export function step(state: SimulationState): StepResult {
 
     const componentOutputConnections = connections.filter(
       (connection) =>
-        connection.from.componentId === component.id &&
-        connection.from.kind === 'OUTPUT',
+        connection.from.componentId === component.id && connection.from.kind === 'OUTPUT',
     );
     const diverterRuntime = diverters.get(component.id);
     const splitterRuntime = splitters.get(component.id);
@@ -323,15 +298,11 @@ export function step(state: SimulationState): StepResult {
       output = componentOutputConnections.find(
         (connection) =>
           connection.from.direction ===
-          (diverterRuntime.route === 'A'
-            ? component.direction
-            : turnRight(component.direction)),
+          (diverterRuntime.route === 'A' ? component.direction : turnRight(component.direction)),
       );
     } else if (component.type === 'SPLITTER' && splitterRuntime) {
       const preferredDir =
-        splitterRuntime.nextPort === 'A'
-          ? component.direction
-          : turnRight(component.direction);
+        splitterRuntime.nextPort === 'A' ? component.direction : turnRight(component.direction);
       output =
         componentOutputConnections.find(
           (connection) => connection.from.direction === preferredDir,
@@ -401,10 +372,7 @@ export function step(state: SimulationState): StepResult {
       );
     } else if (sourceComp?.type === 'ASSEMBLER') {
       const asm = assemblers.get(proposal.sourceId)!;
-      assemblers.set(
-        proposal.sourceId,
-        Object.freeze({ ...asm, phase: 'IDLE', outputItem: null }),
-      );
+      assemblers.set(proposal.sourceId, Object.freeze({ ...asm, phase: 'IDLE', outputItem: null }));
     } else {
       workingSlots.set(proposal.sourceId, null);
     }
@@ -443,13 +411,9 @@ export function step(state: SimulationState): StepResult {
       const asm = assemblers.get(destination.id)!;
       const recipe = getAssemblerRecipe(destination.recipeId);
       const nextInputA =
-        proposal.item.type === recipe.inputA && asm.inputA === null
-          ? proposal.item
-          : asm.inputA;
+        proposal.item.type === recipe.inputA && asm.inputA === null ? proposal.item : asm.inputA;
       const nextInputB =
-        proposal.item.type === recipe.inputB && asm.inputB === null
-          ? proposal.item
-          : asm.inputB;
+        proposal.item.type === recipe.inputB && asm.inputB === null ? proposal.item : asm.inputB;
       if (nextInputA && nextInputB) {
         assemblers.set(
           destination.id,
@@ -628,9 +592,7 @@ export function step(state: SimulationState): StepResult {
   for (const component of diverterComponents) chooseDiverterRoute(component);
 
   // 5. Source emission
-  const sourceRuntimes = new Map(
-    state.sources.map((source) => [source.componentId, source]),
-  );
+  const sourceRuntimes = new Map(state.sources.map((source) => [source.componentId, source]));
   const updatedSources: SourceRuntime[] = [];
   const sources = state.layout.components
     .filter((component): component is SourceComponent => component.type === 'SOURCE')
@@ -776,9 +738,7 @@ export function step(state: SimulationState): StepResult {
         : state.mode,
     slots,
     processors: Object.freeze(
-      state.processors.map(
-        (runtime) => processors.get(runtime.componentId) ?? runtime,
-      ),
+      state.processors.map((runtime) => processors.get(runtime.componentId) ?? runtime),
     ),
     diverters: Object.freeze(
       state.diverters.map((runtime) => diverters.get(runtime.componentId) ?? runtime),
@@ -790,17 +750,14 @@ export function step(state: SimulationState): StepResult {
       state.splitters.map((runtime) => splitters.get(runtime.componentId) ?? runtime),
     ),
     assemblers: Object.freeze(
-      state.assemblers.map(
-        (runtime) => assemblers.get(runtime.componentId) ?? runtime,
-      ),
+      state.assemblers.map((runtime) => assemblers.get(runtime.componentId) ?? runtime),
     ),
     sources: Object.freeze(updatedSources),
     goals: Object.freeze(goalProgress.map((progress) => Object.freeze(progress))),
     diagnostics: Object.freeze(
       [...diagnostics.values()].sort(
         (a, b) =>
-          compareId(a.componentId, b.componentId) ||
-          compareId(a.itemId ?? '', b.itemId ?? ''),
+          compareId(a.componentId, b.componentId) || compareId(a.itemId ?? '', b.itemId ?? ''),
       ),
     ),
     metrics: Object.freeze({
@@ -819,9 +776,7 @@ export function step(state: SimulationState): StepResult {
     ...nextState.buffers.flatMap((buf) => buf.queue.map((it) => it.id)),
   ];
   if (new Set(itemIds).size !== itemIds.length) {
-    throw new Error(
-      'Simulation invariant violated: an item occupies multiple component slots.',
-    );
+    throw new Error('Simulation invariant violated: an item occupies multiple component slots.');
   }
   return Object.freeze({ state: nextState, events: emittedEvents });
 }

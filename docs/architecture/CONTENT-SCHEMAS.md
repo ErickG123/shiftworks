@@ -24,14 +24,35 @@ Definido em `CONTRACTS.md`. Exigir em validação runtime:
   "width": 8,
   "height": 8,
   "fixedComponents": [
-    { "id": "source-1", "type": "SOURCE", "position": {"x": 0, "y": 3}, "direction": "E", "sequence": ["BLUE_BLANK", "AMBER_BLANK"], "intervalTicks": 5 },
-    { "id": "out-a", "type": "OUTPUT", "position": {"x": 7, "y": 2}, "direction": "E", "acceptedTypes": ["CUT_PLATE"], "label": "A" },
-    { "id": "out-b", "type": "OUTPUT", "position": {"x": 6, "y": 6}, "direction": "S", "acceptedTypes": ["PRESSED_BLOCK"], "label": "B" }
+    {
+      "id": "source-1",
+      "type": "SOURCE",
+      "position": { "x": 0, "y": 3 },
+      "direction": "E",
+      "sequence": ["BLUE_BLANK", "AMBER_BLANK"],
+      "intervalTicks": 5
+    },
+    {
+      "id": "out-a",
+      "type": "OUTPUT",
+      "position": { "x": 7, "y": 2 },
+      "direction": "E",
+      "acceptedTypes": ["CUT_PLATE"],
+      "label": "A"
+    },
+    {
+      "id": "out-b",
+      "type": "OUTPUT",
+      "position": { "x": 6, "y": 6 },
+      "direction": "S",
+      "acceptedTypes": ["PRESSED_BLOCK"],
+      "label": "B"
+    }
   ],
-  "inventory": {"CONVEYOR": 16, "PROCESSOR": 1, "DIVERTER": 1},
+  "inventory": { "CONVEYOR": 16, "PROCESSOR": 1, "DIVERTER": 1 },
   "goals": [
-    {"outputId": "out-a", "itemType": "CUT_PLATE", "quantity": 3},
-    {"outputId": "out-b", "itemType": "PRESSED_BLOCK", "quantity": 3}
+    { "outputId": "out-a", "itemType": "CUT_PLATE", "quantity": 3 },
+    { "outputId": "out-b", "itemType": "PRESSED_BLOCK", "quantity": 3 }
   ],
   "obstacles": [],
   "referenceLayoutId": "reference-l03"

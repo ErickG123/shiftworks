@@ -20,7 +20,9 @@ describe('foundation status page', () => {
 
     mountStatusPage(root, true);
 
-    expect(root.querySelector('#engine-status')?.textContent).toContain('Factory editor and simulation ready');
+    expect(root.querySelector('#engine-status')?.textContent).toContain(
+      'Factory editor and simulation ready',
+    );
     expect(root.querySelector('#engine-status')?.getAttribute('data-status')).toBe('ready');
     expect(root.querySelector('#webgl-status')?.textContent).toBe('Available');
     expect(root.querySelector('#webgl-status')?.getAttribute('data-status')).toBe('available');
@@ -40,7 +42,9 @@ describe('foundation status page', () => {
     mountStatusPage(root, false);
 
     expect(root.querySelector('#webgl-status')?.textContent).toBe('Unavailable');
-    expect(root.querySelector('#runtime-message')?.textContent).toContain('could not create a WebGL renderer');
+    expect(root.querySelector('#runtime-message')?.textContent).toContain(
+      'could not create a WebGL renderer',
+    );
   });
 
   it('returns false and does not throw when renderer creation fails', () => {

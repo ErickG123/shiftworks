@@ -21,11 +21,18 @@ describe('L03 reference factory vertical slice', () => {
   it('routes three cut plates to A and three pressed blocks to B without input after Start', () => {
     const { state, history } = playReference();
     expect(state.mode).toBe('RESULT');
-    expect(state.goals.map(({ goal, delivered }) => [goal.outputId, goal.itemType, delivered])).toEqual([
-      ['out-a', 'CUT_PLATE', 3], ['out-b', 'PRESSED_BLOCK', 3],
+    expect(
+      state.goals.map(({ goal, delivered }) => [goal.outputId, goal.itemType, delivered]),
+    ).toEqual([
+      ['out-a', 'CUT_PLATE', 3],
+      ['out-b', 'PRESSED_BLOCK', 3],
     ]);
     expect(state.metrics.itemsEmitted).toBe(6);
-    expect(state.metrics).toMatchObject({ rejectedCount: 0, modeShiftCount: 5, itemsDeliveredByOutput: { 'out-a': 3, 'out-b': 3 } });
+    expect(state.metrics).toMatchObject({
+      rejectedCount: 0,
+      modeShiftCount: 5,
+      itemsDeliveredByOutput: { 'out-a': 3, 'out-b': 3 },
+    });
     expect(state.metrics.itemsProducedByType).toMatchObject({ CUT_PLATE: 3, PRESSED_BLOCK: 3 });
     expect(state.slots.every((slot) => slot.item === null)).toBe(true);
     expect(history.length).toBeLessThan(100);

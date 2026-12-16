@@ -139,8 +139,8 @@ export class NavigationController {
       langSelect.id = 'hud-language-select';
       langSelect.setAttribute('aria-label', i18n.t('common.language'));
       langSelect.append(
-        new Option('PortuguÃªs (Brasil)', 'pt-BR'),
-        new Option('English', 'en'),
+        new Option(i18n.t('common.ptBR'), 'pt-BR'),
+        new Option(i18n.t('common.en'), 'en'),
       );
       langSelect.value = i18n.getLocale();
       langSelect.addEventListener('change', () => {
@@ -149,12 +149,9 @@ export class NavigationController {
       headerMeta.prepend(langSelect);
     }
 
-    this.unsubscribeEditorAction = this.editor.onAction((event) =>
-      this.handleEditorAction(event),
-    );
+    this.unsubscribeEditorAction = this.editor.onAction((event) => this.handleEditorAction(event));
     this.unsubscribeSimulationAction =
-      this.simulation?.onAction((event) => this.handleSimulationAction(event)) ??
-      (() => undefined);
+      this.simulation?.onAction((event) => this.handleSimulationAction(event)) ?? (() => undefined);
 
     document.addEventListener('keydown', this.handleKeyDown);
 
@@ -300,8 +297,7 @@ export class NavigationController {
         i18n.setLocale(langSelect.value as SupportedLocale);
       });
     }
-    const closeBtn =
-      this.settingsOverlay.querySelector<HTMLButtonElement>('#close-settings');
+    const closeBtn = this.settingsOverlay.querySelector<HTMLButtonElement>('#close-settings');
     closeBtn?.addEventListener('click', () => this.closeSettings());
     closeBtn?.focus();
   }
@@ -311,6 +307,7 @@ export class NavigationController {
     if (this.tutorialStepIndex >= T00_STEPS.length) {
       this.tutorialActive = false;
       this.tutorialBanner.hidden = true;
+      this.editor.recordTutorialCompletion('T00');
       return;
     }
     this.renderTutorial();
@@ -328,17 +325,15 @@ export class NavigationController {
     const instrEl = this.tutorialBanner.querySelector('#tutorial-step-instruction');
     if (titleEl) titleEl.textContent = i18n.t(step.title);
     if (instrEl) instrEl.textContent = i18n.t(step.instruction);
-    this.tutorialBanner
-      .querySelectorAll<HTMLElement>('[data-step-dot]')
-      .forEach((dot) => {
-        const idx = Number(dot.dataset['stepDot'] ?? 0);
-        dot.dataset['state'] =
-          idx < this.tutorialStepIndex
-            ? 'done'
-            : idx === this.tutorialStepIndex
-              ? 'active'
-              : 'pending';
-      });
+    this.tutorialBanner.querySelectorAll<HTMLElement>('[data-step-dot]').forEach((dot) => {
+      const idx = Number(dot.dataset['stepDot'] ?? 0);
+      dot.dataset['state'] =
+        idx < this.tutorialStepIndex
+          ? 'done'
+          : idx === this.tutorialStepIndex
+            ? 'active'
+            : 'pending';
+    });
     this.applyDataI18n(this.tutorialBanner);
     this.tutorialBanner.querySelector('#skip-tutorial')?.addEventListener('click', () => {
       this.tutorialActive = false;
@@ -367,8 +362,7 @@ export class NavigationController {
       this.mountHtml(this.overlay, mainMenuHtml);
       this.applyDataI18n(this.overlay);
 
-      const continueBtn =
-        this.overlay.querySelector<HTMLButtonElement>('#menu-continue');
+      const continueBtn = this.overlay.querySelector<HTMLButtonElement>('#menu-continue');
       const levelsBtn = this.overlay.querySelector<HTMLButtonElement>('#menu-levels');
       if (completed.length > 0) {
         continueBtn?.classList.add('btn-primary');
@@ -378,9 +372,7 @@ export class NavigationController {
         continueBtn?.classList.remove('btn-primary');
       }
 
-      const progressEl = this.overlay.querySelector<HTMLElement>(
-        '#menu-progress-summary',
-      );
+      const progressEl = this.overlay.querySelector<HTMLElement>('#menu-progress-summary');
       if (progressEl) {
         progressEl.textContent = i18n.t('mainMenu.progressSummary', {
           done: completed.length,
@@ -388,8 +380,7 @@ export class NavigationController {
         });
       }
 
-      const langSelect =
-        this.overlay.querySelector<HTMLSelectElement>('#menu-language-select');
+      const langSelect = this.overlay.querySelector<HTMLSelectElement>('#menu-language-select');
       if (langSelect) {
         langSelect.value = currentLocale;
         langSelect.setAttribute('aria-label', i18n.t('common.language'));
@@ -418,8 +409,7 @@ export class NavigationController {
       this.overlay.querySelector('#menu-catalog')?.addEventListener('click', () => {
         this.setScreen('CATALOG');
       });
-      const settingsBtn =
-        this.overlay.querySelector<HTMLButtonElement>('#menu-settings');
+      const settingsBtn = this.overlay.querySelector<HTMLButtonElement>('#menu-settings');
       settingsBtn?.addEventListener('click', () => this.openSettings(settingsBtn));
       return;
     }
@@ -508,18 +498,16 @@ export class NavigationController {
       this.overlay
         .querySelector('#level-select-back')
         ?.addEventListener('click', () => this.setScreen('MAIN_MENU'));
-      this.overlay
-        .querySelectorAll<HTMLButtonElement>('.level-play-btn')
-        .forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const id = btn.dataset['levelId'];
-            if (!id || btn.disabled) return;
-            this.simulation?.ensureEditingMode();
-            this.editor.setGameMode('CAMPAIGN');
-            this.editor.selectLevel(id, { forceEditMode: true });
-            this.setScreen('GAMEPLAY');
-          });
+      this.overlay.querySelectorAll<HTMLButtonElement>('.level-play-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset['levelId'];
+          if (!id || btn.disabled) return;
+          this.simulation?.ensureEditingMode();
+          this.editor.setGameMode('CAMPAIGN');
+          this.editor.selectLevel(id, { forceEditMode: true });
+          this.setScreen('GAMEPLAY');
         });
+      });
     }
   }
 

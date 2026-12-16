@@ -53,9 +53,7 @@ export const ASSEMBLER_RECIPES: readonly AssemblerRecipe[] = Object.freeze([
 ]);
 
 export function resolveProcessorOutput(input: ItemType, mode: MachineMode): ItemType {
-  const match = PROCESSOR_RECIPES.find(
-    (recipe) => recipe.input === input && recipe.mode === mode,
-  );
+  const match = PROCESSOR_RECIPES.find((recipe) => recipe.input === input && recipe.mode === mode);
   return match ? match.output : input;
 }
 

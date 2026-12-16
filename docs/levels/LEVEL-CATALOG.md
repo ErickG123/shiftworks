@@ -44,9 +44,9 @@ L04 — Tight Space (obstáculos); L05 — Rush Order (pedidos assimétricos). S
 Measured with the checked-in reference layouts and the production simulation engine (`level-reference.test.ts`):
 
 | Level | Ticks to RESULT | Items emitted/delivered | Mode shifts | Editable pieces |
-|---|---:|---:|---:|---:|
-| L01 | 30 | 3 / 3 | 0 | 6 |
-| L02 | 68 | 6 / 6 | 5 | 4 |
-| L03 | 70 | 6 / 6 | 5 | 6 |
+| ----- | --------------: | ----------------------: | ----------: | --------------: |
+| L01   |              30 |                   3 / 3 |           0 |               6 |
+| L02   |              68 |                   6 / 6 |           5 |               4 |
+| L03   |              70 |                   6 / 6 |           5 |               6 |
 
 The current three-star tick boundary is measured reference ticks + 1, so each reference finishes inside the strict < comparison. Three stars also require the measured piece budget and zero rejects. The reference fixtures assert these criteria; broader score-balance/playtest evidence remains outstanding.

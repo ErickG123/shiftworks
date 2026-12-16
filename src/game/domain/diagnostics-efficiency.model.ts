@@ -21,9 +21,7 @@ export function computeEfficiencySnapshot(state: SimulationState): EfficiencySna
 
   const activeSlots = state.slots.filter((slot) => slot.item !== null).length;
   const utilizationPercent =
-    state.slots.length > 0
-      ? Math.round((activeSlots / state.slots.length) * 100)
-      : 0;
+    state.slots.length > 0 ? Math.round((activeSlots / state.slots.length) * 100) : 0;
 
   return Object.freeze({
     ticksElapsed,
