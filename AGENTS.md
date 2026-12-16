@@ -12,6 +12,8 @@
 
 ## Restrições vinculantes
 
+- Experimentos de engine podem existir somente em `experiments/` com projeto, build, testes e documentação isolados. Não alterar/importar o runtime experimental no produto Vite/Three.js, nem migrar níveis/saves, sem ADR aprovada e gate de paridade, jogabilidade e release.
+
 - Stack P0/P1: Vite + TypeScript estrito + Three.js + CSS modular; Vitest; Playwright quando aplicável. **Não substituir por Angular, React ou engine** sem ADR aprovada.
 - Separar TS, HTML e CSS quando houver templates/estilos; nada de markup ou CSS extensos dentro de `.ts`. Tipos de domínio em arquivos `*.model.ts`; usar discriminated unions e impedir `any` no domínio.
 - Simulação determinística pura, jamais acoplada a Three.js, GSAP, UI, áudio, câmera ou FPS.

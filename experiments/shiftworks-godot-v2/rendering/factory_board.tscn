@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://rendering/factory_board.gd" id="1_board"]
+[ext_resource type="PackedScene" path="res://equipment/component_view.tscn" id="2_component"]
+
+[node name="FactoryBoard" type="Node3D"]
+script = ExtResource("1_board")
+component_view_scene = ExtResource("2_component")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.8, -0.7, -0.25)
+light_color = Color(0.79, 0.88, 1, 1)
+light_energy = 1.25
+shadow_enabled = true
+
+[node name="FillLight" type="OmniLight3D" parent="."]
+position = Vector3(5, 7, 2)
+light_color = Color(0.42, 0.73, 0.82, 1)
+light_energy = 0.7
+omni_range = 18.0

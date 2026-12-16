@@ -1,0 +1,6266 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "SHIFTWORKS V1 TypeScript simulation",
+  "sourceCommit": "3eac5752992d6e1b988b64456e73bfe19eed3be5",
+  "level": {
+    "id": "L02",
+    "width": 8,
+    "height": 8,
+    "fixedComponents": [
+      {
+        "id": "source-1",
+        "type": "SOURCE",
+        "isFixed": true,
+        "position": { "x": 0, "y": 3 },
+        "direction": "E",
+        "sequence": ["BLUE_BLANK", "AMBER_BLANK"],
+        "intervalTicks": 10
+      },
+      {
+        "id": "dock",
+        "type": "OUTPUT",
+        "isFixed": true,
+        "position": { "x": 5, "y": 3 },
+        "direction": "E",
+        "acceptedTypes": ["CUT_PLATE", "PRESSED_BLOCK"],
+        "label": "DOCK"
+      }
+    ],
+    "inventory": { "CONVEYOR": 10, "PROCESSOR": 1, "DIVERTER": 0 },
+    "goals": [
+      { "outputId": "dock", "itemType": "CUT_PLATE", "quantity": 3 },
+      { "outputId": "dock", "itemType": "PRESSED_BLOCK", "quantity": 3 }
+    ],
+    "obstacles": [],
+    "referenceLayoutId": "l02-reference",
+    "referenceComponents": [
+      {
+        "id": "source-1",
+        "type": "SOURCE",
+        "isFixed": true,
+        "position": { "x": 0, "y": 3 },
+        "direction": "E",
+        "sequence": ["BLUE_BLANK", "AMBER_BLANK"],
+        "intervalTicks": 10
+      },
+      {
+        "id": "dock",
+        "type": "OUTPUT",
+        "isFixed": true,
+        "position": { "x": 5, "y": 3 },
+        "direction": "E",
+        "acceptedTypes": ["CUT_PLATE", "PRESSED_BLOCK"],
+        "label": "DOCK"
+      },
+      {
+        "id": "processor-1",
+        "type": "PROCESSOR",
+        "isFixed": false,
+        "position": { "x": 1, "y": 3 },
+        "direction": "E",
+        "defaultMode": "CUT",
+        "rules": [
+          { "when": "BLUE_BLANK", "then": "CUT" },
+          { "when": "AMBER_BLANK", "then": "PRESS" }
+        ]
+      },
+      {
+        "id": "belt-1",
+        "type": "CONVEYOR",
+        "isFixed": false,
+        "position": { "x": 2, "y": 3 },
+        "direction": "E"
+      },
+      {
+        "id": "belt-2",
+        "type": "CONVEYOR",
+        "isFixed": false,
+        "position": { "x": 3, "y": 3 },
+        "direction": "E"
+      },
+      {
+        "id": "belt-3",
+        "type": "CONVEYOR",
+        "isFixed": false,
+        "position": { "x": 4, "y": 3 },
+        "direction": "E"
+      }
+    ],
+    "twoStarMaxTicks": 76,
+    "threeStarMaxTicks": 70,
+    "threeStarMaxPieces": 4
+  },
+  "trace": [
+    {
+      "state": {
+        "tick": 0,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 0,
+            "nextDueTick": 10,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 0
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 0
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 0,
+          "itemsMoved": 0,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 0,
+            "PRESSED_BLOCK": 0,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": {},
+          "rejectedCount": 0,
+          "modeShiftCount": 0,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 1,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 0,
+            "nextDueTick": 10,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 0
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 0
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 0,
+          "itemsMoved": 0,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 0,
+            "PRESSED_BLOCK": 0,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": {},
+          "rejectedCount": 0,
+          "modeShiftCount": 0,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 2,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 0,
+            "nextDueTick": 10,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 0
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 0
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 0,
+          "itemsMoved": 0,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 0,
+            "PRESSED_BLOCK": 0,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": {},
+          "rejectedCount": 0,
+          "modeShiftCount": 0,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 3,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 0,
+            "nextDueTick": 10,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 0
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 0
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 0,
+          "itemsMoved": 0,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 0,
+            "PRESSED_BLOCK": 0,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": {},
+          "rejectedCount": 0,
+          "modeShiftCount": 0,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 4,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 0,
+            "nextDueTick": 10,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 0
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 0
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 0,
+          "itemsMoved": 0,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 0,
+            "PRESSED_BLOCK": 0,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": {},
+          "rejectedCount": 0,
+          "modeShiftCount": 0,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 5,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 0,
+            "nextDueTick": 10,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 0
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 0
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 0,
+          "itemsMoved": 0,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 0,
+            "PRESSED_BLOCK": 0,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": {},
+          "rejectedCount": 0,
+          "modeShiftCount": 0,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 6,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 0,
+            "nextDueTick": 10,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 0
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 0
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 0,
+          "itemsMoved": 0,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 0,
+            "PRESSED_BLOCK": 0,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": {},
+          "rejectedCount": 0,
+          "modeShiftCount": 0,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 7,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 0,
+            "nextDueTick": 10,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 0
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 0
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 0,
+          "itemsMoved": 0,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 0,
+            "PRESSED_BLOCK": 0,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": {},
+          "rejectedCount": 0,
+          "modeShiftCount": 0,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 8,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 0,
+            "nextDueTick": 10,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 0
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 0
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 0,
+          "itemsMoved": 0,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 0,
+            "PRESSED_BLOCK": 0,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": {},
+          "rejectedCount": 0,
+          "modeShiftCount": 0,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 9,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 0,
+            "nextDueTick": 10,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 0
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 0
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 0,
+          "itemsMoved": 0,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 0,
+            "PRESSED_BLOCK": 0,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": {},
+          "rejectedCount": 0,
+          "modeShiftCount": 0,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 10,
+        "mode": "RUNNING",
+        "slots": [
+          {
+            "componentId": "processor-1",
+            "item": {
+              "id": "source-1:0",
+              "type": "BLUE_BLANK",
+              "sequence": 0,
+              "bornTick": 10,
+              "route": null
+            }
+          },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "PROCESSING",
+            "ticksRemaining": 3,
+            "targetMode": null,
+            "itemId": "source-1:0"
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 1,
+            "nextDueTick": 20,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 0
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 0
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 1,
+          "itemsMoved": 0,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 0,
+            "PRESSED_BLOCK": 0,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": {},
+          "rejectedCount": 0,
+          "modeShiftCount": 0,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "ITEM_EMITTED",
+          "componentId": "source-1",
+          "item": {
+            "id": "source-1:0",
+            "type": "BLUE_BLANK",
+            "sequence": 0,
+            "bornTick": 10,
+            "route": null
+          },
+          "tick": 10,
+          "sequence": 0
+        },
+        {
+          "kind": "PROCESS_STARTED",
+          "componentId": "processor-1",
+          "itemId": "source-1:0",
+          "tick": 10,
+          "sequence": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 11,
+        "mode": "RUNNING",
+        "slots": [
+          {
+            "componentId": "processor-1",
+            "item": {
+              "id": "source-1:0",
+              "type": "BLUE_BLANK",
+              "sequence": 0,
+              "bornTick": 10,
+              "route": null
+            }
+          },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "PROCESSING",
+            "ticksRemaining": 2,
+            "targetMode": null,
+            "itemId": "source-1:0"
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 1,
+            "nextDueTick": 20,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 0
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 0
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 1,
+          "itemsMoved": 0,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 0,
+            "PRESSED_BLOCK": 0,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": {},
+          "rejectedCount": 0,
+          "modeShiftCount": 0,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 12,
+        "mode": "RUNNING",
+        "slots": [
+          {
+            "componentId": "processor-1",
+            "item": {
+              "id": "source-1:0",
+              "type": "BLUE_BLANK",
+              "sequence": 0,
+              "bornTick": 10,
+              "route": null
+            }
+          },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "PROCESSING",
+            "ticksRemaining": 1,
+            "targetMode": null,
+            "itemId": "source-1:0"
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 1,
+            "nextDueTick": 20,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 0
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 0
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 1,
+          "itemsMoved": 0,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 0,
+            "PRESSED_BLOCK": 0,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": {},
+          "rejectedCount": 0,
+          "modeShiftCount": 0,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 13,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          {
+            "componentId": "belt-1",
+            "item": {
+              "id": "source-1:0",
+              "type": "CUT_PLATE",
+              "sequence": 0,
+              "bornTick": 10,
+              "route": null
+            }
+          },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 1,
+            "nextDueTick": 20,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 0
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 0
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 1,
+          "itemsMoved": 1,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 1,
+            "PRESSED_BLOCK": 0,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": {},
+          "rejectedCount": 0,
+          "modeShiftCount": 0,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "PROCESS_COMPLETED",
+          "componentId": "processor-1",
+          "itemId": "source-1:0",
+          "itemType": "CUT_PLATE",
+          "tick": 13,
+          "sequence": 0
+        },
+        {
+          "kind": "ITEM_MOVED",
+          "componentId": "processor-1",
+          "destinationId": "belt-1",
+          "itemId": "source-1:0",
+          "tick": 13,
+          "sequence": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 14,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          {
+            "componentId": "belt-2",
+            "item": {
+              "id": "source-1:0",
+              "type": "CUT_PLATE",
+              "sequence": 0,
+              "bornTick": 10,
+              "route": null
+            }
+          },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 1,
+            "nextDueTick": 20,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 0
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 0
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 1,
+          "itemsMoved": 2,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 1,
+            "PRESSED_BLOCK": 0,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": {},
+          "rejectedCount": 0,
+          "modeShiftCount": 0,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "ITEM_MOVED",
+          "componentId": "belt-1",
+          "destinationId": "belt-2",
+          "itemId": "source-1:0",
+          "tick": 14,
+          "sequence": 0
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 15,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          {
+            "componentId": "belt-3",
+            "item": {
+              "id": "source-1:0",
+              "type": "CUT_PLATE",
+              "sequence": 0,
+              "bornTick": 10,
+              "route": null
+            }
+          }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 1,
+            "nextDueTick": 20,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 0
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 0
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 1,
+          "itemsMoved": 3,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 1,
+            "PRESSED_BLOCK": 0,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": {},
+          "rejectedCount": 0,
+          "modeShiftCount": 0,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "ITEM_MOVED",
+          "componentId": "belt-2",
+          "destinationId": "belt-3",
+          "itemId": "source-1:0",
+          "tick": 15,
+          "sequence": 0
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 16,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 1,
+            "nextDueTick": 20,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 1
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 0
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 1,
+          "itemsMoved": 4,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 1,
+            "PRESSED_BLOCK": 0,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 1 },
+          "rejectedCount": 0,
+          "modeShiftCount": 0,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "ITEM_MOVED",
+          "componentId": "belt-3",
+          "destinationId": "dock",
+          "itemId": "source-1:0",
+          "tick": 16,
+          "sequence": 0
+        },
+        {
+          "kind": "ITEM_DELIVERED",
+          "componentId": "dock",
+          "itemId": "source-1:0",
+          "itemType": "CUT_PLATE",
+          "goalOutputId": "dock",
+          "tick": 16,
+          "sequence": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 17,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 1,
+            "nextDueTick": 20,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 1
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 0
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 1,
+          "itemsMoved": 4,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 1,
+            "PRESSED_BLOCK": 0,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 1 },
+          "rejectedCount": 0,
+          "modeShiftCount": 0,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 18,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 1,
+            "nextDueTick": 20,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 1
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 0
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 1,
+          "itemsMoved": 4,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 1,
+            "PRESSED_BLOCK": 0,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 1 },
+          "rejectedCount": 0,
+          "modeShiftCount": 0,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 19,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 1,
+            "nextDueTick": 20,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 1
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 0
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 1,
+          "itemsMoved": 4,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 1,
+            "PRESSED_BLOCK": 0,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 1 },
+          "rejectedCount": 0,
+          "modeShiftCount": 0,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 20,
+        "mode": "RUNNING",
+        "slots": [
+          {
+            "componentId": "processor-1",
+            "item": {
+              "id": "source-1:1",
+              "type": "AMBER_BLANK",
+              "sequence": 1,
+              "bornTick": 20,
+              "route": null
+            }
+          },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "SHIFTING",
+            "ticksRemaining": 2,
+            "targetMode": "PRESS",
+            "itemId": "source-1:1"
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 2,
+            "nextDueTick": 30,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 1
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 0
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 2,
+          "itemsMoved": 4,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 1,
+            "PRESSED_BLOCK": 0,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 1 },
+          "rejectedCount": 0,
+          "modeShiftCount": 1,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "ITEM_EMITTED",
+          "componentId": "source-1",
+          "item": {
+            "id": "source-1:1",
+            "type": "AMBER_BLANK",
+            "sequence": 1,
+            "bornTick": 20,
+            "route": null
+          },
+          "tick": 20,
+          "sequence": 0
+        },
+        {
+          "kind": "MODE_SHIFT_STARTED",
+          "componentId": "processor-1",
+          "itemId": "source-1:1",
+          "mode": "PRESS",
+          "tick": 20,
+          "sequence": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 21,
+        "mode": "RUNNING",
+        "slots": [
+          {
+            "componentId": "processor-1",
+            "item": {
+              "id": "source-1:1",
+              "type": "AMBER_BLANK",
+              "sequence": 1,
+              "bornTick": 20,
+              "route": null
+            }
+          },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "SHIFTING",
+            "ticksRemaining": 1,
+            "targetMode": "PRESS",
+            "itemId": "source-1:1"
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 2,
+            "nextDueTick": 30,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 1
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 0
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 2,
+          "itemsMoved": 4,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 1,
+            "PRESSED_BLOCK": 0,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 1 },
+          "rejectedCount": 0,
+          "modeShiftCount": 1,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 22,
+        "mode": "RUNNING",
+        "slots": [
+          {
+            "componentId": "processor-1",
+            "item": {
+              "id": "source-1:1",
+              "type": "AMBER_BLANK",
+              "sequence": 1,
+              "bornTick": 20,
+              "route": null
+            }
+          },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "PRESS",
+            "phase": "PROCESSING",
+            "ticksRemaining": 3,
+            "targetMode": null,
+            "itemId": "source-1:1"
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 2,
+            "nextDueTick": 30,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 1
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 0
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 2,
+          "itemsMoved": 4,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 1,
+            "PRESSED_BLOCK": 0,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 1 },
+          "rejectedCount": 0,
+          "modeShiftCount": 1,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "MODE_SHIFT_COMPLETED",
+          "componentId": "processor-1",
+          "itemId": "source-1:1",
+          "mode": "PRESS",
+          "tick": 22,
+          "sequence": 0
+        },
+        {
+          "kind": "PROCESS_STARTED",
+          "componentId": "processor-1",
+          "itemId": "source-1:1",
+          "tick": 22,
+          "sequence": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 23,
+        "mode": "RUNNING",
+        "slots": [
+          {
+            "componentId": "processor-1",
+            "item": {
+              "id": "source-1:1",
+              "type": "AMBER_BLANK",
+              "sequence": 1,
+              "bornTick": 20,
+              "route": null
+            }
+          },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "PRESS",
+            "phase": "PROCESSING",
+            "ticksRemaining": 2,
+            "targetMode": null,
+            "itemId": "source-1:1"
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 2,
+            "nextDueTick": 30,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 1
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 0
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 2,
+          "itemsMoved": 4,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 1,
+            "PRESSED_BLOCK": 0,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 1 },
+          "rejectedCount": 0,
+          "modeShiftCount": 1,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 24,
+        "mode": "RUNNING",
+        "slots": [
+          {
+            "componentId": "processor-1",
+            "item": {
+              "id": "source-1:1",
+              "type": "AMBER_BLANK",
+              "sequence": 1,
+              "bornTick": 20,
+              "route": null
+            }
+          },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "PRESS",
+            "phase": "PROCESSING",
+            "ticksRemaining": 1,
+            "targetMode": null,
+            "itemId": "source-1:1"
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 2,
+            "nextDueTick": 30,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 1
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 0
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 2,
+          "itemsMoved": 4,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 1,
+            "PRESSED_BLOCK": 0,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 1 },
+          "rejectedCount": 0,
+          "modeShiftCount": 1,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 25,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          {
+            "componentId": "belt-1",
+            "item": {
+              "id": "source-1:1",
+              "type": "PRESSED_BLOCK",
+              "sequence": 1,
+              "bornTick": 20,
+              "route": null
+            }
+          },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "PRESS",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 2,
+            "nextDueTick": 30,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 1
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 0
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 2,
+          "itemsMoved": 5,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 1,
+            "PRESSED_BLOCK": 1,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 1 },
+          "rejectedCount": 0,
+          "modeShiftCount": 1,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "PROCESS_COMPLETED",
+          "componentId": "processor-1",
+          "itemId": "source-1:1",
+          "itemType": "PRESSED_BLOCK",
+          "tick": 25,
+          "sequence": 0
+        },
+        {
+          "kind": "ITEM_MOVED",
+          "componentId": "processor-1",
+          "destinationId": "belt-1",
+          "itemId": "source-1:1",
+          "tick": 25,
+          "sequence": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 26,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          {
+            "componentId": "belt-2",
+            "item": {
+              "id": "source-1:1",
+              "type": "PRESSED_BLOCK",
+              "sequence": 1,
+              "bornTick": 20,
+              "route": null
+            }
+          },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "PRESS",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 2,
+            "nextDueTick": 30,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 1
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 0
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 2,
+          "itemsMoved": 6,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 1,
+            "PRESSED_BLOCK": 1,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 1 },
+          "rejectedCount": 0,
+          "modeShiftCount": 1,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "ITEM_MOVED",
+          "componentId": "belt-1",
+          "destinationId": "belt-2",
+          "itemId": "source-1:1",
+          "tick": 26,
+          "sequence": 0
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 27,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          {
+            "componentId": "belt-3",
+            "item": {
+              "id": "source-1:1",
+              "type": "PRESSED_BLOCK",
+              "sequence": 1,
+              "bornTick": 20,
+              "route": null
+            }
+          }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "PRESS",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 2,
+            "nextDueTick": 30,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 1
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 0
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 2,
+          "itemsMoved": 7,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 1,
+            "PRESSED_BLOCK": 1,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 1 },
+          "rejectedCount": 0,
+          "modeShiftCount": 1,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "ITEM_MOVED",
+          "componentId": "belt-2",
+          "destinationId": "belt-3",
+          "itemId": "source-1:1",
+          "tick": 27,
+          "sequence": 0
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 28,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "PRESS",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 2,
+            "nextDueTick": 30,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 1
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 1
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 2,
+          "itemsMoved": 8,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 1,
+            "PRESSED_BLOCK": 1,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 2 },
+          "rejectedCount": 0,
+          "modeShiftCount": 1,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "ITEM_MOVED",
+          "componentId": "belt-3",
+          "destinationId": "dock",
+          "itemId": "source-1:1",
+          "tick": 28,
+          "sequence": 0
+        },
+        {
+          "kind": "ITEM_DELIVERED",
+          "componentId": "dock",
+          "itemId": "source-1:1",
+          "itemType": "PRESSED_BLOCK",
+          "goalOutputId": "dock",
+          "tick": 28,
+          "sequence": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 29,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "PRESS",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 2,
+            "nextDueTick": 30,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 1
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 1
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 2,
+          "itemsMoved": 8,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 1,
+            "PRESSED_BLOCK": 1,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 2 },
+          "rejectedCount": 0,
+          "modeShiftCount": 1,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 30,
+        "mode": "RUNNING",
+        "slots": [
+          {
+            "componentId": "processor-1",
+            "item": {
+              "id": "source-1:2",
+              "type": "BLUE_BLANK",
+              "sequence": 2,
+              "bornTick": 30,
+              "route": null
+            }
+          },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "PRESS",
+            "phase": "SHIFTING",
+            "ticksRemaining": 2,
+            "targetMode": "CUT",
+            "itemId": "source-1:2"
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 3,
+            "nextDueTick": 40,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 1
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 1
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 3,
+          "itemsMoved": 8,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 1,
+            "PRESSED_BLOCK": 1,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 2 },
+          "rejectedCount": 0,
+          "modeShiftCount": 2,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "ITEM_EMITTED",
+          "componentId": "source-1",
+          "item": {
+            "id": "source-1:2",
+            "type": "BLUE_BLANK",
+            "sequence": 2,
+            "bornTick": 30,
+            "route": null
+          },
+          "tick": 30,
+          "sequence": 0
+        },
+        {
+          "kind": "MODE_SHIFT_STARTED",
+          "componentId": "processor-1",
+          "itemId": "source-1:2",
+          "mode": "CUT",
+          "tick": 30,
+          "sequence": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 31,
+        "mode": "RUNNING",
+        "slots": [
+          {
+            "componentId": "processor-1",
+            "item": {
+              "id": "source-1:2",
+              "type": "BLUE_BLANK",
+              "sequence": 2,
+              "bornTick": 30,
+              "route": null
+            }
+          },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "PRESS",
+            "phase": "SHIFTING",
+            "ticksRemaining": 1,
+            "targetMode": "CUT",
+            "itemId": "source-1:2"
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 3,
+            "nextDueTick": 40,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 1
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 1
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 3,
+          "itemsMoved": 8,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 1,
+            "PRESSED_BLOCK": 1,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 2 },
+          "rejectedCount": 0,
+          "modeShiftCount": 2,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 32,
+        "mode": "RUNNING",
+        "slots": [
+          {
+            "componentId": "processor-1",
+            "item": {
+              "id": "source-1:2",
+              "type": "BLUE_BLANK",
+              "sequence": 2,
+              "bornTick": 30,
+              "route": null
+            }
+          },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "PROCESSING",
+            "ticksRemaining": 3,
+            "targetMode": null,
+            "itemId": "source-1:2"
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 3,
+            "nextDueTick": 40,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 1
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 1
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 3,
+          "itemsMoved": 8,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 1,
+            "PRESSED_BLOCK": 1,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 2 },
+          "rejectedCount": 0,
+          "modeShiftCount": 2,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "MODE_SHIFT_COMPLETED",
+          "componentId": "processor-1",
+          "itemId": "source-1:2",
+          "mode": "CUT",
+          "tick": 32,
+          "sequence": 0
+        },
+        {
+          "kind": "PROCESS_STARTED",
+          "componentId": "processor-1",
+          "itemId": "source-1:2",
+          "tick": 32,
+          "sequence": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 33,
+        "mode": "RUNNING",
+        "slots": [
+          {
+            "componentId": "processor-1",
+            "item": {
+              "id": "source-1:2",
+              "type": "BLUE_BLANK",
+              "sequence": 2,
+              "bornTick": 30,
+              "route": null
+            }
+          },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "PROCESSING",
+            "ticksRemaining": 2,
+            "targetMode": null,
+            "itemId": "source-1:2"
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 3,
+            "nextDueTick": 40,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 1
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 1
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 3,
+          "itemsMoved": 8,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 1,
+            "PRESSED_BLOCK": 1,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 2 },
+          "rejectedCount": 0,
+          "modeShiftCount": 2,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 34,
+        "mode": "RUNNING",
+        "slots": [
+          {
+            "componentId": "processor-1",
+            "item": {
+              "id": "source-1:2",
+              "type": "BLUE_BLANK",
+              "sequence": 2,
+              "bornTick": 30,
+              "route": null
+            }
+          },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "PROCESSING",
+            "ticksRemaining": 1,
+            "targetMode": null,
+            "itemId": "source-1:2"
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 3,
+            "nextDueTick": 40,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 1
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 1
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 3,
+          "itemsMoved": 8,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 1,
+            "PRESSED_BLOCK": 1,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 2 },
+          "rejectedCount": 0,
+          "modeShiftCount": 2,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 35,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          {
+            "componentId": "belt-1",
+            "item": {
+              "id": "source-1:2",
+              "type": "CUT_PLATE",
+              "sequence": 2,
+              "bornTick": 30,
+              "route": null
+            }
+          },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 3,
+            "nextDueTick": 40,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 1
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 1
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 3,
+          "itemsMoved": 9,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 2,
+            "PRESSED_BLOCK": 1,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 2 },
+          "rejectedCount": 0,
+          "modeShiftCount": 2,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "PROCESS_COMPLETED",
+          "componentId": "processor-1",
+          "itemId": "source-1:2",
+          "itemType": "CUT_PLATE",
+          "tick": 35,
+          "sequence": 0
+        },
+        {
+          "kind": "ITEM_MOVED",
+          "componentId": "processor-1",
+          "destinationId": "belt-1",
+          "itemId": "source-1:2",
+          "tick": 35,
+          "sequence": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 36,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          {
+            "componentId": "belt-2",
+            "item": {
+              "id": "source-1:2",
+              "type": "CUT_PLATE",
+              "sequence": 2,
+              "bornTick": 30,
+              "route": null
+            }
+          },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 3,
+            "nextDueTick": 40,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 1
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 1
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 3,
+          "itemsMoved": 10,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 2,
+            "PRESSED_BLOCK": 1,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 2 },
+          "rejectedCount": 0,
+          "modeShiftCount": 2,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "ITEM_MOVED",
+          "componentId": "belt-1",
+          "destinationId": "belt-2",
+          "itemId": "source-1:2",
+          "tick": 36,
+          "sequence": 0
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 37,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          {
+            "componentId": "belt-3",
+            "item": {
+              "id": "source-1:2",
+              "type": "CUT_PLATE",
+              "sequence": 2,
+              "bornTick": 30,
+              "route": null
+            }
+          }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 3,
+            "nextDueTick": 40,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 1
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 1
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 3,
+          "itemsMoved": 11,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 2,
+            "PRESSED_BLOCK": 1,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 2 },
+          "rejectedCount": 0,
+          "modeShiftCount": 2,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "ITEM_MOVED",
+          "componentId": "belt-2",
+          "destinationId": "belt-3",
+          "itemId": "source-1:2",
+          "tick": 37,
+          "sequence": 0
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 38,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 3,
+            "nextDueTick": 40,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 2
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 1
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 3,
+          "itemsMoved": 12,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 2,
+            "PRESSED_BLOCK": 1,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 3 },
+          "rejectedCount": 0,
+          "modeShiftCount": 2,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "ITEM_MOVED",
+          "componentId": "belt-3",
+          "destinationId": "dock",
+          "itemId": "source-1:2",
+          "tick": 38,
+          "sequence": 0
+        },
+        {
+          "kind": "ITEM_DELIVERED",
+          "componentId": "dock",
+          "itemId": "source-1:2",
+          "itemType": "CUT_PLATE",
+          "goalOutputId": "dock",
+          "tick": 38,
+          "sequence": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 39,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 3,
+            "nextDueTick": 40,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 2
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 1
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 3,
+          "itemsMoved": 12,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 2,
+            "PRESSED_BLOCK": 1,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 3 },
+          "rejectedCount": 0,
+          "modeShiftCount": 2,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 40,
+        "mode": "RUNNING",
+        "slots": [
+          {
+            "componentId": "processor-1",
+            "item": {
+              "id": "source-1:3",
+              "type": "AMBER_BLANK",
+              "sequence": 3,
+              "bornTick": 40,
+              "route": null
+            }
+          },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "SHIFTING",
+            "ticksRemaining": 2,
+            "targetMode": "PRESS",
+            "itemId": "source-1:3"
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 4,
+            "nextDueTick": 50,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 2
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 1
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 4,
+          "itemsMoved": 12,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 2,
+            "PRESSED_BLOCK": 1,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 3 },
+          "rejectedCount": 0,
+          "modeShiftCount": 3,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "ITEM_EMITTED",
+          "componentId": "source-1",
+          "item": {
+            "id": "source-1:3",
+            "type": "AMBER_BLANK",
+            "sequence": 3,
+            "bornTick": 40,
+            "route": null
+          },
+          "tick": 40,
+          "sequence": 0
+        },
+        {
+          "kind": "MODE_SHIFT_STARTED",
+          "componentId": "processor-1",
+          "itemId": "source-1:3",
+          "mode": "PRESS",
+          "tick": 40,
+          "sequence": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 41,
+        "mode": "RUNNING",
+        "slots": [
+          {
+            "componentId": "processor-1",
+            "item": {
+              "id": "source-1:3",
+              "type": "AMBER_BLANK",
+              "sequence": 3,
+              "bornTick": 40,
+              "route": null
+            }
+          },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "SHIFTING",
+            "ticksRemaining": 1,
+            "targetMode": "PRESS",
+            "itemId": "source-1:3"
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 4,
+            "nextDueTick": 50,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 2
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 1
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 4,
+          "itemsMoved": 12,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 2,
+            "PRESSED_BLOCK": 1,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 3 },
+          "rejectedCount": 0,
+          "modeShiftCount": 3,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 42,
+        "mode": "RUNNING",
+        "slots": [
+          {
+            "componentId": "processor-1",
+            "item": {
+              "id": "source-1:3",
+              "type": "AMBER_BLANK",
+              "sequence": 3,
+              "bornTick": 40,
+              "route": null
+            }
+          },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "PRESS",
+            "phase": "PROCESSING",
+            "ticksRemaining": 3,
+            "targetMode": null,
+            "itemId": "source-1:3"
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 4,
+            "nextDueTick": 50,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 2
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 1
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 4,
+          "itemsMoved": 12,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 2,
+            "PRESSED_BLOCK": 1,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 3 },
+          "rejectedCount": 0,
+          "modeShiftCount": 3,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "MODE_SHIFT_COMPLETED",
+          "componentId": "processor-1",
+          "itemId": "source-1:3",
+          "mode": "PRESS",
+          "tick": 42,
+          "sequence": 0
+        },
+        {
+          "kind": "PROCESS_STARTED",
+          "componentId": "processor-1",
+          "itemId": "source-1:3",
+          "tick": 42,
+          "sequence": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 43,
+        "mode": "RUNNING",
+        "slots": [
+          {
+            "componentId": "processor-1",
+            "item": {
+              "id": "source-1:3",
+              "type": "AMBER_BLANK",
+              "sequence": 3,
+              "bornTick": 40,
+              "route": null
+            }
+          },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "PRESS",
+            "phase": "PROCESSING",
+            "ticksRemaining": 2,
+            "targetMode": null,
+            "itemId": "source-1:3"
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 4,
+            "nextDueTick": 50,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 2
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 1
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 4,
+          "itemsMoved": 12,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 2,
+            "PRESSED_BLOCK": 1,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 3 },
+          "rejectedCount": 0,
+          "modeShiftCount": 3,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 44,
+        "mode": "RUNNING",
+        "slots": [
+          {
+            "componentId": "processor-1",
+            "item": {
+              "id": "source-1:3",
+              "type": "AMBER_BLANK",
+              "sequence": 3,
+              "bornTick": 40,
+              "route": null
+            }
+          },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "PRESS",
+            "phase": "PROCESSING",
+            "ticksRemaining": 1,
+            "targetMode": null,
+            "itemId": "source-1:3"
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 4,
+            "nextDueTick": 50,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 2
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 1
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 4,
+          "itemsMoved": 12,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 2,
+            "PRESSED_BLOCK": 1,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 3 },
+          "rejectedCount": 0,
+          "modeShiftCount": 3,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 45,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          {
+            "componentId": "belt-1",
+            "item": {
+              "id": "source-1:3",
+              "type": "PRESSED_BLOCK",
+              "sequence": 3,
+              "bornTick": 40,
+              "route": null
+            }
+          },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "PRESS",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 4,
+            "nextDueTick": 50,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 2
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 1
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 4,
+          "itemsMoved": 13,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 2,
+            "PRESSED_BLOCK": 2,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 3 },
+          "rejectedCount": 0,
+          "modeShiftCount": 3,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "PROCESS_COMPLETED",
+          "componentId": "processor-1",
+          "itemId": "source-1:3",
+          "itemType": "PRESSED_BLOCK",
+          "tick": 45,
+          "sequence": 0
+        },
+        {
+          "kind": "ITEM_MOVED",
+          "componentId": "processor-1",
+          "destinationId": "belt-1",
+          "itemId": "source-1:3",
+          "tick": 45,
+          "sequence": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 46,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          {
+            "componentId": "belt-2",
+            "item": {
+              "id": "source-1:3",
+              "type": "PRESSED_BLOCK",
+              "sequence": 3,
+              "bornTick": 40,
+              "route": null
+            }
+          },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "PRESS",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 4,
+            "nextDueTick": 50,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 2
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 1
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 4,
+          "itemsMoved": 14,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 2,
+            "PRESSED_BLOCK": 2,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 3 },
+          "rejectedCount": 0,
+          "modeShiftCount": 3,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "ITEM_MOVED",
+          "componentId": "belt-1",
+          "destinationId": "belt-2",
+          "itemId": "source-1:3",
+          "tick": 46,
+          "sequence": 0
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 47,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          {
+            "componentId": "belt-3",
+            "item": {
+              "id": "source-1:3",
+              "type": "PRESSED_BLOCK",
+              "sequence": 3,
+              "bornTick": 40,
+              "route": null
+            }
+          }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "PRESS",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 4,
+            "nextDueTick": 50,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 2
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 1
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 4,
+          "itemsMoved": 15,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 2,
+            "PRESSED_BLOCK": 2,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 3 },
+          "rejectedCount": 0,
+          "modeShiftCount": 3,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "ITEM_MOVED",
+          "componentId": "belt-2",
+          "destinationId": "belt-3",
+          "itemId": "source-1:3",
+          "tick": 47,
+          "sequence": 0
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 48,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "PRESS",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 4,
+            "nextDueTick": 50,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 2
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 2
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 4,
+          "itemsMoved": 16,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 2,
+            "PRESSED_BLOCK": 2,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 4 },
+          "rejectedCount": 0,
+          "modeShiftCount": 3,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "ITEM_MOVED",
+          "componentId": "belt-3",
+          "destinationId": "dock",
+          "itemId": "source-1:3",
+          "tick": 48,
+          "sequence": 0
+        },
+        {
+          "kind": "ITEM_DELIVERED",
+          "componentId": "dock",
+          "itemId": "source-1:3",
+          "itemType": "PRESSED_BLOCK",
+          "goalOutputId": "dock",
+          "tick": 48,
+          "sequence": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 49,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "PRESS",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 4,
+            "nextDueTick": 50,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 2
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 2
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 4,
+          "itemsMoved": 16,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 2,
+            "PRESSED_BLOCK": 2,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 4 },
+          "rejectedCount": 0,
+          "modeShiftCount": 3,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 50,
+        "mode": "RUNNING",
+        "slots": [
+          {
+            "componentId": "processor-1",
+            "item": {
+              "id": "source-1:4",
+              "type": "BLUE_BLANK",
+              "sequence": 4,
+              "bornTick": 50,
+              "route": null
+            }
+          },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "PRESS",
+            "phase": "SHIFTING",
+            "ticksRemaining": 2,
+            "targetMode": "CUT",
+            "itemId": "source-1:4"
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 5,
+            "nextDueTick": 60,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 2
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 2
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 5,
+          "itemsMoved": 16,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 2,
+            "PRESSED_BLOCK": 2,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 4 },
+          "rejectedCount": 0,
+          "modeShiftCount": 4,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "ITEM_EMITTED",
+          "componentId": "source-1",
+          "item": {
+            "id": "source-1:4",
+            "type": "BLUE_BLANK",
+            "sequence": 4,
+            "bornTick": 50,
+            "route": null
+          },
+          "tick": 50,
+          "sequence": 0
+        },
+        {
+          "kind": "MODE_SHIFT_STARTED",
+          "componentId": "processor-1",
+          "itemId": "source-1:4",
+          "mode": "CUT",
+          "tick": 50,
+          "sequence": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 51,
+        "mode": "RUNNING",
+        "slots": [
+          {
+            "componentId": "processor-1",
+            "item": {
+              "id": "source-1:4",
+              "type": "BLUE_BLANK",
+              "sequence": 4,
+              "bornTick": 50,
+              "route": null
+            }
+          },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "PRESS",
+            "phase": "SHIFTING",
+            "ticksRemaining": 1,
+            "targetMode": "CUT",
+            "itemId": "source-1:4"
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 5,
+            "nextDueTick": 60,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 2
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 2
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 5,
+          "itemsMoved": 16,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 2,
+            "PRESSED_BLOCK": 2,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 4 },
+          "rejectedCount": 0,
+          "modeShiftCount": 4,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 52,
+        "mode": "RUNNING",
+        "slots": [
+          {
+            "componentId": "processor-1",
+            "item": {
+              "id": "source-1:4",
+              "type": "BLUE_BLANK",
+              "sequence": 4,
+              "bornTick": 50,
+              "route": null
+            }
+          },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "PROCESSING",
+            "ticksRemaining": 3,
+            "targetMode": null,
+            "itemId": "source-1:4"
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 5,
+            "nextDueTick": 60,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 2
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 2
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 5,
+          "itemsMoved": 16,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 2,
+            "PRESSED_BLOCK": 2,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 4 },
+          "rejectedCount": 0,
+          "modeShiftCount": 4,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "MODE_SHIFT_COMPLETED",
+          "componentId": "processor-1",
+          "itemId": "source-1:4",
+          "mode": "CUT",
+          "tick": 52,
+          "sequence": 0
+        },
+        {
+          "kind": "PROCESS_STARTED",
+          "componentId": "processor-1",
+          "itemId": "source-1:4",
+          "tick": 52,
+          "sequence": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 53,
+        "mode": "RUNNING",
+        "slots": [
+          {
+            "componentId": "processor-1",
+            "item": {
+              "id": "source-1:4",
+              "type": "BLUE_BLANK",
+              "sequence": 4,
+              "bornTick": 50,
+              "route": null
+            }
+          },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "PROCESSING",
+            "ticksRemaining": 2,
+            "targetMode": null,
+            "itemId": "source-1:4"
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 5,
+            "nextDueTick": 60,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 2
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 2
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 5,
+          "itemsMoved": 16,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 2,
+            "PRESSED_BLOCK": 2,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 4 },
+          "rejectedCount": 0,
+          "modeShiftCount": 4,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 54,
+        "mode": "RUNNING",
+        "slots": [
+          {
+            "componentId": "processor-1",
+            "item": {
+              "id": "source-1:4",
+              "type": "BLUE_BLANK",
+              "sequence": 4,
+              "bornTick": 50,
+              "route": null
+            }
+          },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "PROCESSING",
+            "ticksRemaining": 1,
+            "targetMode": null,
+            "itemId": "source-1:4"
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 5,
+            "nextDueTick": 60,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 2
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 2
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 5,
+          "itemsMoved": 16,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 2,
+            "PRESSED_BLOCK": 2,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 4 },
+          "rejectedCount": 0,
+          "modeShiftCount": 4,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 55,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          {
+            "componentId": "belt-1",
+            "item": {
+              "id": "source-1:4",
+              "type": "CUT_PLATE",
+              "sequence": 4,
+              "bornTick": 50,
+              "route": null
+            }
+          },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 5,
+            "nextDueTick": 60,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 2
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 2
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 5,
+          "itemsMoved": 17,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 3,
+            "PRESSED_BLOCK": 2,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 4 },
+          "rejectedCount": 0,
+          "modeShiftCount": 4,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "PROCESS_COMPLETED",
+          "componentId": "processor-1",
+          "itemId": "source-1:4",
+          "itemType": "CUT_PLATE",
+          "tick": 55,
+          "sequence": 0
+        },
+        {
+          "kind": "ITEM_MOVED",
+          "componentId": "processor-1",
+          "destinationId": "belt-1",
+          "itemId": "source-1:4",
+          "tick": 55,
+          "sequence": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 56,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          {
+            "componentId": "belt-2",
+            "item": {
+              "id": "source-1:4",
+              "type": "CUT_PLATE",
+              "sequence": 4,
+              "bornTick": 50,
+              "route": null
+            }
+          },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 5,
+            "nextDueTick": 60,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 2
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 2
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 5,
+          "itemsMoved": 18,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 3,
+            "PRESSED_BLOCK": 2,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 4 },
+          "rejectedCount": 0,
+          "modeShiftCount": 4,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "ITEM_MOVED",
+          "componentId": "belt-1",
+          "destinationId": "belt-2",
+          "itemId": "source-1:4",
+          "tick": 56,
+          "sequence": 0
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 57,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          {
+            "componentId": "belt-3",
+            "item": {
+              "id": "source-1:4",
+              "type": "CUT_PLATE",
+              "sequence": 4,
+              "bornTick": 50,
+              "route": null
+            }
+          }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 5,
+            "nextDueTick": 60,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 2
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 2
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 5,
+          "itemsMoved": 19,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 3,
+            "PRESSED_BLOCK": 2,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 4 },
+          "rejectedCount": 0,
+          "modeShiftCount": 4,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "ITEM_MOVED",
+          "componentId": "belt-2",
+          "destinationId": "belt-3",
+          "itemId": "source-1:4",
+          "tick": 57,
+          "sequence": 0
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 58,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 5,
+            "nextDueTick": 60,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 3
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 2
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 5,
+          "itemsMoved": 20,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 3,
+            "PRESSED_BLOCK": 2,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 5 },
+          "rejectedCount": 0,
+          "modeShiftCount": 4,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "ITEM_MOVED",
+          "componentId": "belt-3",
+          "destinationId": "dock",
+          "itemId": "source-1:4",
+          "tick": 58,
+          "sequence": 0
+        },
+        {
+          "kind": "ITEM_DELIVERED",
+          "componentId": "dock",
+          "itemId": "source-1:4",
+          "itemType": "CUT_PLATE",
+          "goalOutputId": "dock",
+          "tick": 58,
+          "sequence": 1
+        },
+        {
+          "kind": "GOAL_COMPLETED",
+          "outputId": "dock",
+          "itemType": "CUT_PLATE",
+          "tick": 58,
+          "sequence": 2
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 59,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 5,
+            "nextDueTick": 60,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 3
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 2
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 5,
+          "itemsMoved": 20,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 3,
+            "PRESSED_BLOCK": 2,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 5 },
+          "rejectedCount": 0,
+          "modeShiftCount": 4,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 60,
+        "mode": "RUNNING",
+        "slots": [
+          {
+            "componentId": "processor-1",
+            "item": {
+              "id": "source-1:5",
+              "type": "AMBER_BLANK",
+              "sequence": 5,
+              "bornTick": 60,
+              "route": null
+            }
+          },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "SHIFTING",
+            "ticksRemaining": 2,
+            "targetMode": "PRESS",
+            "itemId": "source-1:5"
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 6,
+            "nextDueTick": 70,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 3
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 2
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 6,
+          "itemsMoved": 20,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 3,
+            "PRESSED_BLOCK": 2,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 5 },
+          "rejectedCount": 0,
+          "modeShiftCount": 5,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "ITEM_EMITTED",
+          "componentId": "source-1",
+          "item": {
+            "id": "source-1:5",
+            "type": "AMBER_BLANK",
+            "sequence": 5,
+            "bornTick": 60,
+            "route": null
+          },
+          "tick": 60,
+          "sequence": 0
+        },
+        {
+          "kind": "MODE_SHIFT_STARTED",
+          "componentId": "processor-1",
+          "itemId": "source-1:5",
+          "mode": "PRESS",
+          "tick": 60,
+          "sequence": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 61,
+        "mode": "RUNNING",
+        "slots": [
+          {
+            "componentId": "processor-1",
+            "item": {
+              "id": "source-1:5",
+              "type": "AMBER_BLANK",
+              "sequence": 5,
+              "bornTick": 60,
+              "route": null
+            }
+          },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "CUT",
+            "phase": "SHIFTING",
+            "ticksRemaining": 1,
+            "targetMode": "PRESS",
+            "itemId": "source-1:5"
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 6,
+            "nextDueTick": 70,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 3
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 2
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 6,
+          "itemsMoved": 20,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 3,
+            "PRESSED_BLOCK": 2,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 5 },
+          "rejectedCount": 0,
+          "modeShiftCount": 5,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 62,
+        "mode": "RUNNING",
+        "slots": [
+          {
+            "componentId": "processor-1",
+            "item": {
+              "id": "source-1:5",
+              "type": "AMBER_BLANK",
+              "sequence": 5,
+              "bornTick": 60,
+              "route": null
+            }
+          },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "PRESS",
+            "phase": "PROCESSING",
+            "ticksRemaining": 3,
+            "targetMode": null,
+            "itemId": "source-1:5"
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 6,
+            "nextDueTick": 70,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 3
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 2
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 6,
+          "itemsMoved": 20,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 3,
+            "PRESSED_BLOCK": 2,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 5 },
+          "rejectedCount": 0,
+          "modeShiftCount": 5,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "MODE_SHIFT_COMPLETED",
+          "componentId": "processor-1",
+          "itemId": "source-1:5",
+          "mode": "PRESS",
+          "tick": 62,
+          "sequence": 0
+        },
+        {
+          "kind": "PROCESS_STARTED",
+          "componentId": "processor-1",
+          "itemId": "source-1:5",
+          "tick": 62,
+          "sequence": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 63,
+        "mode": "RUNNING",
+        "slots": [
+          {
+            "componentId": "processor-1",
+            "item": {
+              "id": "source-1:5",
+              "type": "AMBER_BLANK",
+              "sequence": 5,
+              "bornTick": 60,
+              "route": null
+            }
+          },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "PRESS",
+            "phase": "PROCESSING",
+            "ticksRemaining": 2,
+            "targetMode": null,
+            "itemId": "source-1:5"
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 6,
+            "nextDueTick": 70,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 3
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 2
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 6,
+          "itemsMoved": 20,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 3,
+            "PRESSED_BLOCK": 2,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 5 },
+          "rejectedCount": 0,
+          "modeShiftCount": 5,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 64,
+        "mode": "RUNNING",
+        "slots": [
+          {
+            "componentId": "processor-1",
+            "item": {
+              "id": "source-1:5",
+              "type": "AMBER_BLANK",
+              "sequence": 5,
+              "bornTick": 60,
+              "route": null
+            }
+          },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "PRESS",
+            "phase": "PROCESSING",
+            "ticksRemaining": 1,
+            "targetMode": null,
+            "itemId": "source-1:5"
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 6,
+            "nextDueTick": 70,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 3
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 2
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 6,
+          "itemsMoved": 20,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 3,
+            "PRESSED_BLOCK": 2,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 5 },
+          "rejectedCount": 0,
+          "modeShiftCount": 5,
+          "piecesUsed": 4
+        }
+      },
+      "events": []
+    },
+    {
+      "state": {
+        "tick": 65,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          {
+            "componentId": "belt-1",
+            "item": {
+              "id": "source-1:5",
+              "type": "PRESSED_BLOCK",
+              "sequence": 5,
+              "bornTick": 60,
+              "route": null
+            }
+          },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "PRESS",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 6,
+            "nextDueTick": 70,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 3
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 2
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 6,
+          "itemsMoved": 21,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 3,
+            "PRESSED_BLOCK": 3,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 5 },
+          "rejectedCount": 0,
+          "modeShiftCount": 5,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "PROCESS_COMPLETED",
+          "componentId": "processor-1",
+          "itemId": "source-1:5",
+          "itemType": "PRESSED_BLOCK",
+          "tick": 65,
+          "sequence": 0
+        },
+        {
+          "kind": "ITEM_MOVED",
+          "componentId": "processor-1",
+          "destinationId": "belt-1",
+          "itemId": "source-1:5",
+          "tick": 65,
+          "sequence": 1
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 66,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          {
+            "componentId": "belt-2",
+            "item": {
+              "id": "source-1:5",
+              "type": "PRESSED_BLOCK",
+              "sequence": 5,
+              "bornTick": 60,
+              "route": null
+            }
+          },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "PRESS",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 6,
+            "nextDueTick": 70,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 3
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 2
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 6,
+          "itemsMoved": 22,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 3,
+            "PRESSED_BLOCK": 3,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 5 },
+          "rejectedCount": 0,
+          "modeShiftCount": 5,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "ITEM_MOVED",
+          "componentId": "belt-1",
+          "destinationId": "belt-2",
+          "itemId": "source-1:5",
+          "tick": 66,
+          "sequence": 0
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 67,
+        "mode": "RUNNING",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          {
+            "componentId": "belt-3",
+            "item": {
+              "id": "source-1:5",
+              "type": "PRESSED_BLOCK",
+              "sequence": 5,
+              "bornTick": 60,
+              "route": null
+            }
+          }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "PRESS",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 6,
+            "nextDueTick": 70,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 3
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 2
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 6,
+          "itemsMoved": 23,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 3,
+            "PRESSED_BLOCK": 3,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 5 },
+          "rejectedCount": 0,
+          "modeShiftCount": 5,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "ITEM_MOVED",
+          "componentId": "belt-2",
+          "destinationId": "belt-3",
+          "itemId": "source-1:5",
+          "tick": 67,
+          "sequence": 0
+        }
+      ]
+    },
+    {
+      "state": {
+        "tick": 68,
+        "mode": "RESULT",
+        "slots": [
+          { "componentId": "processor-1", "item": null },
+          { "componentId": "belt-1", "item": null },
+          { "componentId": "belt-2", "item": null },
+          { "componentId": "belt-3", "item": null }
+        ],
+        "processors": [
+          {
+            "componentId": "processor-1",
+            "mode": "PRESS",
+            "phase": "IDLE",
+            "ticksRemaining": 0,
+            "targetMode": null,
+            "itemId": null
+          }
+        ],
+        "diverters": [],
+        "buffers": [],
+        "splitters": [],
+        "assemblers": [],
+        "sources": [
+          {
+            "componentId": "source-1",
+            "emissionOrdinal": 6,
+            "nextDueTick": 70,
+            "pending": false
+          }
+        ],
+        "goals": [
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "CUT_PLATE",
+              "quantity": 3
+            },
+            "delivered": 3
+          },
+          {
+            "goal": {
+              "outputId": "dock",
+              "itemType": "PRESSED_BLOCK",
+              "quantity": 3
+            },
+            "delivered": 3
+          }
+        ],
+        "diagnostics": [],
+        "metrics": {
+          "itemsEmitted": 6,
+          "itemsMoved": 24,
+          "itemsProducedByType": {
+            "BLUE_BLANK": 0,
+            "AMBER_BLANK": 0,
+            "CUT_PLATE": 3,
+            "PRESSED_BLOCK": 3,
+            "COPPER_BLANK": 0,
+            "COPPER_STRIP": 0,
+            "INSULATOR": 0,
+            "CIRCUIT": 0,
+            "FRAME": 0,
+            "CONTROL_MODULE": 0,
+            "AUTOMATION_UNIT": 0
+          },
+          "itemsDeliveredByOutput": { "dock": 6 },
+          "rejectedCount": 0,
+          "modeShiftCount": 5,
+          "piecesUsed": 4
+        }
+      },
+      "events": [
+        {
+          "kind": "ITEM_MOVED",
+          "componentId": "belt-3",
+          "destinationId": "dock",
+          "itemId": "source-1:5",
+          "tick": 68,
+          "sequence": 0
+        },
+        {
+          "kind": "ITEM_DELIVERED",
+          "componentId": "dock",
+          "itemId": "source-1:5",
+          "itemType": "PRESSED_BLOCK",
+          "goalOutputId": "dock",
+          "tick": 68,
+          "sequence": 1
+        },
+        {
+          "kind": "GOAL_COMPLETED",
+          "outputId": "dock",
+          "itemType": "PRESSED_BLOCK",
+          "tick": 68,
+          "sequence": 2
+        }
+      ]
+    }
+  ],
+  "final": {
+    "tick": 68,
+    "mode": "RESULT",
+    "metrics": {
+      "itemsEmitted": 6,
+      "itemsMoved": 24,
+      "itemsProducedByType": {
+        "BLUE_BLANK": 0,
+        "AMBER_BLANK": 0,
+        "CUT_PLATE": 3,
+        "PRESSED_BLOCK": 3,
+        "COPPER_BLANK": 0,
+        "COPPER_STRIP": 0,
+        "INSULATOR": 0,
+        "CIRCUIT": 0,
+        "FRAME": 0,
+        "CONTROL_MODULE": 0,
+        "AUTOMATION_UNIT": 0
+      },
+      "itemsDeliveredByOutput": { "dock": 6 },
+      "rejectedCount": 0,
+      "modeShiftCount": 5,
+      "piecesUsed": 4
+    },
+    "goals": [
+      {
+        "goal": { "outputId": "dock", "itemType": "CUT_PLATE", "quantity": 3 },
+        "delivered": 3
+      },
+      {
+        "goal": {
+          "outputId": "dock",
+          "itemType": "PRESSED_BLOCK",
+          "quantity": 3
+        },
+        "delivered": 3
+      }
+    ]
+  }
+}

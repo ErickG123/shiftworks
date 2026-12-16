@@ -1,0 +1,7 @@
+.godot/
+test-results/
+playwright-report/
+exports/web/*
+!exports/web/.gitkeep
+exports/windows/*
+!exports/windows/.gitkeep

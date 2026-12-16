@@ -2,3 +2,6 @@ dist/
 coverage/
 node_modules/
 package-lock.json
+experiments/shiftworks-godot-v2/.godot/
+experiments/shiftworks-godot-v2/exports/
+experiments/shiftworks-godot-v2/test-results/
